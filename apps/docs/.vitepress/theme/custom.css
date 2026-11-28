@@ -12,9 +12,13 @@
   --vp-code-lang-color: var(--vp-c-text-2);
 
   /* White "Paper" would vanish on the light theme, so it takes the navy of the logo's background */
-  --vp-home-hero-name-color: #1a263c;
-  --name-accent: linear-gradient(90deg, #0a84ff, #0b8f80);
-  --vp-home-hero-image-background-image: linear-gradient(-45deg, #0a84ff 50%, #14c8b4 50%);
+  --vp-home-hero-name-color: #0e1626;
+
+  /* The gradient of "Pic" in the logo. On white its teal end is too light for 3:1, so the light theme ends darker */
+  --name-accent: linear-gradient(90deg, #008bfd, #0b8f80);
+
+  /* The gradient of the mountains in the logo */
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #2f6bff 50%, #14c8b4 50%);
   --vp-home-hero-image-filter: blur(44px);
 
   /*
@@ -31,7 +35,7 @@
   --vp-c-brand-2: #3da5ff;
   --vp-c-brand-soft: rgb(10 132 255 / 16%);
   --vp-home-hero-name-color: #fff;
-  --name-accent: linear-gradient(90deg, #0090f0, #00c5c1);
+  --name-accent: linear-gradient(90deg, #008bfd, #00c6b8);
 }
 
 .name-accent {

@@ -34,7 +34,16 @@ export default defineConfig({
   transformPageData: ({ filePath }) => ({
     lastUpdated: pageDate(filePath),
   }),
+  // The ICO, with 16, 32 and 48 pixels, for browsers without SVG icons. sizes keeps the others on the SVG
   head: [
+    [
+      'link',
+      {
+        rel: 'icon',
+        href: '/favicon.ico',
+        sizes: '32x32',
+      },
+    ],
     [
       'link',
       {
@@ -46,10 +55,8 @@ export default defineConfig({
     [
       'link',
       {
-        rel: 'icon',
-        type: 'image/png',
-        sizes: '48x48',
-        href: '/favicon.png',
+        rel: 'apple-touch-icon',
+        href: '/apple-touch-icon.png',
       },
     ],
   ],

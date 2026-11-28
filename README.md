@@ -1,6 +1,9 @@
 <p align="center">
-<img src="apps/docs/src/public/logo.png" alt="PaperPic" width="160">
-<br>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset=".github/assets/brand/wordmark-dark.svg">
+<img src=".github/assets/brand/wordmark-light.svg" alt="PaperPic" width="320">
+</picture>
+<br><br>
 Clean, readable document images, right in the browser.<br>
 Straighten, crop and clean up a phone photo, a scan or any image with text.
 <br><br>
