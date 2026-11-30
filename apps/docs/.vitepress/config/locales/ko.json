@@ -5,7 +5,7 @@
   "editLink": "GitHub에서 이 페이지 편집",
   "footer": "{license} 라이선스로 배포됩니다.",
   "ogLocale": "ko_KR",
-  "description": "브라우저용 문서 이미지 뷰어 및 편집기: 휴대폰 사진, 스캔, 글자가 있는 모든 이미지의 기울기 보정, 자르기, 회전, 정리. JavaScript, Vue, React용.",
+  "description": "웹 앱을 위한 오픈 소스 문서 스캐너 및 이미지 뷰어: 영수증, 청구서 등의 사진을 기울기 보정하고 자르고 정리합니다. JavaScript, Vue, React용.",
   "guide": "가이드",
   "reference": "레퍼런스",
   "examples": "예제",

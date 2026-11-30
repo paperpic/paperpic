@@ -1,13 +1,13 @@
 ---
 layout: home
 title: PaperPic
-titleTemplate: 文档图像查看与编辑工具
-description: 面向浏览器的文档图像查看与编辑工具：矫正、裁剪、旋转和清理手机照片、扫描件以及任何带文字的图片。适用于原生 JavaScript、Vue 和 React。
+titleTemplate: 面向 Web 的文档扫描器和图像查看器
+description: 面向 Web 应用的开源文档扫描器和图像查看器：矫正、裁剪和清理收据、发票等文档的照片。适用于原生 JavaScript、Vue 和 React。
 
 hero:
   name: Paper<span class="name-accent">Pic</span>
-  text: 在浏览器中得到清晰易读的文档图像
-  tagline: 矫正、裁剪和清理手机照片、扫描件或任何带文字的图片。支持原生 JavaScript、Vue 和 React，在你的代码发送之前，任何内容都不会离开设备。
+  text: 为你的 Web 应用打造的开源文档扫描器
+  tagline: 让用户矫正、裁剪和清理收据、发票等文档的照片，审核的人可以缩放阅读。支持原生 JavaScript、Vue 和 React，在你的代码发送之前，任何内容都不会离开设备。
   image:
     src: /logo.webp
     alt: ""

@@ -5,7 +5,7 @@
   "editLink": "在 GitHub 上编辑此页面",
   "footer": "基于 {license} 许可证发布。",
   "ogLocale": "zh_CN",
-  "description": "面向浏览器的文档图像查看与编辑工具：矫正、裁剪、旋转和清理手机照片、扫描件以及任何带文字的图片。适用于原生 JavaScript、Vue 和 React。",
+  "description": "面向 Web 应用的开源文档扫描器和图像查看器：矫正、裁剪和清理收据、发票等文档的照片。适用于原生 JavaScript、Vue 和 React。",
   "guide": "指南",
   "reference": "参考",
   "examples": "示例",

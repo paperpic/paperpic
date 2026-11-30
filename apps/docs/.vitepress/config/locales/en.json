@@ -5,7 +5,7 @@
   "editLink": "Edit this page on GitHub",
   "footer": "Released under the {license} License.",
   "ogLocale": "en_US",
-  "description": "Document image viewer and editor for the browser: straighten, crop, rotate and clean up phone photos, scans and any image with text. For plain JavaScript, Vue and React.",
+  "description": "Open-source document scanner and image viewer for web apps: straighten, crop and clean up photos of receipts, invoices and more. JavaScript, Vue and React.",
   "guide": "Guide",
   "reference": "Reference",
   "examples": "Examples",

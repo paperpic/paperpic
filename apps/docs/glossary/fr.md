@@ -9,6 +9,7 @@ Use these words in the French docs, so that each idea has one name on every page
 | corner handle                                 | poignée d’angle       |
 | CSS token                                     | jeton CSS             |
 | dark mode                                     | mode sombre           |
+| document scanner                              | scanner de documents  |
 | dot, the mark of a tool in use                | point                 |
 | edit bar, the bar at the bottom while editing | barre de modification |
 | edit mode                                     | mode d’édition        |

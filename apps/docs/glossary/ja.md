@@ -9,6 +9,7 @@ Use these words in the Japanese docs, so that each idea has one name on every pa
 | corner handle                                 | 角のハンドル             |
 | CSS token                                     | CSS トークン             |
 | dark mode                                     | ダークモード             |
+| document scanner                              | ドキュメントスキャナー   |
 | dot, the mark of a tool in use                | ドット                   |
 | edit bar, the bar at the bottom while editing | 編集バー                 |
 | edit mode                                     | 編集モード               |

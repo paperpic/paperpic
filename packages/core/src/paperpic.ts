@@ -141,7 +141,7 @@ export interface PaperPicEvents {
 type Listener<Name extends keyof PaperPicEvents> = (payload: PaperPicEvents[Name]) => void
 type Listeners = { [Name in keyof PaperPicEvents]: Set<Listener<Name>> }
 /**
- * A document image viewer and editor. It fills its container, which needs a height. Import the stylesheet once, from
+ * A document scanner and image viewer. It fills its container, which needs a height. Import the stylesheet once, from
  * `@paperpic/core/style.css`.
  *
  * @example

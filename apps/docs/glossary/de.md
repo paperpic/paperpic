@@ -9,6 +9,7 @@ Use these words in the German docs, so that each idea has one name on every page
 | corner handle                                 | Eckgriff           |
 | CSS token                                     | CSS-Token          |
 | dark mode                                     | Dunkelmodus        |
+| document scanner                              | Dokumentenscanner  |
 | dot, the mark of a tool in use                | Punkt              |
 | edit bar, the bar at the bottom while editing | Bearbeitungsleiste |
 | edit mode                                     | Bearbeitungsmodus  |

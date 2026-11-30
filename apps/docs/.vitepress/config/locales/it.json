@@ -5,7 +5,7 @@
   "editLink": "Modifica questa pagina su GitHub",
   "footer": "Rilasciato con licenza {license}.",
   "ogLocale": "it_IT",
-  "description": "Visualizzatore ed editor di immagini di documenti per il browser: raddrizza, ritaglia, ruota e pulisci foto del telefono, scansioni e qualsiasi immagine con del testo. Per JavaScript, Vue e React.",
+  "description": "Scanner di documenti e visualizzatore di immagini open source per app web: raddrizza, ritaglia e pulisci foto di scontrini, fatture e altro. JavaScript, Vue e React.",
   "guide": "Guida",
   "reference": "Riferimento",
   "examples": "Esempi",

@@ -1,13 +1,13 @@
 ---
 layout: home
 title: PaperPic
-titleTemplate: 문서 이미지 뷰어 및 편집기
-description: "브라우저용 문서 이미지 뷰어 및 편집기: 휴대폰 사진, 스캔, 글자가 있는 모든 이미지의 기울기 보정, 자르기, 회전, 정리. JavaScript, Vue, React용."
+titleTemplate: 웹을 위한 문서 스캐너 및 이미지 뷰어
+description: "웹 앱을 위한 오픈 소스 문서 스캐너 및 이미지 뷰어: 영수증, 청구서 등의 사진을 기울기 보정하고 자르고 정리합니다. JavaScript, Vue, React용."
 
 hero:
   name: Paper<span class="name-accent">Pic</span>
-  text: 깨끗하고 읽기 쉬운 문서 이미지를 브라우저 안에서 바로
-  tagline: 휴대폰 사진, 스캔, 글자가 있는 모든 이미지의 기울기 보정, 자르기, 정리를 할 수 있습니다. JavaScript, Vue, React에서 쓸 수 있고, 여러분의 코드가 보내기 전까지 아무것도 기기를 떠나지 않습니다.
+  text: 웹 앱을 위한 오픈 소스 문서 스캐너
+  tagline: 사용자는 영수증, 청구서 등 문서 사진의 기울기를 보정하고, 자르고, 정리할 수 있으며, 검토하는 사람은 확대해서 읽을 수 있습니다. JavaScript, Vue, React에서 쓸 수 있고, 여러분의 코드가 보내기 전까지 아무것도 기기를 떠나지 않습니다.
   image:
     src: /logo.webp
     alt: ""

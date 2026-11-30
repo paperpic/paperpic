@@ -9,6 +9,7 @@ Use these words in the Italian docs, so that each idea has one name on every pag
 | corner handle                                 | maniglia d’angolo           |
 | CSS token                                     | token CSS                   |
 | dark mode                                     | modalità scura              |
+| document scanner                              | scanner di documenti        |
 | dot, the mark of a tool in use                | punto                       |
 | edit bar, the bar at the bottom while editing | barra di modifica           |
 | edit mode                                     | modalità di modifica        |

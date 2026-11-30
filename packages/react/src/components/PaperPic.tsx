@@ -6,7 +6,7 @@ import { useImperativeHandle, useLayoutEffect, useRef } from 'react'
 type Handlers = Pick<PaperPicProps, 'onApply' | 'onChange' | 'onDownload' | 'onError' | 'onLoad'>
 
 /**
- * A document image viewer and editor. It fills its parent element, which needs a height. Import the stylesheet once,
+ * A document scanner and image viewer. It fills its parent element, which needs a height. Import the stylesheet once,
  * from `@paperpic/react/style.css`.
  *
  * @example

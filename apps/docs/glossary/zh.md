@@ -9,6 +9,7 @@ Use these words in the Chinese docs, so that each idea has one name on every pag
 | corner handle                                 | 角点手柄   |
 | CSS token                                     | CSS 令牌   |
 | dark mode                                     | 深色模式   |
+| document scanner                              | 文档扫描器 |
 | dot, the mark of a tool in use                | 圆点       |
 | edit bar, the bar at the bottom while editing | 编辑栏     |
 | edit mode                                     | 编辑模式   |

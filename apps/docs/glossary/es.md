@@ -9,6 +9,7 @@ Use these words in the Spanish docs, so that each idea has one name on every pag
 | corner handle                                 | tirador de esquina    |
 | CSS token                                     | token CSS             |
 | dark mode                                     | modo oscuro           |
+| document scanner                              | escáner de documentos |
 | dot, the mark of a tool in use                | punto                 |
 | edit bar, the bar at the bottom while editing | barra de edición      |
 | edit mode                                     | modo de edición       |

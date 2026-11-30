@@ -5,7 +5,7 @@
   "editLink": "Diese Seite auf GitHub bearbeiten",
   "footer": "Veröffentlicht unter der {license}-Lizenz.",
   "ogLocale": "de_DE",
-  "description": "Viewer und Editor für Dokumentbilder im Browser: Smartphone-Fotos, Scans und jedes Bild mit Text begradigen, beschneiden, drehen und bereinigen. Für JavaScript, Vue und React.",
+  "description": "Open-Source-Dokumentenscanner und Bild-Viewer für Web-Apps: Fotos von Belegen, Rechnungen und mehr begradigen, beschneiden und bereinigen. JavaScript, Vue und React.",
   "guide": "Anleitung",
   "reference": "Referenz",
   "examples": "Beispiele",

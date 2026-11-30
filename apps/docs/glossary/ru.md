@@ -9,6 +9,7 @@ Use these words in the Russian docs, so that each idea has one name on every pag
 | corner handle                                 | угловой маркер                  |
 | CSS token                                     | CSS-токен                       |
 | dark mode                                     | тёмная тема                     |
+| document scanner                              | сканер документов               |
 | dot, the mark of a tool in use                | точка                           |
 | edit bar, the bar at the bottom while editing | панель редактирования           |
 | edit mode                                     | режим редактирования            |

@@ -1,13 +1,13 @@
 ---
 layout: home
 title: PaperPic
-titleTemplate: Document image viewer and editor
-description: "Document image viewer and editor for the browser: straighten, crop, rotate and clean up phone photos, scans and any image with text. For plain JavaScript, Vue and React."
+titleTemplate: Document scanner and image viewer for the web
+description: "Open-source document scanner and image viewer for web apps: straighten, crop and clean up photos of receipts, invoices and more. JavaScript, Vue and React."
 
 hero:
   name: Paper<span class="name-accent">Pic</span>
-  text: Clean, readable document images, right in the browser
-  tagline: Straighten, crop and clean up a phone photo, a scan or any image with text. With plain JavaScript, Vue or React, and nothing leaves the device until your code sends it.
+  text: An open-source document scanner for your web app
+  tagline: Let users straighten, crop and clean up photos of receipts, invoices and other documents, and let reviewers read them with zoom. JavaScript, Vue or React, and nothing leaves the device until your code sends it.
   image:
     src: /logo.webp
     alt: ""

@@ -1,6 +1,6 @@
 ---
 title: O que é o PaperPic?
-description: O PaperPic é um visualizador e editor de imagens de documentos para a web. As pessoas dão zoom em fotos de papel, endireitam, recortam e limpam essas fotos antes que o seu app as guarde.
+description: O PaperPic é um scanner de documentos e visualizador de imagens open source para apps web. As pessoas endireitam, recortam e limpam fotos de documentos antes que o seu app as guarde, e dão zoom para lê-las.
 ---
 
 # O que é o PaperPic?
@@ -20,6 +20,7 @@ Cada passo só acontece quando o usuário pede. Nada muda a foto sozinho.
 - Não envia nada. O seu app decide o que fazer com o resultado.
 - Não abre arquivos PDF, só imagens.
 - Nem sempre encontra o documento sozinho: quando não tem certeza, o usuário arrasta os cantos.
+- Ele não abre a câmera por conta própria. No celular, o campo de arquivo oferece a câmera, como mostra [Anexar e digitalizar](../examples/attach-and-scan).
 
 ## Pacotes
 

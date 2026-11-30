@@ -1,12 +1,12 @@
 # @paperpic/vue
 
-Clean, readable document images, right in the browser. Straighten, crop and clean up a phone photo, a scan or any image with text.
+An open-source document scanner and image viewer for web apps. Users straighten, crop and clean up photos of receipts, invoices and other documents, and reviewers read them with zoom.
 
 **[Docs](https://paperpic.dev) · [Playground](https://paperpic.dev/playground) · [GitHub](https://github.com/paperpic/paperpic)**
 
 ![A photo of a receipt taken at an angle, next to the straight black and white document that PaperPic made from it](https://paperpic.dev/og-image.jpg)
 
-Vue 3 component to view and edit document images with PaperPic.
+Vue 3 component of PaperPic, the document scanner and image viewer.
 
 ## Features
 

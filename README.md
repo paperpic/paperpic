@@ -4,8 +4,8 @@
 <img src=".github/assets/brand/wordmark-light.svg" alt="PaperPic" width="320">
 </picture>
 <br><br>
-Clean, readable document images, right in the browser.<br>
-Straighten, crop and clean up a phone photo, a scan or any image with text.
+An open-source document scanner and image viewer for web apps.<br>
+Users straighten, crop and clean up photos of receipts, invoices and other documents, and reviewers read them with zoom.
 <br><br>
 <a href="https://paperpic.dev"><strong>Docs</strong></a> · <a href="https://paperpic.dev/playground"><strong>Playground</strong></a>
 </p>

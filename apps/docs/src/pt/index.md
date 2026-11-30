@@ -1,13 +1,13 @@
 ---
 layout: home
 title: PaperPic
-titleTemplate: Visualizador e editor de imagens de documentos
-description: "Visualizador e editor de imagens de documentos para o navegador: endireite, corte, gire e limpe fotos de celular, escaneamentos e qualquer imagem com texto. Para JavaScript, Vue e React."
+titleTemplate: Scanner de documentos e visualizador de imagens para a web
+description: "Scanner de documentos e visualizador de imagens open source para apps web: endireite, corte e limpe fotos de recibos, notas fiscais e mais. JavaScript, Vue e React."
 
 hero:
   name: Paper<span class="name-accent">Pic</span>
-  text: Imagens de documentos limpas e legíveis, direto no navegador
-  tagline: Endireite, corte e limpe uma foto de celular, um escaneamento ou qualquer imagem com texto. Com JavaScript, Vue ou React, e nada sai do dispositivo até o seu código enviar.
+  text: Um scanner de documentos open source para o seu app web
+  tagline: Deixe os usuários endireitarem, cortarem e limparem fotos de recibos, notas fiscais e outros documentos, e quem os revisa lê-los com zoom. Com JavaScript, Vue ou React, e nada sai do dispositivo até o seu código enviar.
   image:
     src: /logo.webp
     alt: ""

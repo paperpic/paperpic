@@ -1,13 +1,13 @@
 ---
 layout: home
 title: PaperPic
-titleTemplate: 文書画像のビューアー兼エディター
-description: ブラウザー向けの文書画像ビューアー兼エディター。スマートフォンの写真、スキャン、文字の入ったあらゆる画像の傾き補正、切り抜き、回転、クリーンアップ。JavaScript、Vue、React 向け。
+titleTemplate: Web 向けのドキュメントスキャナー兼画像ビューアー
+description: Web アプリ向けのオープンソースのドキュメントスキャナー兼画像ビューアー。レシート、請求書などの写真の傾き補正、切り抜き、クリーンアップ。JavaScript、Vue、React 向け。
 
 hero:
   name: Paper<span class="name-accent">Pic</span>
-  text: きれいで読みやすい文書画像を、ブラウザーだけで
-  tagline: スマートフォンの写真、スキャン、文字の入ったあらゆる画像の傾き補正、切り抜き、クリーンアップ。JavaScript、Vue、React で使え、あなたのコードが送るまで何も端末から出ません。
+  text: Web アプリのためのオープンソースのドキュメントスキャナー
+  tagline: ユーザーはレシートや請求書などの文書の写真の傾き補正、切り抜き、クリーンアップができ、確認する人はズームして読めます。JavaScript、Vue、React で使え、あなたのコードが送るまで何も端末から出ません。
   image:
     src: /logo.webp
     alt: ""
