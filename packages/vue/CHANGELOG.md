@@ -1,5 +1,13 @@
 # @paperpic/vue
 
+## 0.7.1
+
+### Patch Changes
+
+- [#136](https://github.com/paperpic/paperpic/pull/136) [`2beefd8`](https://github.com/paperpic/paperpic/commit/2beefd85551983eea7a71fca369519a011457c43) Thanks [@Unlooper](https://github.com/Unlooper)! - Describe PaperPic as an open-source document scanner and image viewer in the package descriptions, keywords and READMEs. Nothing changes in the code.
+- Updated dependencies [[`2beefd8`](https://github.com/paperpic/paperpic/commit/2beefd85551983eea7a71fca369519a011457c43)]:
+  - @paperpic/core@0.7.1
+
 ## 0.7.0
 
 ### Minor Changes

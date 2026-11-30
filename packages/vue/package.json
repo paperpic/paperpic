@@ -1,7 +1,7 @@
 {
   "name": "@paperpic/vue",
   "type": "module",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Open-source document scanner and image viewer for Vue 3: users straighten, crop and clean up photos of receipts, invoices and other documents, and reviewers read them with zoom.",
   "author": "Marco Caparrós <hello@paperpic.dev>",
   "license": "MIT",
