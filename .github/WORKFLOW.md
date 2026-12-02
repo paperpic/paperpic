@@ -130,6 +130,7 @@ Nothing has to be merged back into `development`: the versions were bumped there
 - Publishing runs only when the repository variable `NPM_PUBLISH` is `true`.
 - The **Release tags** ruleset blocks deleting, moving or force-pushing any `@paperpic/*` tag, so a tag always points at the code that was published.
 - The `npm` environment can only deploy from `main`, and administrators cannot skip its approval.
+- The private key of the GitHub App that opens the version PR is a secret of the `release` environment, which only `development` can use. A workflow pushed on any other branch cannot read it.
 
 ## Automation reference
 
