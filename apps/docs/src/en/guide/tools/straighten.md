@@ -16,7 +16,7 @@ A document photographed at an angle looks like a trapezoid: the far edge is shor
 3. If you know the paper, choose its [size](#paper-size): A4, Letter or Card. Auto estimates it.
 4. Press Done, or `Enter`. The viewer shows the page flat, cut to the four corners. Done waits until the viewer finds the document or you move a corner.
 
-The handles work as in [Crop](./crop): a magnifier on touch screens, press and tap instead of dragging, and Tab and the arrow keys on the keyboard. The four corners always keep a convex shape, so the page can always be flattened.
+The handles work as in [Crop](./crop): a magnifier on touch screens, press and tap instead of dragging, and Tab and the arrow keys on the keyboard. Here the magnifier also shows while a mouse drags a corner, because each corner must land exactly on one of the paper. The four corners always keep a convex shape, so the page can always be flattened.
 
 Straighten shows the photo without the black and white of [Clean up](./clean-up), because the edges of the paper are hard to find on a cleaned up page. Black and white comes back after Done, and gray stays.
 

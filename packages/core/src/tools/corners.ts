@@ -303,6 +303,8 @@ function cornerGrips(constrain: ConstrainCorner): Grip[] {
 export class CornerEditor {
   private readonly host: ToolHost
   private readonly paint: DrawSelection
+  /** Whether a mouse that drags a corner shows the magnifier too. A finger always does. */
+  private readonly mouseMagnifies: boolean
   private readonly grips: readonly Grip[]
   private readonly handles: HTMLButtonElement[]
   /** What the keys do, by the label that says it, which screen readers hear on each handle. The hint on screen speaks to a pointer. */
@@ -320,9 +322,14 @@ export class CornerEditor {
   /** Whether the user has pressed a handle, moved one with the keyboard, or drawn the selection. */
   touched = false
 
-  constructor(host: ToolHost, corners: Quad, constrain: ConstrainCorner, { draw = dimOutside, under = [], over = [] }: {
+  constructor(host: ToolHost, corners: Quad, constrain: ConstrainCorner, { draw = dimOutside, magnifyMouse = false, under = [], over = [] }: {
     /** Paints the selection. By default, it dims what stays out of it. */
     draw?: DrawSelection
+    /**
+     * Whether a mouse that drags a corner shows the magnifier too, where a corner must land on the exact pixel. A mouse
+     * hides nothing, so elsewhere the magnifier would only cover the image.
+     */
+    magnifyMouse?: boolean
     /** Grips above the corners, such as a handle outside the area. */
     over?: readonly Grip[]
     /** Grips below the corners, such as an area that the corners must stay on top of. */
@@ -333,6 +340,7 @@ export class CornerEditor {
     this.corners = corners
     this.shown = corners
     this.paint = draw
+    this.mouseMagnifies = magnifyMouse
     this.grips = [
       ...under,
       ...cornerGrips(constrain),
@@ -622,10 +630,12 @@ export class CornerEditor {
       before = this.corners
       travelled = 0
       tapped = false
+      // A finger hides the corner at once. A mouse, where it shows the magnifier, waits for a drag, so a click that
+      // selects the handle shows nothing
       if (event.pointerType !== 'mouse') {
         // The other handles would cover the magnifier
         this.setOthersHidden(handle, true)
-        this.showMagnifier(index, point)
+        this.showMagnifier(handle, index, point)
       }
     })
 
@@ -637,8 +647,8 @@ export class CornerEditor {
       travelled += Math.hypot(point.x - last.x, point.y - last.y)
       last = point
       this.move(index, this.host.viewportToFrame({ x: point.x - grab.x, y: point.y - grab.y }))
-      if (event.pointerType !== 'mouse') {
-        this.showMagnifier(index, point)
+      if (event.pointerType !== 'mouse' || (this.mouseMagnifies && travelled >= TAP_MOVEMENT)) {
+        this.showMagnifier(handle, index, point)
       }
     })
 
@@ -710,10 +720,11 @@ export class CornerEditor {
     }
   }
 
-  private showMagnifier(index: number, finger: ViewPoint): void {
+  private showMagnifier(handle: HTMLButtonElement, index: number, finger: ViewPoint): void {
     if (!this.grips[index]!.magnifies) {
       return
     }
+    this.setOthersHidden(handle, true)
     const { width, height } = this.host.layer.getBoundingClientRect()
     this.magnifier = placeMagnifier(this.position(index), finger, { width, height })
     this.host.requestPaint()

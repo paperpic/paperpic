@@ -16,7 +16,7 @@ Um documento fotografado em ângulo parece um trapézio: a borda mais distante f
 3. Se você conhece o papel, escolha o [tamanho](#paper-size) dele: A4, Carta ou Cartão. Auto o estima.
 4. Toque em Concluído, ou `Enter`. O visualizador mostra a página plana, recortada nos quatro cantos. Concluído só fica ativo quando o visualizador encontra o documento ou quando você move um canto.
 
-As alças funcionam como em [Recortar](./crop): uma lupa em telas sensíveis ao toque, pressionar e tocar em vez de arrastar, e Tab e as setas no teclado. Os quatro cantos sempre formam uma figura convexa, então a página sempre pode ficar plana.
+As alças funcionam como em [Recortar](./crop): uma lupa em telas sensíveis ao toque, pressionar e tocar em vez de arrastar, e Tab e as setas no teclado. Aqui a lupa também aparece quando o mouse arrasta um canto, porque cada canto precisa cair exatamente sobre um canto do papel. Os quatro cantos sempre formam uma figura convexa, então a página sempre pode ficar plana.
 
 Endireitar mostra a foto sem o preto e branco de [Limpar](./clean-up), porque numa página limpa é difícil achar as bordas do papel. O preto e branco volta ao tocar em Concluído, e o cinza fica.
 

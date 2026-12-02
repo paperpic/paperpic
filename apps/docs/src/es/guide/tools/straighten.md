@@ -16,7 +16,7 @@ Un documento fotografiado en ángulo parece un trapecio: el borde lejano es más
 3. Si conoces el papel, elige su [tamaño](#paper-size): A4, Carta o Tarjeta. Auto lo estima.
 4. Pulsa Aceptar, o `Enter`. El visor muestra la página plana, recortada a las cuatro esquinas. Aceptar se activa cuando el visor encuentra el documento o cuando mueves una esquina.
 
-Los tiradores funcionan como en [Recortar](./crop): una lupa en pantallas táctiles, pulsar y tocar en lugar de arrastrar, y Tab y las flechas con el teclado. Las cuatro esquinas siempre forman una figura convexa, así que la página siempre se puede aplanar.
+Los tiradores funcionan como en [Recortar](./crop): una lupa en pantallas táctiles, pulsar y tocar en lugar de arrastrar, y Tab y las flechas con el teclado. Aquí la lupa también aparece al arrastrar una esquina con ratón, porque cada esquina tiene que caer justo sobre una del papel. Las cuatro esquinas siempre forman una figura convexa, así que la página siempre se puede aplanar.
 
 Enderezar muestra la foto sin el blanco y negro de [Limpiar](./clean-up), porque en una página limpiada cuesta encontrar los bordes del papel. Al pulsar Aceptar vuelve el blanco y negro, y el gris se mantiene.
 

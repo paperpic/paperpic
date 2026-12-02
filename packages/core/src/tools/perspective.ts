@@ -23,7 +23,7 @@ export const perspectiveTool: Tool = {
     const frame = host.frameSize()
     let open = true
     let found = false
-    const editor = new CornerEditor(host, initialCorners(frame), constrainToConvex)
+    const editor = new CornerEditor(host, initialCorners(frame), constrainToConvex, { magnifyMouse: true })
 
     void host.findDocument(() => open && !editor.touched).then((corners) => {
       if (!open || !corners || !editor.suggest(scaleQuad(corners, frame.width, frame.height))) {

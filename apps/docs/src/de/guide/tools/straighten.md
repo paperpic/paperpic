@@ -16,7 +16,7 @@ Ein schräg fotografiertes Dokument sieht wie ein Trapez aus: Die hintere Kante 
 3. Wenn du das Papier kennst, wähle sein [Format](#paper-size): A4, Letter oder Karte. Auto schätzt es.
 4. Drücke Fertig oder `Enter`. Der Viewer zeigt die Seite flach, auf die vier Ecken zugeschnitten. Fertig ist erst aktiv, wenn der Viewer das Dokument findet oder du eine Ecke bewegst.
 
-Die Griffe funktionieren wie bei [Zuschneiden](./crop): eine Lupe auf Touchscreens, Drücken und Tippen statt Ziehen, Tab und Pfeiltasten auf der Tastatur. Die vier Ecken bilden immer eine konvexe Form, damit sich die Seite immer flach machen lässt.
+Die Griffe funktionieren wie bei [Zuschneiden](./crop): eine Lupe auf Touchscreens, Drücken und Tippen statt Ziehen, Tab und Pfeiltasten auf der Tastatur. Hier erscheint die Lupe auch, wenn die Maus eine Ecke zieht, weil jede Ecke genau auf einer Ecke des Papiers landen muss. Die vier Ecken bilden immer eine konvexe Form, damit sich die Seite immer flach machen lässt.
 
 Begradigen zeigt das Foto ohne das Schwarzweiß von [Bereinigen](./clean-up), weil die Ränder des Papiers auf einer bereinigten Seite schwer zu finden sind. Nach einem Druck auf Fertig kommt Schwarzweiß zurück, und Graustufen bleiben.
 

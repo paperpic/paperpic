@@ -16,7 +16,7 @@ Un documento fotografato di sbieco sembra un trapezio: il bordo lontano è più 
 3. Se conosci la carta, scegli il suo [formato](#paper-size): A4, Lettera o Tessera. Auto lo stima.
 4. Premi Fatto, o `Invio`. Il visualizzatore mostra la pagina piatta, ritagliata sui quattro angoli. Fatto si attiva solo quando il visualizzatore trova il documento o quando sposti un angolo.
 
-Le maniglie funzionano come in [Ritaglia](./crop): una lente d’ingrandimento sugli schermi touch, premere e toccare invece di trascinare, e Tab e le frecce con la tastiera. I quattro angoli formano sempre una figura convessa, così la pagina si può sempre rendere piatta.
+Le maniglie funzionano come in [Ritaglia](./crop): una lente d’ingrandimento sugli schermi touch, premere e toccare invece di trascinare, e Tab e le frecce con la tastiera. Qui la lente d’ingrandimento appare anche quando il mouse trascina un angolo, perché ogni angolo deve cadere esattamente su uno del foglio. I quattro angoli formano sempre una figura convessa, così la pagina si può sempre rendere piatta.
 
 Raddrizza mostra la foto senza il bianco e nero di [Pulisci](./clean-up), perché i bordi della carta sono difficili da trovare su una pagina pulita. Il bianco e nero torna quando premi Fatto, e il grigio resta.
 

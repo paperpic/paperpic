@@ -407,31 +407,58 @@ describe('cornerEditor', () => {
       expect(corners.points[2]).toEqual({ x: 320, y: 320 })
     })
 
+    const overlay = () => Object.assign({} as CanvasRenderingContext2D, {
+      beginPath: vi.fn(),
+      moveTo: vi.fn(),
+      lineTo: vi.fn(),
+      closePath: vi.fn(),
+      fill: vi.fn(),
+      stroke: vi.fn(),
+    })
+
     it('shows the magnifier only with touch', () => {
-      const context = {} as CanvasRenderingContext2D
-      Object.assign(context, {
-        beginPath: vi.fn(),
-        moveTo: vi.fn(),
-        lineTo: vi.fn(),
-        closePath: vi.fn(),
-        fill: vi.fn(),
-        stroke: vi.fn(),
-      })
+      const context = overlay()
       const corners = editor()
       const handle = handles()[2]!
 
       handle.dispatchEvent(pointer('pointerdown', 160, 170))
+      handle.dispatchEvent(pointer('pointermove', 180, 190))
       corners.drawOverlay(context)
       expect(host.paintMagnifier).not.toHaveBeenCalled()
-      handle.dispatchEvent(pointer('pointerup', 160, 170))
+      expect(handles().map(({ hidden }) => hidden)).toEqual([false, false, false, false])
+      handle.dispatchEvent(pointer('pointerup', 180, 190))
 
-      handle.dispatchEvent(pointer('pointerdown', 160, 170, 'touch'))
+      handle.dispatchEvent(pointer('pointerdown', 180, 190, 'touch'))
       corners.drawOverlay(context)
       expect(host.paintMagnifier).toHaveBeenCalledOnce()
       expect(handles().map(({ hidden }) => hidden)).toEqual([true, true, false, true])
       expect(host.paintMagnifier.mock.calls[0]![1].point).toEqual(corners.points[2])
 
-      handle.dispatchEvent(pointer('pointerup', 160, 170, 'touch'))
+      handle.dispatchEvent(pointer('pointerup', 180, 190, 'touch'))
+      corners.drawOverlay(context)
+      expect(host.paintMagnifier).toHaveBeenCalledOnce()
+      expect(handles().map(({ hidden }) => hidden)).toEqual([false, false, false, false])
+    })
+
+    it('shows the magnifier as a mouse drags, when the editor asks for it', () => {
+      const context = overlay()
+      const corners = new CornerEditor(host, rectangleCorners(100, 100, 300, 300), constrainToRectangle, { magnifyMouse: true })
+      const handle = handles()[2]!
+
+      // A mouse that only clicks shows nothing, nor does it hide the other handles
+      handle.dispatchEvent(pointer('pointerdown', 160, 170))
+      handle.dispatchEvent(pointer('pointermove', 163, 172))
+      corners.drawOverlay(context)
+      expect(host.paintMagnifier).not.toHaveBeenCalled()
+      expect(handles().map(({ hidden }) => hidden)).toEqual([false, false, false, false])
+
+      handle.dispatchEvent(pointer('pointermove', 180, 190))
+      corners.drawOverlay(context)
+      expect(host.paintMagnifier).toHaveBeenCalledOnce()
+      expect(handles().map(({ hidden }) => hidden)).toEqual([true, true, false, true])
+      expect(host.paintMagnifier.mock.calls[0]![1].point).toEqual(corners.points[2])
+
+      handle.dispatchEvent(pointer('pointerup', 180, 190))
       corners.drawOverlay(context)
       expect(host.paintMagnifier).toHaveBeenCalledOnce()
       expect(handles().map(({ hidden }) => hidden)).toEqual([false, false, false, false])
