@@ -38,6 +38,7 @@ Use these words in the French docs, so that each idea has one name on every page
 | ruler, the slider of Adjust and Clean up      | règle                  |
 | sample image                                  | image d’exemple        |
 | screen reader                                 | lecteur d’écran        |
+| session, the edits kept after Apply           | session                |
 | softness, of the cleaned edges                | douceur                |
 | source image                                  | image source           |
 | state                                         | état                   |

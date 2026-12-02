@@ -36,6 +36,7 @@ export interface PlaygroundOptions {
   download: boolean
   editable: boolean
   filename?: string
+  keepSession: boolean
   maxOutputSize?: number
   output?: { quality?: number, type?: string }
   softness?: number
@@ -82,6 +83,7 @@ function defaultOptions(): PlaygroundOptions {
     download: true,
     toolbar: true,
     tools: [...tools],
+    keepSession: false,
     aspectRatio: undefined,
     softness: undefined,
     output: undefined,
@@ -213,6 +215,10 @@ export function createPlayground({ name, mount }: Playground): void {
                 <code>filename</code>
                 <input class="text" name="filename" type="text" placeholder="Source">
               </label>
+              <label class="field">
+                <code>keepSession</code>
+                <input name="keepSession" type="checkbox">
+              </label>
             </fieldset>
           </form>
           <p class="hint result" role="status"></p>
@@ -282,6 +288,7 @@ export function createPlayground({ name, mount }: Playground): void {
       case 'download':
       case 'wheelZoom':
       case 'toolbar':
+      case 'keepSession':
         options[target.name] = target.checked
         break
       case 'tools':

@@ -37,6 +37,7 @@ Use these words in the Russian docs, so that each idea has one name on every pag
 | ruler, the slider of Adjust and Clean up      | шкала                           |
 | sample image                                  | пример изображения              |
 | screen reader                                 | программа чтения с экрана       |
+| session, the edits kept after Apply           | сеанс                           |
 | softness, of the cleaned edges                | мягкость                        |
 | source image                                  | исходное изображение            |
 | state                                         | состояние                       |

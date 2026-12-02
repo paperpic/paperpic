@@ -75,11 +75,13 @@ Recortar, Enderezar, Tapar, Ajustar y Limpiar abren un panel en lugar de las her
 
 Dentro de un panel, la imagen se ve como quedará el resultado, con Limpiar incluida. Enderezar es la excepción: muestra la foto sin blanco y negro, para que los bordes del papel se sigan viendo.
 
-## Vista previa y resultado
+## Vista previa y resultado {#apply}
 
 Durante la edición, el visor muestra los cambios sobre una copia de la imagen de unos 2 megapíxeles, para que siga siendo rápido con fotos grandes. Con mucho zoom, la vista previa se ve menos nítida que el resultado. Al aplicar, todos los cambios se calculan a resolución completa, o a [`maxOutputSize`](../reference/options#maxoutputsize), en un Web Worker.
 
 Una vez empezado, el proceso no se puede interrumpir: bloquea los controles y muestra un mensaje mientras dura. Después, el resultado sustituye a la imagen en pantalla, el historial se vacía y el visor vuelve al modo de visualización. Si falla, la edición sigue abierta para que el usuario pueda volver a intentarlo.
+
+Establece [`keepSession: true`](../reference/options#keepsession) para volver a editar la foto después de Aplicar: Editar reanuda las mismas ediciones con Deshacer y Rehacer en lugar de empezar de nuevo, y el `blob` exportado sigue siendo el resultado a resolución completa. El valor `false` termina la sesión después de Aplicar, y un Aplicar posterior parte de las ediciones de la sesión.
 
 ## Qué recibe tu código
 
@@ -125,7 +127,7 @@ pic.on('error', ({ error }) => console.error(error))
 - Un `src` nuevo, o [`reload()`](../reference/methods#reload), durante la edición.
 - Un cambio de `editable` durante la edición.
 
-Después de aplicar los cambios, pasar el mismo `src` otra vez no hace nada, así que el resultado sigue en pantalla. [`reload()`](../reference/methods#reload) recupera la imagen original.
+Después de aplicar los cambios, pasar el mismo `src` otra vez no hace nada, así que el resultado sigue en pantalla. [`reload()`](../reference/methods#reload) recupera la imagen original y termina una sesión conservada con `keepSession`.
 
 ## Teclado
 

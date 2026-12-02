@@ -75,11 +75,13 @@ export function Receipt() {
 
 在面板中，图片按最终结果显示，包括“清理”。“矫正”是例外：它显示没有黑白效果的照片，让纸张的边缘保持可见。
 
-## 预览和应用
+## 预览和应用 {#apply}
 
 编辑时，查看器在一份约 200 万像素的图片副本上预览修改，因此处理大照片时依然迅速。放大后，预览看起来比结果更柔和。应用修改时，会在 Web Worker 中以完整分辨率或 [`maxOutputSize`](../reference/options#maxoutputsize) 计算所有修改。
 
 应用无法中断。运行期间它会锁定控件并显示一条消息。之后结果替换显示的图片，历史记录清空，查看器回到查看模式。如果应用失败，编辑保持打开，以便用户重试。
+
+要在应用后再次编辑照片，请设置 [`keepSession: true`](../reference/options#keepsession)：编辑会继续同一批修改，撤销和重做仍然可用，不必从头开始；导出的 `blob` 仍是全分辨率结果。默认值 `false` 会在应用后结束会话，后续的应用会从该会话已有的修改开始。
 
 ## 你的代码会收到什么
 
@@ -125,7 +127,7 @@ pic.on('error', ({ error }) => console.error(error))
 - 编辑时传入新的 `src`，或调用 [`reload()`](../reference/methods#reload)。
 - 编辑时修改 `editable`。
 
-应用之后再次传入相同的 `src` 不会有任何作用，因此结果会继续显示。[`reload()`](../reference/methods#reload) 可以恢复原图。
+应用之后再次传入相同的 `src` 不会有任何作用，因此结果会继续显示。[`reload()`](../reference/methods#reload) 可以恢复原图，并结束通过 `keepSession` 保留的会话。
 
 ## 键盘
 

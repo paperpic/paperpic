@@ -42,6 +42,13 @@ Descrive l’immagine per i lettori di schermo. Senza `alt`, i lettori di scherm
 
 Se l’utente può modificare l’immagine. Con `false` è un visualizzatore di sola lettura, e la sua barra degli strumenti aggiunge pulsanti per ruotare l’immagine. Quella rotazione cambia solo la visualizzazione. Cambiare questa opzione durante la modifica scarta i cambiamenti.
 
+### `keepSession`
+
+- **Tipo:** `boolean`
+- **Valore predefinito:** `false`
+
+Imposta `keepSession: true` per modificare di nuovo la foto dopo Applica: Modifica riprende le stesse modifiche con Annulla l’ultima azione e Ripeti invece di ricominciare, e il `blob` esportato è ancora il risultato a piena risoluzione. Il valore `false` termina la sessione dopo Applica. [Modifica](../guide/editing#apply) spiega il flusso.
+
 ### `toolbar`
 
 - **Tipo:** `boolean`

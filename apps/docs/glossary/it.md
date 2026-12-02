@@ -37,6 +37,7 @@ Use these words in the Italian docs, so that each idea has one name on every pag
 | ruler, the slider of Adjust and Clean up      | righello                    |
 | sample image                                  | immagine di esempio         |
 | screen reader                                 | lettore di schermo          |
+| session, the edits kept after Apply           | sessione                    |
 | softness, of the cleaned edges                | morbidezza                  |
 | source image                                  | immagine originale          |
 | state                                         | stato                       |

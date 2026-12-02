@@ -42,6 +42,13 @@ Describes the image for screen readers. Without it, screen readers skip the imag
 
 Whether the user can edit the image. With `false`, it is a read-only viewer, and its toolbar adds buttons to rotate the image. That rotation only changes the display. Changing this option while editing discards the edits.
 
+### `keepSession`
+
+- **Type:** `boolean`
+- **Default:** `false`
+
+Set `keepSession: true` to edit the photo again after Apply: Edit resumes the same edits with Undo and Redo instead of starting over, and the exported `blob` is still the full-resolution result. The default `false` ends the session after Apply. [Editing](../guide/editing#apply) explains the flow.
+
 ### `toolbar`
 
 - **Type:** `boolean`

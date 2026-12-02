@@ -42,6 +42,13 @@ Describe la imagen para los lectores de pantalla. Sin `alt`, los lectores de pan
 
 Si el usuario puede editar la imagen. Con `false` es un visor de solo lectura, y su barra de herramientas añade botones para girar la imagen. Ese giro solo cambia lo que se ve. Cambiar esta opción durante la edición descarta los cambios.
 
+### `keepSession`
+
+- **Tipo:** `boolean`
+- **Valor por defecto:** `false`
+
+Establece `keepSession: true` para volver a editar la foto después de Aplicar: Editar reanuda las mismas ediciones con Deshacer y Rehacer en lugar de empezar de nuevo, y el `blob` exportado sigue siendo el resultado a resolución completa. El valor `false` termina la sesión después de Aplicar. [Edición](../guide/editing#apply) explica el flujo.
+
 ### `toolbar`
 
 - **Tipo:** `boolean`

@@ -30,6 +30,12 @@ export interface PaperPicOptions {
    * pass only markup you trust. An empty string leaves the buttons of that icon without one.
    */
   icons?: Partial<PaperPicIcons>
+  /**
+   * Prototype: whether Apply exports the image without ending the edit session. The base image, the operation list and
+   * the preview are kept, so Undo and Redo still work when editing resumes. The exported file is the full-resolution
+   * result; the view keeps showing the preview until the next edit.
+   */
+  keepSession?: boolean
   /** Replaces any of the texts, which are in English by default. */
   labels?: Partial<PaperPicLabels>
   /** The longest side of the edited image, in pixels. By default, it keeps the full resolution. */
@@ -63,6 +69,7 @@ export const DEFAULT_OPTIONS: ResolvedOptions = {
   download: false,
   editable: true,
   filename: undefined,
+  keepSession: false,
   icons: undefined,
   labels: undefined,
   maxOutputSize: undefined,

@@ -37,6 +37,7 @@ Use these words in the Chinese docs, so that each idea has one name on every pag
 | ruler, the slider of Adjust and Clean up      | 刻度尺     |
 | sample image                                  | 示例图片   |
 | screen reader                                 | 屏幕阅读器 |
+| session, the edits kept after Apply           | 会话       |
 | softness, of the cleaned edges                | 柔和度     |
 | source image                                  | 原图       |
 | state                                         | 状态       |

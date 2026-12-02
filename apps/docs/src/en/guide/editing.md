@@ -75,11 +75,13 @@ Crop, Straighten, Redact, Adjust and Clean up open a panel in place of the tools
 
 Inside a panel, the image looks as the result will, Clean up included. Straighten is the exception: it shows the photo without black and white, so the edges of the paper stay visible.
 
-## Preview and Apply
+## Preview and Apply {#apply}
 
 While editing, the viewer previews the edits on a copy of the image of about 2 megapixels, so it stays fast with large photos. Zoomed in, the preview looks softer than the result. Apply computes every edit at full resolution, or at [`maxOutputSize`](../reference/options#maxoutputsize), in a Web Worker.
 
 Apply cannot be interrupted. It blocks the controls and shows a message while it runs. Then the result replaces the image on display, the history empties, and the viewer goes back to the view mode. If Apply fails, the edit stays open, so the user can try again.
+
+Set [`keepSession: true`](../reference/options#keepsession) to edit the photo again after Apply: Edit resumes the same edits with Undo and Redo instead of starting over, and the exported `blob` is still the full-resolution result. The default `false` ends the session after Apply, and a kept later Apply starts from the edits already in the session.
 
 ## What your code receives
 
@@ -125,7 +127,7 @@ pic.on('error', ({ error }) => console.error(error))
 - A new `src`, or [`reload()`](../reference/methods#reload), while editing.
 - A change of `editable` while editing.
 
-After Apply, passing the same `src` again does nothing, so the result stays on display. [`reload()`](../reference/methods#reload) brings back the original.
+After Apply, passing the same `src` again does nothing, so the result stays on display. [`reload()`](../reference/methods#reload) brings back the original, and ends a session kept with `keepSession`.
 
 ## Keyboard
 

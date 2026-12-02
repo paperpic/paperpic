@@ -37,6 +37,7 @@ Use these words in the German docs, so that each idea has one name on every page
 | ruler, the slider of Adjust and Clean up      | Skala              |
 | sample image                                  | Beispielbild       |
 | screen reader                                 | Screenreader       |
+| session, the edits kept after Apply           | Sitzung            |
 | softness, of the cleaned edges                | Weichheit          |
 | source image                                  | Quellbild          |
 | state                                         | Zustand            |

@@ -40,6 +40,7 @@ Use these words in the Spanish docs, so that each idea has one name on every pag
 | sample image                                  | imagen de ejemplo      |
 | screen reader                                 | lector de pantalla     |
 | scroll, the page                              | hacer scroll           |
+| session, the edits kept after Apply           | sesión                 |
 | softness, of the cleaned edges                | suavidad               |
 | source image                                  | imagen original        |
 | state                                         | estado                 |

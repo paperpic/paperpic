@@ -75,11 +75,13 @@ Recortar, Endireitar, Ocultar, Ajustar e Limpar abrem um painel no lugar das fer
 
 Dentro de um painel, a imagem aparece como o resultado vai ficar, com Limpar incluído. Endireitar é a exceção: mostra a foto sem o preto e branco, para que as bordas do papel continuem visíveis.
 
-## Pré-visualização e resultado
+## Pré-visualização e resultado {#apply}
 
 Durante a edição, o visualizador mostra as alterações numa cópia da imagem de cerca de 2 megapixels, para continuar rápido com fotos grandes. Com muito zoom, a pré-visualização parece mais suave que o resultado. Ao aplicar, todas as alterações são calculadas na resolução completa, ou em [`maxOutputSize`](../reference/options#maxoutputsize), num Web Worker.
 
 Depois de iniciada, a aplicação não pode ser interrompida. Ela bloqueia os controles e mostra uma mensagem enquanto roda. Depois, o resultado substitui a imagem na tela, o histórico se esvazia e o visualizador volta ao modo de visualização. Se falhar, a edição continua aberta para o usuário tentar de novo.
+
+Defina [`keepSession: true`](../reference/options#keepsession) para editar a foto novamente depois de Aplicar: Editar retoma as mesmas edições com Desfazer e Refazer em vez de começar de novo, e o `blob` exportado continua sendo o resultado em resolução completa. O padrão `false` encerra a sessão depois de Aplicar, e um Aplicar posterior parte das edições da sessão.
 
 ## O que o seu código recebe
 
@@ -125,7 +127,7 @@ pic.on('error', ({ error }) => console.error(error))
 - Um `src` novo, ou [`reload()`](../reference/methods#reload), durante a edição.
 - Uma mudança de `editable` durante a edição.
 
-Depois de aplicar as alterações, passar o mesmo `src` de novo não faz nada, então o resultado continua na tela. [`reload()`](../reference/methods#reload) traz de volta a original.
+Depois de aplicar as alterações, passar o mesmo `src` de novo não faz nada, então o resultado continua na tela. [`reload()`](../reference/methods#reload) traz de volta a original e encerra uma sessão mantida com `keepSession`.
 
 ## Teclado
 

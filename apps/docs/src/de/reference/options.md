@@ -42,6 +42,13 @@ Beschreibt das Bild für Screenreader. Ohne `alt` überspringen Screenreader das
 
 Ob der Nutzer das Bild bearbeiten kann. Mit `false` ist es ein schreibgeschützter Viewer, und seine Werkzeugleiste bekommt Schaltflächen zum Drehen des Bildes. Diese Drehung ändert nur die Anzeige. Eine Änderung dieser Option während der Bearbeitung verwirft die Änderungen.
 
+### `keepSession`
+
+- **Typ:** `boolean`
+- **Standard:** `false`
+
+Setze `keepSession: true`, um das Foto nach dem Übernehmen erneut zu bearbeiten: Bearbeiten setzt dieselben Änderungen mit Rückgängig und Wiederholen fort, statt von vorn zu beginnen, und das ausgegebene `blob` ist weiterhin das Ergebnis in voller Auflösung. Der Standardwert `false` beendet die Sitzung nach dem Übernehmen. [Bearbeitung](../guide/editing#apply) erklärt den Ablauf.
+
 ### `toolbar`
 
 - **Typ:** `boolean`

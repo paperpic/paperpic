@@ -42,6 +42,13 @@ pic.setOptions({ editable: false })
 
 用户能否编辑图片。设为 `false` 时它是只读查看器，工具栏会增加旋转图片的按钮。这种旋转只改变显示。编辑时修改此选项会放弃所做的修改。
 
+### `keepSession`
+
+- **类型：** `boolean`
+- **默认值：** `false`
+
+设置 `keepSession: true`，即可在应用后再次编辑照片：编辑会继续同一批修改，撤销和重做仍然可用，不必从头开始；导出的 `blob` 仍是全分辨率结果。默认值 `false` 会在应用后结束会话。[编辑](../guide/editing#apply)说明了整个流程。
+
 ### `toolbar`
 
 - **类型：** `boolean`

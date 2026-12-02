@@ -38,6 +38,7 @@ Use these words in the Portuguese docs, so that each idea has one name on every 
 | ruler, the slider of Adjust and Clean up      | régua                 |
 | sample image                                  | imagem de exemplo     |
 | screen reader                                 | leitor de tela        |
+| session, the edits kept after Apply           | sessão                |
 | softness, of the cleaned edges                | suavidade             |
 | source image                                  | imagem original       |
 | state                                         | estado                |

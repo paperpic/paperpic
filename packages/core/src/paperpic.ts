@@ -871,6 +871,20 @@ export class PaperPic {
         return
       }
       const hadFocus = this.hasFocus()
+      if (this.options.keepSession) {
+        // Prototype: keep the base image, the operations and the preview, so the
+        // session can be resumed; only the export becomes the saved file.
+        loaded.release()
+        this.busy = false
+        this.mode = 'view'
+        this.setSaved(exported.blob)
+        this.refresh()
+        this.restoreFocus(hadFocus)
+        this.announce(this.labels.applied)
+        this.emit('apply', exported)
+        this.emit('change', this.getState())
+        return
+      }
       this.busy = false
       this.mode = 'view'
       this.history = createHistory()
@@ -1202,6 +1216,9 @@ export class PaperPic {
     this.history = createHistory()
     this.setPreview(null)
     this.syncRotation()
+    // With keepSession the base image outlives the edits, so the view must fit
+    // it again after a Cancel; the canvas may still be sized for the preview.
+    this.applyViewport()
   }
 
   private addOperation(operation: Operation): void {

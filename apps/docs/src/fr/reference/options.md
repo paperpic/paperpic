@@ -42,6 +42,13 @@ Décrit l’image pour les lecteurs d’écran. Sans `alt`, les lecteurs d’éc
 
 Indique si l’utilisateur peut modifier l’image. Avec `false`, c’est une visionneuse en lecture seule, et sa barre d’outils ajoute des boutons pour faire pivoter l’image. Cette rotation ne change que l’affichage. Changer cette option pendant la modification abandonne les changements.
 
+### `keepSession`
+
+- **Type :** `boolean`
+- **Valeur par défaut :** `false`
+
+Définissez `keepSession: true` pour modifier à nouveau la photo après Appliquer : Modifier reprend les mêmes modifications avec Annuler la dernière action et Rétablir au lieu de repartir de zéro, et le `blob` exporté reste le résultat en pleine résolution. La valeur `false` termine la session après Appliquer. [Modification](../guide/editing#apply) explique le déroulement.
+
 ### `toolbar`
 
 - **Type :** `boolean`
