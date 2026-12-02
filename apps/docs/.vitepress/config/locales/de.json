@@ -25,6 +25,7 @@
   "pages": {
     "guide/introduction": "Was ist PaperPic?",
     "guide/getting-started": "Erste Schritte",
+    "guide/ai-agents": "KI-Coding-Agenten",
     "guide/loading": "Bilder laden",
     "guide/viewer": "Viewer",
     "guide/editing": "Bearbeitung",

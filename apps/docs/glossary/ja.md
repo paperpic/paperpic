@@ -4,7 +4,9 @@ Use these words in the Japanese docs, so that each idea has one name on every pa
 
 | English                                       | 日本語                   |
 | --------------------------------------------- | ------------------------ |
+| agent skill                                   | エージェントスキル       |
 | area, what Redact covers                      | 領域                     |
+| coding agent                                  | コーディングエージェント |
 | container                                     | コンテナー               |
 | corner handle                                 | 角のハンドル             |
 | CSS token                                     | CSS トークン             |

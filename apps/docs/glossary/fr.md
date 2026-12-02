@@ -2,50 +2,52 @@
 
 Use these words in the French docs, so that each idea has one name on every page. Name the controls of the component exactly as [`paperpic-labels.ts`](../.vitepress/theme/components/paperpic-labels.ts) labels them in French, such as "Appliquer" for Apply. [Translating the docs](../../../.github/CONTRIBUTING.md#translating-the-docs) has the other rules.
 
-| English                                       | Français              |
-| --------------------------------------------- | --------------------- |
-| area, what Redact covers                      | zone                  |
-| container                                     | conteneur             |
-| corner handle                                 | poignée d’angle       |
-| CSS token                                     | jeton CSS             |
-| dark mode                                     | mode sombre           |
-| document scanner                              | scanner de documents  |
-| dot, the mark of a tool in use                | point                 |
-| edit bar, the bar at the bottom while editing | barre de modification |
-| edit mode                                     | mode d’édition        |
-| editor                                        | éditeur               |
-| event                                         | événement             |
-| find, the document in the photo               | trouver               |
-| finish, of Clean up                           | finition              |
-| fit, of the image in the viewer               | adapter, adaptation   |
-| guide                                         | Guide                 |
-| keyboard shortcut                             | raccourci clavier     |
-| label, a text of the interface                | libellé               |
-| magnifier                                     | loupe                 |
-| method                                        | méthode               |
-| option                                        | option                |
-| pan, move a zoomed image                      | déplacer              |
-| panel, the controls of an open tool           | panneau               |
-| paper size, of Straighten                     | format de papier      |
-| parent element                                | élément parent        |
-| playground                                    | Playground            |
-| preview                                       | aperçu                |
-| proportions, width to height                  | proportions           |
-| read-only                                     | en lecture seule      |
-| result                                        | résultat              |
-| ruler, the slider of Adjust and Clean up      | règle                 |
-| sample image                                  | image d’exemple       |
-| screen reader                                 | lecteur d’écran       |
-| softness, of the cleaned edges                | douceur               |
-| source image                                  | image source          |
-| state                                         | état                  |
-| tool                                          | outil                 |
-| toolbar, the bar of buttons at the right      | barre d’outils        |
-| type, of TypeScript                           | type                  |
-| view mode                                     | mode d’affichage      |
-| viewer                                        | visionneuse           |
-| wrapper, such as `@paperpic/vue`              | wrapper               |
-| zoom                                          | zoomer                |
+| English                                       | Français               |
+| --------------------------------------------- | ---------------------- |
+| agent skill                                   | skill de l’agent       |
+| area, what Redact covers                      | zone                   |
+| coding agent                                  | agent de programmation |
+| container                                     | conteneur              |
+| corner handle                                 | poignée d’angle        |
+| CSS token                                     | jeton CSS              |
+| dark mode                                     | mode sombre            |
+| document scanner                              | scanner de documents   |
+| dot, the mark of a tool in use                | point                  |
+| edit bar, the bar at the bottom while editing | barre de modification  |
+| edit mode                                     | mode d’édition         |
+| editor                                        | éditeur                |
+| event                                         | événement              |
+| find, the document in the photo               | trouver                |
+| finish, of Clean up                           | finition               |
+| fit, of the image in the viewer               | adapter, adaptation    |
+| guide                                         | Guide                  |
+| keyboard shortcut                             | raccourci clavier      |
+| label, a text of the interface                | libellé                |
+| magnifier                                     | loupe                  |
+| method                                        | méthode                |
+| option                                        | option                 |
+| pan, move a zoomed image                      | déplacer               |
+| panel, the controls of an open tool           | panneau                |
+| paper size, of Straighten                     | format de papier       |
+| parent element                                | élément parent         |
+| playground                                    | Playground             |
+| preview                                       | aperçu                 |
+| proportions, width to height                  | proportions            |
+| read-only                                     | en lecture seule       |
+| result                                        | résultat               |
+| ruler, the slider of Adjust and Clean up      | règle                  |
+| sample image                                  | image d’exemple        |
+| screen reader                                 | lecteur d’écran        |
+| softness, of the cleaned edges                | douceur                |
+| source image                                  | image source           |
+| state                                         | état                   |
+| tool                                          | outil                  |
+| toolbar, the bar of buttons at the right      | barre d’outils         |
+| type, of TypeScript                           | type                   |
+| view mode                                     | mode d’affichage       |
+| viewer                                        | visionneuse            |
+| wrapper, such as `@paperpic/vue`              | wrapper                |
+| zoom                                          | zoomer                 |
 
 The prose says adapter for a fit, so that it never mixes with Ajuster, the tool of brightness and contrast. The buttons keep their labels, Ajuster à la largeur and Ajuster à la hauteur.
 

@@ -4,7 +4,9 @@ Use these words in the Korean docs, so that each idea has one name on every page
 
 | English                                       | 한국어         |
 | --------------------------------------------- | -------------- |
+| agent skill                                   | 에이전트 스킬  |
 | area, what Redact covers                      | 영역           |
+| coding agent                                  | 코딩 에이전트  |
 | container                                     | 컨테이너       |
 | corner handle                                 | 모서리 핸들    |
 | CSS token                                     | CSS 토큰       |

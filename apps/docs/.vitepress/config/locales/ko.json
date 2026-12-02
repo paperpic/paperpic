@@ -25,6 +25,7 @@
   "pages": {
     "guide/introduction": "PaperPic이란?",
     "guide/getting-started": "시작하기",
+    "guide/ai-agents": "AI 코딩 에이전트",
     "guide/loading": "이미지 불러오기",
     "guide/viewer": "뷰어",
     "guide/editing": "편집",

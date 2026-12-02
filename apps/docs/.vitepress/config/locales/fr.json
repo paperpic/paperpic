@@ -25,6 +25,7 @@
   "pages": {
     "guide/introduction": "Qu’est-ce que PaperPic ?",
     "guide/getting-started": "Bien démarrer",
+    "guide/ai-agents": "Agents de programmation",
     "guide/loading": "Charger des images",
     "guide/viewer": "Visionneuse",
     "guide/editing": "Modification",

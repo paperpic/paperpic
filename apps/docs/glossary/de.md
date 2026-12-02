@@ -4,7 +4,9 @@ Use these words in the German docs, so that each idea has one name on every page
 
 | English                                       | Deutsch            |
 | --------------------------------------------- | ------------------ |
+| agent skill                                   | Agent-Skill        |
 | area, what Redact covers                      | Bereich            |
+| coding agent                                  | Coding-Agent       |
 | container                                     | Container          |
 | corner handle                                 | Eckgriff           |
 | CSS token                                     | CSS-Token          |

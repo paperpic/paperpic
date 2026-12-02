@@ -4,7 +4,9 @@ Use these words in the Portuguese docs, so that each idea has one name on every 
 
 | English                                       | Português (Brasil)    |
 | --------------------------------------------- | --------------------- |
+| agent skill                                   | skill do agente       |
 | area, what Redact covers                      | área                  |
+| coding agent                                  | agente de programação |
 | container                                     | contêiner             |
 | corner handle                                 | alça de canto         |
 | CSS token                                     | token CSS             |

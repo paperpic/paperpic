@@ -4,7 +4,9 @@ Use these words in the Chinese docs, so that each idea has one name on every pag
 
 | English                                       | 简体中文   |
 | --------------------------------------------- | ---------- |
+| agent skill                                   | 智能体技能 |
 | area, what Redact covers                      | 区域       |
+| coding agent                                  | 编程智能体 |
 | container                                     | 容器       |
 | corner handle                                 | 角点手柄   |
 | CSS token                                     | CSS 令牌   |

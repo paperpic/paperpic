@@ -25,6 +25,7 @@
   "pages": {
     "guide/introduction": "Что такое PaperPic?",
     "guide/getting-started": "Начало работы",
+    "guide/ai-agents": "ИИ-агенты для программирования",
     "guide/loading": "Загрузка изображений",
     "guide/viewer": "Просмотрщик",
     "guide/editing": "Редактирование",

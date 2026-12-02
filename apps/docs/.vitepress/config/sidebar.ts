@@ -6,7 +6,7 @@ export const sidebar = [
   {
     section: 'guide',
     group: 'introduction',
-    pages: ['guide/introduction', 'guide/getting-started'],
+    pages: ['guide/introduction', 'guide/getting-started', 'guide/ai-agents'],
   },
   {
     section: 'guide',

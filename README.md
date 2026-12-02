@@ -70,7 +70,7 @@ Install the PaperPic skill, so that Claude Code, Cursor, Copilot and other agent
 npx skills add paperpic/paperpic
 ```
 
-Agents can also read the docs from [`llms-full.txt`](https://paperpic.dev/llms-full.txt) or through [Context7](https://context7.com/paperpic/paperpic).
+Agents can also read the docs from [`llms-full.txt`](https://paperpic.dev/llms-full.txt) or through [Context7](https://context7.com/paperpic/paperpic). [AI coding agents](https://paperpic.dev/guide/ai-agents) explains each way.
 
 ## Packages
 

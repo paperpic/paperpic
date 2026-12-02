@@ -4,7 +4,9 @@ Use these words in the Italian docs, so that each idea has one name on every pag
 
 | English                                       | Italiano                    |
 | --------------------------------------------- | --------------------------- |
+| agent skill                                   | skill dell’agente           |
 | area, what Redact covers                      | area                        |
+| coding agent                                  | agente di programmazione    |
 | container                                     | contenitore                 |
 | corner handle                                 | maniglia d’angolo           |
 | CSS token                                     | token CSS                   |
