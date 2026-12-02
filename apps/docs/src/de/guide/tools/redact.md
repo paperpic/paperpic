@@ -1,6 +1,6 @@
 ---
 title: Abdecken
-description: Wie das Werkzeug Abdecken von PaperPic einen Teil eines Fotos mit deckendem Schwarz oder Weiß überdeckt, etwa eine Kontonummer oder eine Unterschrift, sodass das Ergebnis ihn nicht mehr enthält.
+description: Wie Abdecken in PaperPic eine Kontonummer, eine Unterschrift oder einen anderen Bereich deckend schwarz oder weiß überdeckt, auch im Ergebnis.
 ---
 
 # Abdecken

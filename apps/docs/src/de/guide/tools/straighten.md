@@ -1,6 +1,6 @@
 ---
 title: Begradigen
-description: Wie das Werkzeug Begradigen von PaperPic aus einem schräg aufgenommenen Dokumentfoto eine flache Seite macht, wie es das Seitenverhältnis schätzt und wann aspectRatio hilft, mit einer Live-Demo.
+description: Wie Begradigen in PaperPic aus einem schrägen Dokumentfoto eine flache Seite macht, das Seitenverhältnis schätzt und wann aspectRatio hilft. Live-Demo.
 ---
 
 # Begradigen

@@ -1,6 +1,6 @@
 ---
 title: Joindre et numériser
-description: Un exemple complet où l’utilisateur photographie un document ou choisit un fichier, le redresse et le nettoie dans PaperPic, puis envoie le résultat à votre serveur, en JavaScript, Vue et React.
+description: "Exemple complet : l’utilisateur photographie un document, le redresse et le nettoie dans PaperPic, et votre application l’envoie. JavaScript, Vue, React."
 ---
 
 # Joindre et numériser

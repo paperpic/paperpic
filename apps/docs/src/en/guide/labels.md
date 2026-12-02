@@ -1,6 +1,6 @@
 ---
 title: Translating the interface
-description: How to translate PaperPic or change its wording with the labels option, including the texts read to screen readers, and how to follow the language of your app.
+description: How to translate PaperPic or change its wording with the labels option, screen reader texts included, and how to follow the language of your app.
 ---
 
 # Translating the interface

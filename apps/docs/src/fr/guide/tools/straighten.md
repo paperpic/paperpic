@@ -1,6 +1,6 @@
 ---
 title: Redresser
-description: Comment l’outil Redresser de PaperPic transforme la photo d’un document prise de biais en page à plat, comment il estime les proportions et quand utiliser aspectRatio, avec une démo en direct.
+description: Comment Redresser de PaperPic met à plat la photo d’un document prise de biais, comment il estime les proportions et quand utiliser aspectRatio. Avec démo.
 ---
 
 # Redresser

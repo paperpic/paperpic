@@ -1,6 +1,6 @@
 ---
 title: Leistung und Kompatibilität
-description: Wo PaperPic seine Arbeit erledigt, was Bundler, Content Security Policy und serverseitiges Rendern brauchen, wie es mit großen Handyfotos umgeht und welche Browser es unterstützt.
+description: Wo PaperPic arbeitet, was Bundler, CSP und serverseitiges Rendern brauchen, wie es große Handyfotos behandelt und welche Browser es unterstützt.
 ---
 
 # Leistung und Kompatibilität

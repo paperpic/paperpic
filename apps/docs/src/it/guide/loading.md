@@ -1,6 +1,6 @@
 ---
 title: Caricare le immagini
-description: Come dare un’immagine a PaperPic, da un URL, da un file che sceglie l’utente o da un Blob che scarichi, quali formati apre e come il tuo codice sa che l’immagine si è caricata o è fallita.
+description: Come dare un’immagine a PaperPic da un URL, un file scelto o un Blob, quali formati apre e come il tuo codice sa se si è caricata o è fallita.
 ---
 
 # Caricare le immagini

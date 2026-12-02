@@ -1,6 +1,6 @@
 ---
 title: Proporciones fijas
-description: Un ejemplo completo que deja al usuario elegir el tipo de documento, como una hoja Legal o una página de pasaporte, para que Enderezar dé al resultado sus proporciones exactas.
+description: Ejemplo completo en el que el usuario elige el tipo de documento, como una hoja Legal o un pasaporte, y Enderezar le da sus proporciones exactas.
 ---
 
 # Proporciones fijas

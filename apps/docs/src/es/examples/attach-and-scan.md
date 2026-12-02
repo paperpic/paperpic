@@ -1,6 +1,6 @@
 ---
 title: Adjuntar y escanear
-description: Un ejemplo completo en el que el usuario hace una foto de un documento o elige un archivo, lo endereza y lo limpia en PaperPic, y envía el resultado a tu servidor, en JavaScript, Vue y React.
+description: "Ejemplo completo: el usuario fotografía un documento, lo endereza y lo limpia en PaperPic, y tu app sube el resultado. JavaScript, Vue y React."
 ---
 
 # Adjuntar y escanear

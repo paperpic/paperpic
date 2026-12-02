@@ -1,6 +1,6 @@
 ---
 title: Allega e scansiona
-description: Un esempio completo in cui l’utente fotografa un documento o sceglie un file, lo raddrizza e lo pulisce in PaperPic, e invia il risultato al tuo server, in JavaScript, Vue e React.
+description: "Esempio completo: l’utente fotografa un documento, lo raddrizza e lo pulisce in PaperPic, e la tua app carica il risultato. JavaScript, Vue e React."
 ---
 
 # Allega e scansiona

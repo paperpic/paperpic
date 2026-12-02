@@ -1,6 +1,6 @@
 ---
 title: Proportions fixes
-description: Un exemple complet qui laisse l’utilisateur choisir le type de document, comme une feuille US Legal ou une page de passeport, pour que Redresser donne au résultat ses proportions exactes.
+description: Exemple complet où l’utilisateur choisit le type de document, comme une feuille US Legal ou un passeport, et Redresser lui donne ses proportions exactes.
 ---
 
 # Proportions fixes

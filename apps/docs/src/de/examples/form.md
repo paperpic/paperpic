@@ -1,6 +1,6 @@
 ---
 title: Mit einem Formular senden
-description: Ein vollständiges Beispiel, bei dem das Foto eines Belegs in einem Formularfeld liegt, der Nutzer es in PaperPic bearbeitet und das Formular das bearbeitete Bild ohne eigenen Code sendet, in JavaScript, Vue und React.
+description: "Vollständiges Beispiel: Ein Belegfoto liegt in einem Formularfeld, der Nutzer bearbeitet es in PaperPic, das Formular sendet es. JavaScript, Vue, React."
 ---
 
 # Mit einem Formular senden

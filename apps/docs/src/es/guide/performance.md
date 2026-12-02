@@ -1,6 +1,6 @@
 ---
 title: Rendimiento y compatibilidad
-description: Dónde hace PaperPic su trabajo, qué necesitan los empaquetadores, la Content Security Policy y el renderizado en el servidor, cómo trata las fotos grandes de móvil y qué navegadores admite.
+description: Dónde trabaja PaperPic, qué necesitan los empaquetadores, la CSP y el renderizado en servidor, cómo trata las fotos grandes y qué navegadores admite.
 ---
 
 # Rendimiento y compatibilidad

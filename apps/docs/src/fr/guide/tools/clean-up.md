@@ -1,6 +1,6 @@
 ---
 title: Nettoyer
-description: Comment l’outil Nettoyer de PaperPic passe la photo d’un document en gris, ou en noir et blanc net sans ombres, et comment la sensibilité et la douceur changent le résultat, avec une démo en direct.
+description: Comment Nettoyer de PaperPic passe la photo d’un document en gris ou en noir et blanc net sans ombres, et ce que font sensibilité et douceur. Avec démo.
 ---
 
 # Nettoyer

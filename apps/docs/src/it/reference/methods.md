@@ -1,6 +1,6 @@
 ---
 title: Metodi
-description: Tutti i metodi della classe PaperPic, per controllare il visualizzatore dal tuo codice, come zoomare, adattare, ruotare, modificare, applicare, scaricare e ricaricare.
+description: "Tutti i metodi di PaperPic per controllare il visualizzatore dal codice: zoomare, adattare, ruotare, modificare, applicare, scaricare, ricaricare."
 ---
 
 # Metodi

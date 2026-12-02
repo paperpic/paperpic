@@ -1,6 +1,6 @@
 ---
 title: Modifica
-description: Come funziona la modalità di modifica di PaperPic, dal pulsante Modifica fino all’applicazione delle modifiche, con gli strumenti, Annulla l’ultima azione e Ripeti, l’anteprima e gli eventi che riceve il tuo codice.
+description: "Come funziona la modalità di modifica di PaperPic, da Modifica ad Applica: strumenti, annullamento e ripristino, anteprima ed eventi per il tuo codice."
 ---
 
 # Modifica

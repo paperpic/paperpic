@@ -1,6 +1,6 @@
 ---
 title: CSS tokens
-description: The CSS custom properties that theme PaperPic, with their light and dark values, plus its stylesheet, its cascade layer, its public classes and the names of its controls.
+description: The CSS custom properties that theme PaperPic, with light and dark values, plus its stylesheet, cascade layer, public classes and control names.
 ---
 
 # CSS tokens

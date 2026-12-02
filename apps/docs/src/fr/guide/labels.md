@@ -1,6 +1,6 @@
 ---
 title: Traduire l’interface
-description: Comment traduire PaperPic ou changer sa formulation avec l’option labels, y compris les textes lus aux lecteurs d’écran, et comment suivre la langue de votre application.
+description: Comment traduire PaperPic ou changer ses textes avec l’option labels, y compris ceux des lecteurs d’écran, et suivre la langue de votre application.
 ---
 
 # Traduire l’interface

@@ -1,6 +1,6 @@
 ---
 title: Raddrizza
-description: Come lo strumento Raddrizza di PaperPic trasforma la foto di un documento scattata di sbieco in una pagina piatta, come stima le proporzioni e quando usare aspectRatio, con una demo dal vivo.
+description: Come Raddrizza di PaperPic trasforma la foto di un documento scattata di sbieco in una pagina piatta, come stima le proporzioni e quando usare aspectRatio.
 ---
 
 # Raddrizza

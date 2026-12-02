@@ -1,6 +1,6 @@
 ---
 title: Solución de problemas
-description: Qué hacer cuando el visor de PaperPic no tiene altura ni estilos, Tailwind CSS lo cambia, una imagen no carga o no se puede editar, la página se congela al aplicar o una foto grande falla.
+description: Qué hacer si el visor de PaperPic no tiene altura ni estilos, Tailwind CSS lo cambia, una imagen no carga, Aplicar congela la página o una foto falla.
 ---
 
 # Solución de problemas

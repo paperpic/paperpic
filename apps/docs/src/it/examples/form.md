@@ -1,6 +1,6 @@
 ---
 title: Inviare con un modulo
-description: Un esempio completo in cui la foto di uno scontrino va in un campo di un modulo, l’utente la modifica in PaperPic e il modulo invia l’immagine modificata senza codice proprio, in JavaScript, Vue e React.
+description: "Esempio completo: la foto di uno scontrino va in un campo di un modulo, l’utente la modifica in PaperPic e il modulo la invia. JavaScript, Vue e React."
 ---
 
 # Inviare con un modulo

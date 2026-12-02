@@ -1,6 +1,6 @@
 ---
 title: Masquer
-description: Comment l’outil Masquer de PaperPic recouvre une partie d’une photo de noir ou de blanc opaque, comme un numéro de compte ou une signature, pour que le résultat ne la contienne plus.
+description: Comment Masquer de PaperPic recouvre un numéro de compte, une signature ou toute zone de noir ou blanc opaque, pour que le résultat ne la contienne plus.
 ---
 
 # Masquer

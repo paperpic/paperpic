@@ -2,7 +2,7 @@
 layout: home
 title: PaperPic
 titleTemplate: Scanner di documenti e visualizzatore di immagini per il web
-description: "Scanner di documenti e visualizzatore di immagini open source per app web: raddrizza, ritaglia e pulisci foto di scontrini, fatture e altro. JavaScript, Vue e React."
+description: "Scanner di documenti e visualizzatore open source per app web: raddrizza, ritaglia e pulisci foto di scontrini e fatture. JavaScript, Vue, React."
 
 hero:
   name: Paper<span class="name-accent">Pic</span>

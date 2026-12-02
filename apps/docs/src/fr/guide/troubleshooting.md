@@ -1,6 +1,6 @@
 ---
 title: Dépannage
-description: Que faire quand la visionneuse PaperPic n’a ni hauteur ni styles, que Tailwind CSS la modifie, qu’une image ne se charge pas ou ne peut pas être modifiée, que la page se fige pendant l’application des modifications ou qu’une grande photo échoue.
+description: Que faire si la visionneuse PaperPic n’a ni hauteur ni styles, si Tailwind CSS la modifie, si une image ne charge pas ou si Appliquer fige la page.
 ---
 
 # Dépannage

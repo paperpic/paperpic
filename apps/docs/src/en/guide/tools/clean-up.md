@@ -1,6 +1,6 @@
 ---
 title: Clean up
-description: How the Clean up tool of PaperPic turns a photo of a document gray, or into crisp black and white without shadows, and how sensitivity and softness change the result, with a live demo.
+description: How the Clean up tool of PaperPic turns a document photo gray, or crisp black and white without shadows, and what sensitivity and softness do. Live demo.
 ---
 
 # Clean up

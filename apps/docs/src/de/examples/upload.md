@@ -1,6 +1,6 @@
 ---
 title: Auf einen Server hochladen
-description: Ein vollständiges Beispiel, das das in PaperPic bearbeitete Bild an deinen Server sendet und dem Nutzer sagt, ob es gespeichert wurde, in JavaScript, Vue und React.
+description: Vollständiges Beispiel, das das bearbeitete Bild an deinen Server sendet und dem Nutzer sagt, ob es gespeichert wurde. JavaScript, Vue und React.
 ---
 
 # Auf einen Server hochladen

@@ -1,6 +1,6 @@
 ---
 title: Proporções fixas
-description: Um exemplo completo que deixa o usuário escolher o tipo de documento, como uma folha US Legal ou uma página de passaporte, para que Endireitar dê ao resultado as proporções exatas.
+description: Exemplo completo em que o usuário escolhe o tipo de documento, como uma folha US Legal ou um passaporte, e Endireitar dá ao resultado as proporções exatas.
 ---
 
 # Proporções fixas

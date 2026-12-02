@@ -1,6 +1,6 @@
 ---
 title: Styles
-description: Comment intégrer PaperPic à l’apparence de votre application, avec sa feuille de style, ses jetons CSS, le mode sombre, vos propres icônes et une couche de cascade qui laisse gagner votre CSS.
+description: "Comment adapter PaperPic à votre application : feuille de style, jetons CSS, mode sombre, icônes personnalisées et couche de cascade où votre CSS gagne."
 ---
 
 # Styles

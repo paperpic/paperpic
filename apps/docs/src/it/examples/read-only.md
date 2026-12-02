@@ -1,6 +1,6 @@
 ---
 title: Visualizzatore di sola lettura
-description: Un esempio completo di visualizzatore PaperPic di sola lettura per gli allegati di una pratica, con un elenco di documenti, la rotazione e un pulsante di download.
+description: Esempio completo di visualizzatore PaperPic in sola lettura per gli allegati di una pratica, con elenco di documenti, rotazione e pulsante di download.
 ---
 
 # Visualizzatore di sola lettura

@@ -1,6 +1,6 @@
 ---
 title: Limpar
-description: Como a ferramenta Limpar do PaperPic passa a foto de um documento para cinza, ou para um preto e branco nítido sem sombras, e como a sensibilidade e a suavidade mudam o resultado, com uma demo ao vivo.
+description: Como Limpar do PaperPic passa a foto de um documento para cinza ou preto e branco nítido sem sombras, e o que fazem sensibilidade e suavidade. Com demo.
 ---
 
 # Limpar

@@ -1,6 +1,6 @@
 ---
 title: Straighten
-description: How the Straighten tool of PaperPic turns a photo of a document taken at an angle into a flat page, how it estimates the proportions and when to set aspectRatio, with a live demo.
+description: How the Straighten tool of PaperPic turns a photo taken at an angle into a flat page, how it estimates proportions and when to set aspectRatio. Live demo.
 ---
 
 # Straighten

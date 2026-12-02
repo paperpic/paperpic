@@ -1,6 +1,6 @@
 ---
 title: Bearbeitung
-description: Wie der Bearbeitungsmodus von PaperPic funktioniert, von der Schaltfläche Bearbeiten bis zum Übernehmen, mit den Werkzeugen, Rückgängig und Wiederholen, der Vorschau und den Ereignissen für deinen Code.
+description: Wie der Bearbeitungsmodus von PaperPic funktioniert, von Bearbeiten bis Übernehmen, mit Werkzeugen, Rückgängig, Wiederholen, Vorschau und Ereignissen.
 ---
 
 # Bearbeitung

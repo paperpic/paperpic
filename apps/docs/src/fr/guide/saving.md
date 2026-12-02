@@ -1,6 +1,6 @@
 ---
 title: Enregistrer le résultat
-description: Comment PaperPic remet l’image modifiée, comment choisir son format et sa taille, comment l’envoyer, et comment fonctionnent le bouton de téléchargement et son événement.
+description: Comment PaperPic remet l’image modifiée, comment choisir format et taille, l’envoyer, et comment marchent le bouton de téléchargement et son événement.
 ---
 
 # Enregistrer le résultat

@@ -1,6 +1,6 @@
 ---
 title: Vue
-description: Comment le composant PaperPic pour Vue fait correspondre les options, les événements et les méthodes du cœur à des props, des événements de composant et une template ref.
+description: Comment le composant Vue de PaperPic traduit les options, événements et méthodes du cœur en props, événements de composant et template ref.
 ---
 
 # Vue

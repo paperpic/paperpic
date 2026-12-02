@@ -1,6 +1,6 @@
 ---
 title: Token CSS
-description: Le proprietà personalizzate CSS che danno stile a PaperPic, con i loro valori chiari e scuri, più il suo foglio di stile, il suo livello di cascata, le sue classi pubbliche e i nomi dei suoi controlli.
+description: Le proprietà CSS personalizzate di PaperPic, con valori chiari e scuri, più foglio di stile, livello di cascata, classi pubbliche e nomi dei controlli.
 ---
 
 # Token CSS

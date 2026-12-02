@@ -1,6 +1,6 @@
 ---
 title: Méthodes
-description: Toutes les méthodes de la classe PaperPic, pour piloter la visionneuse depuis votre code, comme zoomer, adapter, faire pivoter, modifier, appliquer, télécharger et recharger.
+description: "Toutes les méthodes de PaperPic pour piloter la visionneuse depuis votre code : zoomer, adapter, pivoter, modifier, appliquer, télécharger, recharger."
 ---
 
 # Méthodes

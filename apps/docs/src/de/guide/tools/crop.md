@@ -1,6 +1,6 @@
 ---
 title: Zuschneiden
-description: Wie das Werkzeug Zuschneiden von PaperPic den Teil eines Fotos behält, der das Dokument zeigt, mit Eckgriffen, einer Lupe auf Touchscreens und der Tastatur.
+description: Wie Zuschneiden in PaperPic den Teil eines Fotos behält, der das Dokument zeigt, mit Eckgriffen, einer Lupe auf Touchscreens und der Tastatur.
 ---
 
 # Zuschneiden

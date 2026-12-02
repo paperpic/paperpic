@@ -1,6 +1,6 @@
 ---
 title: Risoluzione dei problemi
-description: Cosa fare quando il visualizzatore di PaperPic non ha altezza o stile, Tailwind CSS lo modifica, un’immagine non si carica o non si può modificare, la pagina si blocca mentre si applicano le modifiche o una foto grande fallisce.
+description: Cosa fare se PaperPic non ha altezza o stile, Tailwind CSS lo cambia, un’immagine non si carica, Applica blocca la pagina o una foto grande fallisce.
 ---
 
 # Risoluzione dei problemi

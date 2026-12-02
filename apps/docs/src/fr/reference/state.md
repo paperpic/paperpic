@@ -1,6 +1,6 @@
 ---
 title: État
-description: Ce que renvoie getState() et ce qu’envoie l’événement change, comme le statut de l’image, le mode, le zoom, les changements et s’il y a quelque chose à appliquer, et comment y synchroniser vos propres commandes.
+description: Ce que renvoient getState() et l’événement change, du statut de l’image au mode, au zoom et aux changements, et comment y synchroniser vos commandes.
 ---
 
 # État

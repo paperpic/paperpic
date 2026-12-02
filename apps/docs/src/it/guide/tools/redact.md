@@ -1,6 +1,6 @@
 ---
 title: Copri
-description: Come lo strumento Copri di PaperPic copre parte di una foto con nero o bianco pieni, come un numero di conto o una firma, così il risultato non la contiene più.
+description: Come Copri di PaperPic copre un numero di conto, una firma o qualsiasi zona con nero o bianco pieni, così il risultato non la contiene più.
 ---
 
 # Copri

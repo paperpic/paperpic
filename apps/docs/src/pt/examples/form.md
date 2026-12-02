@@ -1,6 +1,6 @@
 ---
 title: Enviar com um formulário
-description: Um exemplo completo em que a foto de um recibo vai num campo de um formulário, o usuário a edita no PaperPic e o formulário envia a imagem editada sem código próprio, em JavaScript, Vue e React.
+description: "Exemplo completo: a foto de um recibo vai num campo de formulário, o usuário a edita no PaperPic e o formulário a envia. JavaScript, Vue e React."
 ---
 
 # Enviar com um formulário

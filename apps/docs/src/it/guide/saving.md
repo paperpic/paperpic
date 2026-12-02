@@ -1,6 +1,6 @@
 ---
 title: Salvare il risultato
-description: Come PaperPic consegna l’immagine modificata, come sceglierne formato e dimensione, come caricarla, e come funzionano il pulsante di download e il suo evento.
+description: Come PaperPic consegna l’immagine modificata, come sceglierne formato e dimensione, come caricarla e come funzionano il pulsante di download e l’evento.
 ---
 
 # Salvare il risultato

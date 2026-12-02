@@ -1,6 +1,6 @@
 ---
 title: Playground dal vivo
-description: "Prova dal vivo il componente Vue di PaperPic: ingrandisci, sposta, ritaglia, raddrizza, ruota, capovolgi, regola, pulisci e scarica uno scontrino di esempio o una tua immagine nel browser."
+description: "Prova PaperPic dal vivo nel browser: ingrandisci, ritaglia, raddrizza, ruota, regola e pulisci uno scontrino di esempio o una tua immagine, poi scaricala."
 layout: page
 ---
 

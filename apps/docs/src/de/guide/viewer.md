@@ -1,6 +1,6 @@
 ---
 title: Viewer
-description: Wie man in PaperPic ein Dokumentbild zoomt, verschiebt und einpasst, was die Werkzeugleiste bietet und wie man ein Bild schreibgeschützt zeigt, mit einer Live-Demo.
+description: Wie man in PaperPic ein Dokumentbild zoomt, verschiebt und einpasst, was die Werkzeugleiste bietet und wie man es schreibgeschützt zeigt. Mit Live-Demo.
 ---
 
 # Viewer

@@ -1,6 +1,6 @@
 ---
 title: Regola
-description: Come lo strumento Regola di PaperPic cambia la luminosità e il contrasto dell’immagine di un documento con un righello dal vivo, e come impostarli dal codice.
+description: Come lo strumento Regola di PaperPic cambia luminosità e contrasto dell’immagine di un documento con un righello dal vivo, e come impostarli dal codice.
 ---
 
 # Regola

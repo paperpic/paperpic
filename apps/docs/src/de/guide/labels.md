@@ -1,6 +1,6 @@
 ---
 title: Die Oberfläche übersetzen
-description: Wie du PaperPic mit der Option labels übersetzt oder seine Wortwahl änderst, einschließlich der Texte für Screenreader, und wie es der Sprache deiner App folgt.
+description: Wie du PaperPic mit der Option labels übersetzt oder umformulierst, Screenreader-Texte eingeschlossen, und wie es der Sprache deiner App folgt.
 ---
 
 # Die Oberfläche übersetzen

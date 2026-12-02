@@ -1,6 +1,6 @@
 ---
 title: Stato
-description: Cosa restituisce getState() e invia l’evento change, come lo stato dell’immagine, la modalità, lo zoom, i cambiamenti e se c’è qualcosa da applicare, e come sincronizzare i tuoi controlli.
+description: Cosa restituiscono getState() e l’evento change, dallo stato dell’immagine a modalità, zoom e cambiamenti, e come sincronizzare i tuoi controlli.
 ---
 
 # Stato

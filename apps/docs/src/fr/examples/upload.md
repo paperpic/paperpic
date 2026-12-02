@@ -1,6 +1,6 @@
 ---
 title: Envoyer à un serveur
-description: Un exemple complet qui envoie à votre serveur l’image modifiée dans PaperPic et indique à l’utilisateur si elle a été enregistrée, en JavaScript, Vue et React.
+description: Exemple complet qui envoie à votre serveur l’image modifiée dans PaperPic et dit à l’utilisateur si elle a été enregistrée. JavaScript, Vue et React.
 ---
 
 # Envoyer à un serveur

@@ -1,6 +1,6 @@
 ---
 title: Schreibgeschützter Viewer
-description: Ein vollständiges Beispiel für einen schreibgeschützten PaperPic-Viewer für die Anhänge einer Akte, mit einer Dokumentliste, Drehung und einer Download-Schaltfläche.
+description: Vollständiges Beispiel für einen schreibgeschützten PaperPic-Viewer für die Anhänge einer Akte, mit Dokumentliste, Drehung und Download-Schaltfläche.
 ---
 
 # Schreibgeschützter Viewer

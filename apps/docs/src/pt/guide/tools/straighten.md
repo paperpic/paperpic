@@ -1,6 +1,6 @@
 ---
 title: Endireitar
-description: Como a ferramenta Endireitar do PaperPic transforma a foto de um documento tirada em ângulo numa página plana, como estima as proporções e quando usar aspectRatio, com uma demo ao vivo.
+description: Como Endireitar do PaperPic transforma a foto de um documento tirada em ângulo numa página plana, como estima as proporções e quando usar aspectRatio.
 ---
 
 # Endireitar

@@ -1,6 +1,6 @@
 ---
 title: Playground en vivo
-description: "Prueba en vivo el componente de Vue de PaperPic: haz zoom, desplaza, recorta, endereza, gira, voltea, ajusta, limpia y descarga un tique de ejemplo o tu propia imagen en tu navegador."
+description: "Prueba PaperPic en vivo en tu navegador: haz zoom, recorta, endereza, gira, ajusta y limpia un tique de ejemplo o tu propia imagen, y descárgala."
 layout: page
 ---
 

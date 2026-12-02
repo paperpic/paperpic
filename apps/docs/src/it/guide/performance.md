@@ -1,6 +1,6 @@
 ---
 title: Prestazioni e compatibilità
-description: Dove PaperPic fa il suo lavoro, cosa richiedono bundler, Content Security Policy e rendering lato server, come gestisce le grandi foto da telefono e quali browser supporta.
+description: Dove lavora PaperPic, cosa richiedono bundler, CSP e rendering lato server, come gestisce le grandi foto da telefono e quali browser supporta.
 ---
 
 # Prestazioni e compatibilità

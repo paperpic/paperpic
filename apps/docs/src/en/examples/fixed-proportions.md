@@ -1,6 +1,6 @@
 ---
 title: Fixed proportions
-description: A complete example that lets the user pick the type of document, such as a Legal sheet or a passport page, so that Straighten gives the result its exact proportions.
+description: Complete example where the user picks the type of document, such as a Legal sheet or a passport page, and Straighten gives it its exact proportions.
 ---
 
 # Fixed proportions

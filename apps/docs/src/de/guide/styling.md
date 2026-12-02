@@ -1,6 +1,6 @@
 ---
 title: Gestaltung
-description: Wie du PaperPic in das Aussehen deiner App einfügst, mit seinem Stylesheet, seinen CSS-Token, dem Dunkelmodus, eigenen Icons und einer Kaskadenebene, die dein CSS gewinnen lässt.
+description: "Wie du PaperPic an das Design deiner App anpasst: Stylesheet, CSS-Token, Dunkelmodus, eigene Icons und eine Kaskadenebene, in der dein CSS gewinnt."
 ---
 
 # Gestaltung

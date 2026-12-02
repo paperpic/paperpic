@@ -1,6 +1,6 @@
 ---
 title: Edición
-description: Cómo funciona el modo de edición de PaperPic, desde el botón Editar hasta que se aplican los cambios, con las herramientas, Deshacer y Rehacer, la vista previa y los eventos que recibe tu código.
+description: "Cómo funciona el modo de edición de PaperPic, de Editar a Aplicar: las herramientas, Deshacer y Rehacer, la vista previa y los eventos para tu código."
 ---
 
 # Edición

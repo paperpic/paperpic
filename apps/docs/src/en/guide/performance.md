@@ -1,6 +1,6 @@
 ---
 title: Performance and support
-description: Where PaperPic does its work, what bundlers, Content Security Policy and server-side rendering need, how it handles large phone photos, and which browsers it supports.
+description: Where PaperPic does its work, what bundlers, CSP and server-side rendering need, how it handles large phone photos, and which browsers it supports.
 ---
 
 # Performance and support

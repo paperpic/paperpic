@@ -1,6 +1,6 @@
 ---
 title: Editar en un diálogo
-description: Un ejemplo completo que abre PaperPic en un diálogo para editar una foto y lo cierra cuando el usuario aplica o cancela los cambios, en JavaScript, Vue y React.
+description: Ejemplo completo que abre PaperPic en un diálogo para editar una foto y lo cierra cuando el usuario aplica o cancela. JavaScript, Vue y React.
 ---
 
 # Editar en un diálogo

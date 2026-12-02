@@ -1,6 +1,6 @@
 ---
 title: Playground ao vivo
-description: "Experimente ao vivo o componente Vue do PaperPic: amplie, mova, recorte, endireite, gire, espelhe, ajuste, limpe e baixe um recibo de exemplo ou a sua própria imagem no navegador."
+description: "Experimente o PaperPic ao vivo no navegador: amplie, recorte, endireite, gire, ajuste e limpe um recibo de exemplo ou a sua imagem, e baixe o resultado."
 layout: page
 ---
 

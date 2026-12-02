@@ -1,6 +1,6 @@
 ---
 title: Limpiar
-description: Cómo la herramienta Limpiar de PaperPic pasa la foto de un documento a gris, o a un blanco y negro nítido sin sombras, y cómo cambian el resultado la sensibilidad y la suavidad, con una demo en vivo.
+description: Cómo Limpiar de PaperPic pasa la foto de un documento a gris o a blanco y negro nítido sin sombras, y qué hacen la sensibilidad y la suavidad. Con demo.
 ---
 
 # Limpiar

@@ -1,6 +1,6 @@
 ---
 title: CSS-Token
-description: Die CSS Custom Properties, die PaperPic gestalten, mit ihren hellen und dunklen Werten, dazu sein Stylesheet, seine Kaskadenebene, seine öffentlichen Klassen und die Namen seiner Bedienelemente.
+description: Die CSS Custom Properties von PaperPic mit hellen und dunklen Werten, dazu Stylesheet, Kaskadenebene, öffentliche Klassen und Namen der Bedienelemente.
 ---
 
 # CSS-Token

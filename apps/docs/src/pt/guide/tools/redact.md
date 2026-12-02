@@ -1,6 +1,6 @@
 ---
 title: Ocultar
-description: Como a ferramenta Ocultar do PaperPic cobre parte de uma foto com preto ou branco sólidos, como um número de conta ou uma assinatura, para que o resultado deixe de contê-la.
+description: Como Ocultar do PaperPic cobre um número de conta, uma assinatura ou qualquer área com preto ou branco sólidos, para que o resultado deixe de contê-la.
 ---
 
 # Ocultar

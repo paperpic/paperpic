@@ -2,7 +2,7 @@
 layout: home
 title: PaperPic
 titleTemplate: Dokumentenscanner und Bild-Viewer für das Web
-description: "Open-Source-Dokumentenscanner und Bild-Viewer für Web-Apps: Fotos von Belegen, Rechnungen und mehr begradigen, beschneiden und bereinigen. JavaScript, Vue und React."
+description: "Open-Source-Dokumentenscanner und Bild-Viewer für Web-Apps: Fotos von Belegen und Rechnungen begradigen, beschneiden, bereinigen. JavaScript, Vue, React."
 
 hero:
   name: Paper<span class="name-accent">Pic</span>

@@ -1,6 +1,6 @@
 ---
 title: Fehlerbehebung
-description: Was zu tun ist, wenn der Viewer von PaperPic keine Höhe oder keine Gestaltung hat, Tailwind CSS ihn verändert, ein Bild nicht lädt oder sich nicht bearbeiten lässt, die Seite beim Übernehmen einfriert oder ein großes Foto fehlschlägt.
+description: Hilfe, wenn der PaperPic-Viewer keine Höhe oder Styles hat, Tailwind CSS stört, ein Bild nicht lädt, Übernehmen hängt oder ein großes Foto fehlschlägt.
 ---
 
 # Fehlerbehebung

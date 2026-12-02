@@ -1,6 +1,6 @@
 ---
 title: Ajustar
-description: Cómo la herramienta Ajustar de PaperPic cambia el brillo y el contraste de la imagen de un documento con una regla en vivo, y cómo fijarlos desde el código.
+description: Cómo la herramienta Ajustar de PaperPic cambia el brillo y el contraste de un documento con una regla en vivo, y cómo fijarlos desde el código.
 ---
 
 # Ajustar

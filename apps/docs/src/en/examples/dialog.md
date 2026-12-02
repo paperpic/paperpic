@@ -1,6 +1,6 @@
 ---
 title: Edit in a dialog
-description: A complete example that opens PaperPic in a dialog to edit a photo, and closes the dialog when the user applies or cancels the changes, in plain JavaScript, Vue and React.
+description: Complete example that opens PaperPic in a dialog to edit a photo, and closes it when the user applies or cancels. JavaScript, Vue and React.
 ---
 
 # Edit in a dialog

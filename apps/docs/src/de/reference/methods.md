@@ -1,6 +1,6 @@
 ---
 title: Methoden
-description: Alle Methoden der Klasse PaperPic, um den Viewer aus deinem Code zu steuern, etwa zoomen, anpassen, drehen, bearbeiten, übernehmen, herunterladen und neu laden.
+description: "Alle Methoden der Klasse PaperPic, um den Viewer aus deinem Code zu steuern: zoomen, anpassen, drehen, bearbeiten, übernehmen, herunterladen, neu laden."
 ---
 
 # Methoden

@@ -1,6 +1,6 @@
 ---
 title: Visor
-description: Cómo se hace zoom, se desplaza y se encaja la imagen de un documento en PaperPic, qué ofrece la barra de herramientas y cómo mostrar una imagen de solo lectura, con una demo en vivo.
+description: Cómo hacer zoom, desplazar y encajar la imagen de un documento en PaperPic, qué ofrece la barra de herramientas y cómo mostrarla en solo lectura. Con demo.
 ---
 
 # Visor

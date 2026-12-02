@@ -1,6 +1,6 @@
 ---
 title: Bereinigen
-description: Wie das Werkzeug Bereinigen von PaperPic das Foto eines Dokuments in Graustufen oder in klares Schwarzweiß ohne Schatten verwandelt und wie Empfindlichkeit und Weichheit das Ergebnis ändern, mit einer Live-Demo.
+description: Wie Bereinigen in PaperPic ein Dokumentfoto in Graustufen oder schattenfreies Schwarzweiß verwandelt und was Empfindlichkeit und Weichheit tun. Live-Demo.
 ---
 
 # Bereinigen

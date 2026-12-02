@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: What to do when the PaperPic viewer has no height or no style, Tailwind CSS changes it, an image does not load or cannot be edited, the page freezes on Apply, or a large photo fails.
+description: Fixes for a PaperPic viewer with no height or style, Tailwind CSS conflicts, images that do not load or edit, a freeze on Apply and large photos that fail.
 ---
 
 # Troubleshooting

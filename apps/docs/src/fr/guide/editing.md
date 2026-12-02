@@ -1,6 +1,6 @@
 ---
 title: Modification
-description: Comment fonctionne le mode d’édition de PaperPic, du bouton Modifier jusqu’à l’application des modifications, avec les outils, Annuler la dernière action et Rétablir, l’aperçu et les événements que reçoit votre code.
+description: "Comment fonctionne le mode d’édition de PaperPic, de Modifier à l’application : outils, annulation et rétablissement, aperçu et événements pour votre code."
 ---
 
 # Modification

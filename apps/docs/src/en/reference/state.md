@@ -1,6 +1,6 @@
 ---
 title: State
-description: What getState() returns and the change event carries, such as the status of the image, the mode, the zoom, the edits and whether there is something to apply, and how to keep controls of your own in step with it.
+description: What getState() returns and the change event carries, from the image status and mode to the zoom and the edits, and how to sync your own controls with it.
 ---
 
 # State

@@ -1,6 +1,6 @@
 ---
 title: Barre d’outils personnalisée
-description: Un exemple complet qui masque la barre d’outils intégrée de PaperPic et pilote la visionneuse depuis vos propres boutons, tenus à jour avec l’état de la visionneuse.
+description: Exemple complet qui masque la barre d’outils de PaperPic et pilote la visionneuse depuis vos propres boutons, tenus à jour avec son état.
 ---
 
 # Barre d’outils personnalisée

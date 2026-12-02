@@ -1,6 +1,6 @@
 ---
 title: Pulisci
-description: Come lo strumento Pulisci di PaperPic porta la foto di un documento in grigio, o in un bianco e nero nitido senza ombre, e come sensibilità e morbidezza cambiano il risultato, con una demo dal vivo.
+description: Come Pulisci di PaperPic porta la foto di un documento in grigio o in un bianco e nero nitido senza ombre, e cosa fanno sensibilità e morbidezza. Con demo.
 ---
 
 # Pulisci

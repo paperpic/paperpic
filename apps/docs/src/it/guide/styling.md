@@ -1,6 +1,6 @@
 ---
 title: Stili
-description: Come adattare PaperPic all’aspetto della tua app, con il suo foglio di stile, i suoi token CSS, la modalità scura, le tue icone e un livello di cascata che lascia vincere il tuo CSS.
+description: "Come adattare PaperPic all’aspetto della tua app: foglio di stile, token CSS, modalità scura, icone tue e un livello di cascata in cui vince il tuo CSS."
 ---
 
 # Stili

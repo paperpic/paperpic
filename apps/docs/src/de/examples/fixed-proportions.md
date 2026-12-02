@@ -1,6 +1,6 @@
 ---
 title: Feste Seitenverhältnisse
-description: Ein vollständiges Beispiel, bei dem der Nutzer die Dokumentart wählt, etwa ein US-Legal-Blatt oder eine Passseite, damit Begradigen dem Ergebnis sein genaues Seitenverhältnis gibt.
+description: "Vollständiges Beispiel: Der Nutzer wählt die Dokumentart, etwa US-Legal oder eine Passseite, und Begradigen gibt dem Ergebnis ihr genaues Seitenverhältnis."
 ---
 
 # Feste Seitenverhältnisse

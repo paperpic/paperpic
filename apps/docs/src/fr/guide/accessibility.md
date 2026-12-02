@@ -1,6 +1,6 @@
 ---
 title: Accessibilité
-description: Comment PaperPic fonctionne avec le clavier, les lecteurs d’écran et les écrans tactiles, quelles préférences il respecte et ce que votre application doit fournir.
+description: Comment PaperPic marche au clavier, avec les lecteurs d’écran et sur écran tactile, quelles préférences il respecte et ce que votre application fournit.
 ---
 
 # Accessibilité

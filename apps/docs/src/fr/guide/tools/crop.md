@@ -1,6 +1,6 @@
 ---
 title: Recadrer
-description: Comment l’outil Recadrer de PaperPic garde la partie de la photo qui contient le document, avec des poignées d’angle, une loupe sur les écrans tactiles et le clavier.
+description: Comment Recadrer de PaperPic garde la partie de la photo qui contient le document, avec des poignées d’angle, une loupe sur écran tactile et le clavier.
 ---
 
 # Recadrer

@@ -1,6 +1,6 @@
 ---
 title: Eigene Werkzeugleiste
-description: Ein vollständiges Beispiel, das die eingebaute Werkzeugleiste von PaperPic ausblendet und den Viewer über eigene Schaltflächen steuert, die mit seinem Zustand Schritt halten.
+description: Vollständiges Beispiel, das die Werkzeugleiste von PaperPic ausblendet und den Viewer über eigene Schaltflächen steuert, die seinem Zustand folgen.
 ---
 
 # Eigene Werkzeugleiste

@@ -1,6 +1,6 @@
 ---
 title: Anhängen und scannen
-description: Ein vollständiges Beispiel, in dem der Nutzer ein Dokument fotografiert oder eine Datei wählt, sie in PaperPic begradigt und bereinigt und das Ergebnis an deinen Server sendet, in JavaScript, Vue und React.
+description: "Vollständiges Beispiel: Der Nutzer fotografiert ein Dokument, begradigt und bereinigt es in PaperPic, und deine App lädt es hoch. JavaScript, Vue, React."
 ---
 
 # Anhängen und scannen

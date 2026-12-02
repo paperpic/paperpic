@@ -1,6 +1,6 @@
 ---
 title: Modificare in una finestra di dialogo
-description: Un esempio completo che apre PaperPic in una finestra di dialogo per modificare una foto, e la chiude quando l’utente applica o annulla i cambiamenti, in JavaScript, Vue e React.
+description: Esempio completo che apre PaperPic in un dialogo per modificare una foto e lo chiude quando l’utente applica o annulla. JavaScript, Vue e React.
 ---
 
 # Modificare in una finestra di dialogo

@@ -1,6 +1,6 @@
 ---
 title: Attach and scan
-description: A complete example where the user takes a photo of a document or picks a file, straightens and cleans it up in PaperPic, and sends the result to your server, in plain JavaScript, Vue and React.
+description: "Complete example: the user photographs a document, straightens and cleans it up in PaperPic, and your app uploads the result. JavaScript, Vue and React."
 ---
 
 # Attach and scan

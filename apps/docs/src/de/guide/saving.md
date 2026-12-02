@@ -1,6 +1,6 @@
 ---
 title: Das Ergebnis speichern
-description: Wie PaperPic das bearbeitete Bild übergibt, wie du Format und Größe wählst, wie du es hochlädst und wie die Download-Schaltfläche und ihr Ereignis funktionieren.
+description: Wie PaperPic das bearbeitete Bild übergibt, wie du Format und Größe wählst, es hochlädst und wie die Download-Schaltfläche und ihr Ereignis funktionieren.
 ---
 
 # Das Ergebnis speichern

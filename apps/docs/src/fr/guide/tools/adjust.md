@@ -1,6 +1,6 @@
 ---
 title: Ajuster
-description: Comment l’outil Ajuster de PaperPic change la luminosité et le contraste de l’image d’un document avec une règle en direct, et comment les régler depuis le code.
+description: Comment l’outil Ajuster de PaperPic change la luminosité et le contraste d’un document avec une règle en direct, et comment les régler depuis le code.
 ---
 
 # Ajuster

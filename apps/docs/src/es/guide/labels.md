@@ -1,6 +1,6 @@
 ---
 title: Traducir la interfaz
-description: Cómo traducir PaperPic o cambiar sus palabras con la opción labels, incluidos los textos que se leen a los lectores de pantalla, y cómo seguir el idioma de tu app.
+description: Cómo traducir PaperPic o cambiar sus textos con la opción labels, incluidos los de los lectores de pantalla, y cómo seguir el idioma de tu app.
 ---
 
 # Traducir la interfaz

@@ -1,6 +1,6 @@
 ---
 title: Jetons CSS
-description: Les propriétés personnalisées CSS qui définissent le thème de PaperPic, avec leurs valeurs claires et sombres, ainsi que sa feuille de style, sa couche de cascade, ses classes publiques et les noms de ses contrôles.
+description: Les propriétés CSS personnalisées du thème de PaperPic, valeurs claires et sombres, plus sa feuille de style, sa couche de cascade et ses classes.
 ---
 
 # Jetons CSS

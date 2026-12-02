@@ -1,6 +1,6 @@
 ---
 title: Estilos
-description: Como encaixar o PaperPic na aparência do seu app, com a folha de estilo, os tokens CSS, o modo escuro, os seus próprios ícones e uma camada de cascata que deixa o seu CSS vencer.
+description: "Como adaptar o PaperPic ao visual do seu app: folha de estilo, tokens CSS, modo escuro, ícones próprios e uma camada de cascata em que o seu CSS vence."
 ---
 
 # Estilos

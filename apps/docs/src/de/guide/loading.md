@@ -1,6 +1,6 @@
 ---
 title: Bilder laden
-description: Wie du PaperPic ein Bild gibst, aus einer URL, einer Datei, die der Nutzer wählt, oder einem Blob, den du abrufst, welche Formate es öffnet und wie dein Code erfährt, dass das Bild geladen oder fehlgeschlagen ist.
+description: Wie du PaperPic ein Bild aus einer URL, einer Datei oder einem Blob gibst, welche Formate es öffnet und wie dein Code erfährt, ob es geladen wurde.
 ---
 
 # Bilder laden

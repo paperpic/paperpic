@@ -1,6 +1,6 @@
 ---
 title: Live-Playground
-description: "Probiere die Vue-Komponente von PaperPic live aus: Zoome, verschiebe, schneide zu, begradige, drehe, spiegle, passe an, bereinige und lade einen Beispielbeleg oder dein eigenes Bild im Browser herunter."
+description: "Probiere PaperPic live im Browser aus: Zoome, schneide zu, begradige, drehe und bereinige einen Beispielbeleg oder dein eigenes Bild und lade es herunter."
 layout: page
 ---
 

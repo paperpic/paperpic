@@ -1,6 +1,6 @@
 ---
 title: Charger des images
-description: Comment donner une image à PaperPic, depuis une URL, un fichier choisi par l’utilisateur ou un Blob que vous récupérez, quels formats il ouvre, et comment votre code sait que l’image a chargé ou échoué.
+description: Comment donner une image à PaperPic depuis une URL, un fichier ou un Blob, quels formats il ouvre et comment votre code sait si elle a chargé ou échoué.
 ---
 
 # Charger des images

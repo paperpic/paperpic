@@ -1,6 +1,6 @@
 ---
 title: ¿Qué es PaperPic?
-description: PaperPic es un escáner de documentos y visor de imágenes open source para apps web. Permite enderezar, recortar y limpiar fotos de documentos antes de que tu app las guarde, y hacer zoom para leerlas.
+description: "PaperPic es un escáner de documentos y visor de imágenes open source para apps web: endereza, recorta y limpia fotos de documentos y haz zoom para leerlas."
 ---
 
 # ¿Qué es PaperPic?

@@ -1,6 +1,6 @@
 ---
 title: Visionneuse en lecture seule
-description: Un exemple complet de visionneuse PaperPic en lecture seule pour les pièces jointes d’un dossier, avec une liste de documents, la rotation et un bouton de téléchargement.
+description: Exemple complet de visionneuse PaperPic en lecture seule pour les pièces jointes d’un dossier, avec liste de documents, rotation et téléchargement.
 ---
 
 # Visionneuse en lecture seule

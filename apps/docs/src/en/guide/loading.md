@@ -1,6 +1,6 @@
 ---
 title: Loading images
-description: How to give PaperPic an image, from a URL, a file the user picks or a Blob you fetch, which formats it opens, and how your code learns that the image loaded or failed.
+description: How to give PaperPic an image from a URL, a picked file or a Blob, which formats it opens, and how your code learns that it loaded or failed.
 ---
 
 # Loading images

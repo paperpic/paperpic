@@ -1,6 +1,6 @@
 ---
 title: Visualizador
-description: Como dar zoom, mover e encaixar a imagem de um documento no PaperPic, o que a barra de ferramentas oferece e como mostrar uma imagem somente leitura, com uma demo ao vivo.
+description: Como dar zoom, mover e encaixar a imagem de um documento no PaperPic, o que a barra de ferramentas oferece e como mostrá-la somente leitura. Com demo.
 ---
 
 # Visualizador

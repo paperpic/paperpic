@@ -1,6 +1,6 @@
 ---
 title: Performances et compatibilité
-description: Où PaperPic fait son travail, ce que demandent les bundlers, la Content Security Policy et le rendu côté serveur, comment il traite les grandes photos de téléphone et quels navigateurs il prend en charge.
+description: Où PaperPic travaille, ce que demandent les bundlers, la CSP et le rendu côté serveur, comment il traite les grandes photos et quels navigateurs il gère.
 ---
 
 # Performances et compatibilité

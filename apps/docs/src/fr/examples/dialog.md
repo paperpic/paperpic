@@ -1,6 +1,6 @@
 ---
 title: Modifier dans une boîte de dialogue
-description: Un exemple complet qui ouvre PaperPic dans une boîte de dialogue pour modifier une photo, et la ferme quand l’utilisateur applique ou annule les changements, en JavaScript, Vue et React.
+description: Exemple complet qui ouvre PaperPic dans une boîte de dialogue et la ferme quand l’utilisateur applique ou annule. JavaScript, Vue et React.
 ---
 
 # Modifier dans une boîte de dialogue

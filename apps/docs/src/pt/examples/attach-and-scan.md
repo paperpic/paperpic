@@ -1,6 +1,6 @@
 ---
 title: Anexar e digitalizar
-description: Um exemplo completo em que o usuário fotografa um documento ou escolhe um arquivo, endireita e limpa no PaperPic e envia o resultado ao seu servidor, em JavaScript, Vue e React.
+description: "Exemplo completo: o usuário fotografa um documento, endireita e limpa no PaperPic, e o seu app envia o resultado. JavaScript, Vue e React."
 ---
 
 # Anexar e digitalizar

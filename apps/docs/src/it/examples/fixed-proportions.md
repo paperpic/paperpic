@@ -1,6 +1,6 @@
 ---
 title: Proporzioni fisse
-description: Un esempio completo che lascia scegliere all’utente il tipo di documento, come un foglio US Legal o una pagina di passaporto, perché Raddrizza dia al risultato le sue proporzioni esatte.
+description: Esempio completo in cui l’utente sceglie il tipo di documento, come un foglio US Legal o un passaporto, e Raddrizza gli dà le proporzioni esatte.
 ---
 
 # Proporzioni fisse

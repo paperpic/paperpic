@@ -1,6 +1,6 @@
 ---
 title: Recortar
-description: Cómo la herramienta Recortar de PaperPic conserva la parte de la foto que contiene el documento, con tiradores de esquina, una lupa en pantallas táctiles y el teclado.
+description: Cómo Recortar de PaperPic conserva la parte de la foto con el documento, con tiradores de esquina, una lupa en pantallas táctiles y el teclado.
 ---
 
 # Recortar

@@ -1,6 +1,6 @@
 ---
 title: Enderezar
-description: Cómo la herramienta Enderezar de PaperPic convierte la foto de un documento hecha en ángulo en una página plana, cómo estima las proporciones y cuándo usar aspectRatio, con una demo en vivo.
+description: Cómo Enderezar de PaperPic convierte la foto de un documento hecha en ángulo en una página plana, cómo estima las proporciones y cuándo usar aspectRatio.
 ---
 
 # Enderezar

@@ -1,6 +1,6 @@
 ---
 title: Visionneuse
-description: Comment on zoome, déplace et adapte l’image d’un document dans PaperPic, ce que propose la barre d’outils, et comment afficher une image en lecture seule, avec une démo en direct.
+description: Comment zoomer, déplacer et adapter l’image d’un document dans PaperPic, ce qu’offre la barre d’outils et comment l’afficher en lecture seule. Avec démo.
 ---
 
 # Visionneuse

@@ -1,6 +1,6 @@
 ---
 title: In einem Dialog bearbeiten
-description: Ein vollständiges Beispiel, das PaperPic in einem Dialog öffnet, um ein Foto zu bearbeiten, und den Dialog schließt, wenn der Nutzer die Änderungen übernimmt oder abbricht, in JavaScript, Vue und React.
+description: Vollständiges Beispiel, das PaperPic in einem Dialog öffnet und ihn schließt, wenn der Nutzer übernimmt oder abbricht. JavaScript, Vue und React.
 ---
 
 # In einem Dialog bearbeiten

@@ -1,6 +1,6 @@
 ---
 title: Visualizzatore
-description: Come si zooma, si sposta e si adatta l’immagine di un documento in PaperPic, cosa offre la barra degli strumenti e come mostrare un’immagine in sola lettura, con una demo dal vivo.
+description: Come zoomare, spostare e adattare l’immagine di un documento in PaperPic, cosa offre la barra degli strumenti e come mostrarla in sola lettura. Con demo.
 ---
 
 # Visualizzatore

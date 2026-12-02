@@ -1,6 +1,6 @@
 ---
 title: Live playground
-description: "Try the PaperPic Vue component live: zoom, pan, crop, straighten, rotate, flip, adjust, clean up and download a sample receipt or your own image in your browser."
+description: "Try PaperPic live in your browser: zoom, crop, straighten, rotate, adjust and clean up a sample receipt or your own image, then download it."
 layout: page
 ---
 

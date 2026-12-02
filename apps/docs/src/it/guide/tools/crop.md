@@ -1,6 +1,6 @@
 ---
 title: Ritaglia
-description: Come lo strumento Ritaglia di PaperPic tiene la parte della foto che contiene il documento, con maniglie d’angolo, una lente d’ingrandimento sugli schermi touch e la tastiera.
+description: Come Ritaglia di PaperPic tiene la parte della foto con il documento, con maniglie d’angolo, una lente sugli schermi touch e la tastiera.
 ---
 
 # Ritaglia

@@ -1,6 +1,6 @@
 ---
 title: Redact
-description: How the Redact tool of PaperPic covers part of a photo with solid black or white, such as an account number or a signature, so the result no longer holds it.
+description: How the Redact tool of PaperPic covers an account number, a signature or any area with solid black or white, so the result no longer holds it.
 ---
 
 # Redact

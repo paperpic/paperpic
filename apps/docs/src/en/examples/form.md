@@ -1,6 +1,6 @@
 ---
 title: Send with a form
-description: A complete example where the photo of a receipt goes in a form field, the user edits it in PaperPic, and the form sends the edited image without any code of its own, in plain JavaScript, Vue and React.
+description: Complete example where a receipt photo goes in a form field, the user edits it in PaperPic, and the form sends the edited image. JavaScript, Vue and React.
 ---
 
 # Send with a form

@@ -1,6 +1,6 @@
 ---
 title: Envoyer avec un formulaire
-description: Un exemple complet où la photo d’un ticket va dans un champ de formulaire, l’utilisateur la modifie dans PaperPic, et le formulaire envoie l’image modifiée sans code propre, en JavaScript, Vue et React.
+description: "Exemple complet : la photo d’un ticket va dans un formulaire, l’utilisateur la modifie dans PaperPic et le formulaire l’envoie. JavaScript, Vue, React."
 ---
 
 # Envoyer avec un formulaire

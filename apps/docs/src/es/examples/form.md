@@ -1,6 +1,6 @@
 ---
 title: Enviar con un formulario
-description: Un ejemplo completo donde la foto de un tique va en un campo de un formulario, el usuario la edita en PaperPic y el formulario envía la imagen editada sin código propio, en JavaScript, Vue y React.
+description: "Ejemplo completo: la foto de un tique va en un campo de formulario, el usuario la edita en PaperPic y el formulario la envía. JavaScript, Vue y React."
 ---
 
 # Enviar con un formulario

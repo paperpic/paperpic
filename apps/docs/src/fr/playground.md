@@ -1,6 +1,6 @@
 ---
 title: Playground en direct
-description: "Essayez en direct le composant Vue de PaperPic : zoomez, déplacez, recadrez, redressez, faites pivoter, retournez, ajustez, nettoyez et téléchargez un ticket d’exemple ou votre propre image dans votre navigateur."
+description: "Essayez PaperPic en direct : zoomez, recadrez, redressez, faites pivoter, ajustez et nettoyez un ticket d’exemple ou votre image, puis téléchargez-la."
 layout: page
 ---
 

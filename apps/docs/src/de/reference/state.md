@@ -1,6 +1,6 @@
 ---
 title: Zustand
-description: Was getState() zurückgibt und das Ereignis change liefert, etwa den Status des Bildes, den Modus, den Zoom, die Änderungen und ob es etwas zu übernehmen gibt, und wie du eigene Bedienelemente damit synchron hältst.
+description: Was getState() und das Ereignis change liefern, von Bildstatus, Modus und Zoom bis zu den Änderungen, und wie du eigene Bedienelemente synchron hältst.
 ---
 
 # Zustand

@@ -1,6 +1,6 @@
 ---
 title: Barra de ferramentas própria
-description: Um exemplo completo que esconde a barra de ferramentas integrada do PaperPic e controla o visualizador por botões seus, mantidos em dia com o estado do visualizador.
+description: Exemplo completo que esconde a barra de ferramentas do PaperPic e controla o visualizador com botões seus, sempre em dia com o estado dele.
 ---
 
 # Barra de ferramentas própria

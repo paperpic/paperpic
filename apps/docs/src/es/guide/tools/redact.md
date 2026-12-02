@@ -1,6 +1,6 @@
 ---
 title: Tapar
-description: Cómo la herramienta Tapar de PaperPic cubre parte de una foto con negro o blanco sólidos, como un número de cuenta o una firma, para que el resultado ya no lo contenga.
+description: Cómo Tapar de PaperPic cubre un número de cuenta, una firma o cualquier zona con negro o blanco sólidos, para que el resultado ya no lo contenga.
 ---
 
 # Tapar

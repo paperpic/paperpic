@@ -1,6 +1,6 @@
 ---
 title: Opzioni
-description: Tutte le opzioni di PaperPic, con il loro tipo, il valore predefinito e cosa cambiano, per il costruttore, setOptions() e le props dei componenti Vue e React.
+description: Tutte le opzioni di PaperPic, con tipo, valore predefinito e cosa cambiano, per il costruttore, setOptions() e le props dei componenti Vue e React.
 ---
 
 # Opzioni
