@@ -1,5 +1,17 @@
 # @paperpic/core
 
+## 0.8.0
+
+### Minor Changes
+
+- [#146](https://github.com/paperpic/paperpic/pull/146) [`7fceb5b`](https://github.com/paperpic/paperpic/commit/7fceb5b66d153c7d9289a9d6e7fe09f84040302f) Thanks [@Unlooper](https://github.com/Unlooper)! - In Straighten, dragging a corner with a mouse also shows the magnifier, as a finger or a pen already did, so each corner lands exactly on a corner of the paper. It appears once the corner moves, so a click that selects the handle shows nothing. Crop and Redact show it only by touch, as before.
+
+### Patch Changes
+
+- [#146](https://github.com/paperpic/paperpic/pull/146) [`7fceb5b`](https://github.com/paperpic/paperpic/commit/7fceb5b66d153c7d9289a9d6e7fe09f84040302f) Thanks [@Unlooper](https://github.com/Unlooper)! - Clean up has a new icon: a gray card behind one in black and white, the two finishes the tool offers. The earlier one, a page with a sparkle, looked like a feature of artificial intelligence.
+
+- [#146](https://github.com/paperpic/paperpic/pull/146) [`7fceb5b`](https://github.com/paperpic/paperpic/commit/7fceb5b66d153c7d9289a9d6e7fe09f84040302f) Thanks [@Unlooper](https://github.com/Unlooper)! - The icons of the buttons are 24px instead of 20px, the size of the grid they are drawn on, so they are easier to see and their lines are sharper. The buttons keep their size. To keep the earlier size, set `inline-size` and `block-size` of `.paperpic-icon` to `1.25rem`.
+
 ## 0.7.1
 
 ### Patch Changes

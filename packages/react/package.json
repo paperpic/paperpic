@@ -1,7 +1,7 @@
 {
   "name": "@paperpic/react",
   "type": "module",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Open-source document scanner and image viewer for React: users straighten, crop and clean up photos of receipts, invoices and other documents, and reviewers read them with zoom.",
   "author": "Marco Caparrós <hello@paperpic.dev>",
   "license": "MIT",
