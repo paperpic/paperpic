@@ -448,10 +448,11 @@
     box-shadow: inset 0 0 0 1px currentcolor;
   }
 
+  /* The icons draw on a grid of 24, so at 1.5rem each line of 2 falls on whole pixels */
   .paperpic-icon {
     flex: none;
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
   }
 
   /* Marks a tool whose setting is in effect, such as Clean up while it is on, under its icon */
