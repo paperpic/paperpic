@@ -4,7 +4,7 @@ language: en-US
 reviews:
   profile: chill
   poem: false
-  # Only people push commits to a pull request.
+  # CodeRabbit pushes no fixes for its own comments.
   finishing_touches:
     autofix:
       enabled: false
