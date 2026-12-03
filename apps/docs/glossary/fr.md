@@ -34,12 +34,14 @@ Use these words in the French docs, so that each idea has one name on every page
 | preview                                       | aperçu                 |
 | proportions, width to height                  | proportions            |
 | read-only                                     | en lecture seule       |
+| receipt, a photo to read                      | ticket de caisse       |
 | result                                        | résultat               |
 | ruler, the slider of Adjust and Clean up      | règle                  |
 | sample image                                  | image d’exemple        |
 | screen reader                                 | lecteur d’écran        |
 | softness, of the cleaned edges                | douceur                |
 | source image                                  | image source           |
+| stand-in, for PaperPic in a unit test         | substitut              |
 | state                                         | état                   |
 | tool                                          | outil                  |
 | toolbar, the bar of buttons at the right      | barre d’outils         |

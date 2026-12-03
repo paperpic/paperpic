@@ -7,5 +7,7 @@
     },
     "noEmit": true
   },
-  "include": [".vitepress/config", ".vitepress/theme", "test"]
+  "include": [".vitepress/config", ".vitepress/theme", "test"],
+  // The fixtures use React and the test libraries, and the examples test compiles them with their paths
+  "exclude": ["test/fixtures"]
 }

@@ -34,12 +34,14 @@ Use these words in the Portuguese docs, so that each idea has one name on every 
 | preview                                       | pré-visualização      |
 | proportions, width to height                  | proporções            |
 | read-only                                     | somente leitura       |
+| receipt, a photo to read                      | recibo                |
 | result                                        | resultado             |
 | ruler, the slider of Adjust and Clean up      | régua                 |
 | sample image                                  | imagem de exemplo     |
 | screen reader                                 | leitor de tela        |
 | softness, of the cleaned edges                | suavidade             |
 | source image                                  | imagem original       |
+| stand-in, for PaperPic in a unit test         | substituto            |
 | state                                         | estado                |
 | tool                                          | ferramenta            |
 | toolbar, the bar of buttons at the right      | barra de ferramentas  |

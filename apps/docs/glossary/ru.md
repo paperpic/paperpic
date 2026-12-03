@@ -33,12 +33,14 @@ Use these words in the Russian docs, so that each idea has one name on every pag
 | preview                                       | предпросмотр                    |
 | proportions, width to height                  | пропорции                       |
 | read-only                                     | только для чтения               |
+| receipt, a photo to read                      | чек                             |
 | result                                        | результат                       |
 | ruler, the slider of Adjust and Clean up      | шкала                           |
 | sample image                                  | пример изображения              |
 | screen reader                                 | программа чтения с экрана       |
 | softness, of the cleaned edges                | мягкость                        |
 | source image                                  | исходное изображение            |
+| stand-in, for PaperPic in a unit test         | замена                          |
 | state                                         | состояние                       |
 | tool                                          | инструмент                      |
 | toolbar, the bar of buttons at the right      | панель инструментов             |
