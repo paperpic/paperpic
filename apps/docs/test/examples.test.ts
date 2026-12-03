@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -8,6 +8,8 @@ import { expect, it } from 'vitest'
 const docs = fileURLToPath(new URL('..', import.meta.url))
 const root = join(docs, '../..')
 const packages = join(root, 'packages')
+// The code that the Testing guide tests, which the examples there import as the reader's own files
+const fixtures = join(docs, 'test/fixtures')
 // Inside node_modules, so `vue` resolves from here and nothing needs ignoring
 const work = join(docs, 'node_modules/.cache/paperpic-examples')
 
@@ -49,12 +51,14 @@ function examplesOf(path: string) {
 }
 
 /**
- * What the pages leave to the reader: `upload` and `translations` stand for their own code, `container` for their
- * element, and vue-i18n for their translation library. Templates in Vue reach `upload` through the component.
+ * What the pages leave to the reader: `upload`, `readReceipt` and `translations` stand for their own code, `container`
+ * for their element, and vue-i18n and Testing Library for libraries the repository does not install. Templates in Vue
+ * reach `upload` through the component.
  */
 const globals = `
 declare global {
   function upload(blob: Blob, type?: string): Promise<void>
+  function readReceipt(blob: Blob, type: string): Promise<{ merchant: string, date: string, total: string }>
   const translations: Record<string, Partial<import('@paperpic/core').PaperPicLabels>>
   const container: HTMLElement
 }
@@ -70,6 +74,14 @@ export {}
 const libraries = `
 declare module 'vue-i18n' {
   export function useI18n(): { locale: import('vue').Ref<string> }
+}
+declare module '@testing-library/react' {
+  export function render(ui: import('react').ReactNode): unknown
+  export const screen: {
+    getByRole: (role: string, options?: { name?: string | RegExp }) => HTMLElement
+    findByText: (text: string | RegExp) => Promise<HTMLElement>
+  }
+  export const fireEvent: { click: (element: Element) => boolean }
 }
 `
 
@@ -89,6 +101,8 @@ it('compiles every complete example of the English docs and the agent skills', {
       files.push(file)
     }
   }
+  cpSync(fixtures, work, { recursive: true })
+  const fixtureFiles = readdirSync(fixtures)
   writeFileSync(join(work, 'globals.d.ts'), globals)
   writeFileSync(join(work, 'libraries.d.ts'), libraries)
   writeFileSync(join(work, 'tsconfig.json'), JSON.stringify({
@@ -118,6 +132,12 @@ it('compiles every complete example of the English docs and the agent skills', {
         'react/*': [
           join(packages, 'react/node_modules/@types/react/*'),
         ],
+        '@vue/test-utils': [
+          join(packages, 'vue/node_modules/@vue/test-utils'),
+        ],
+        '@playwright/test': [
+          join(root, 'playgrounds/vanilla/node_modules/@playwright/test'),
+        ],
       },
     },
     // The core declares the imports of stylesheets and icons
@@ -125,6 +145,7 @@ it('compiles every complete example of the English docs and the agent skills', {
       join(packages, 'core/src/env.d.ts'),
       'globals.d.ts',
       'libraries.d.ts',
+      ...fixtureFiles,
       ...files,
     ],
   }))

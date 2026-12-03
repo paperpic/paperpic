@@ -33,12 +33,14 @@ Use these words in the Japanese docs, so that each idea has one name on every pa
 | preview                                       | プレビュー               |
 | proportions, width to height                  | 縦横比                   |
 | read-only                                     | 読み取り専用             |
+| receipt, a photo to read                      | レシート                 |
 | result                                        | 結果                     |
 | ruler, the slider of Adjust and Clean up      | 目盛り                   |
 | sample image                                  | サンプル画像             |
 | screen reader                                 | スクリーンリーダー       |
 | softness, of the cleaned edges                | 柔らかさ                 |
 | source image                                  | 元画像                   |
+| stand-in, for PaperPic in a unit test         | 代役                     |
 | state                                         | 状態                     |
 | tool                                          | ツール                   |
 | toolbar, the bar of buttons at the right      | ツールバー               |

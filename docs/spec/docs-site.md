@@ -61,6 +61,7 @@ The top navigation has Guide, Reference, Examples and Playground, and a menu nam
 | Labels                  | `/guide/labels`                | Replacing or translating any text of the interface.                                                                                                                                          |
 | Accessibility           | `/guide/accessibility`         | Keyboard shortcuts, screen readers, `alt`, reduced motion and forced colors.                                                                                                                 |
 | Performance and support | `/guide/performance`           | The worker, bundlers and Content Security Policy, preview and full resolution, and supported browsers, and measured times.                                                                   |
+| Testing                 | `/guide/testing`               | What jsdom and happy-dom do with the viewer, a stand-in in unit tests for JavaScript, Vue and React, and a Playwright test with `data-paperpic-control`.                                     |
 | Troubleshooting         | `/guide/troubleshooting`       | The usual problems and their fix: no height, no stylesheet, Tailwind CSS, other origins, load errors, a blocked worker, large photos and the wheel.                                          |
 
 ### Reference
@@ -83,6 +84,7 @@ The top navigation has Guide, Reference, Examples and Playground, and a menu nam
 | ------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------- |
 | Attach and scan    | `/examples/attach-and-scan`   | A file input with the camera, the edit mode on load, and the upload of the result.                    |
 | Upload to a server | `/examples/upload`            | Sending the result of Apply with `fetch`.                                                             |
+| OCR and AI         | `/examples/ocr`               | Straighten and black and white on load before OCR or an AI model reads the result on the server.      |
 | Read-only viewer   | `/examples/read-only`         | A viewer without editing, with rotate buttons.                                                        |
 | Custom toolbar     | `/examples/custom-toolbar`    | `toolbar: false` and buttons of your own that call the methods, and a ruler of your own for Clean up. |
 | Fixed proportions  | `/examples/fixed-proportions` | `aspectRatio` for documents that are not a paper size of Straighten, such as passports.               |
@@ -103,7 +105,7 @@ The top navigation has Guide, Reference, Examples and Playground, and a menu nam
 - The labels of the component in each language live in `apps/docs/.vitepress/theme/components/paperpic-labels.ts`.
 - The glossaries live in `apps/docs/glossary/<locale>.md`, outside `src`, so they are not published.
 - The reference test lives in `apps/docs` and runs with `pnpm test`. It reads the members of `PaperPicOptions`, the public methods of `PaperPic`, the event names and the exported types with the TypeScript compiler API. It compares each block of the Types page in every language with the declaration in the code, and checks that `@paperpic/vue` and `@paperpic/react` export every type of the core.
-- The examples test lives next to it. It compiles with `vue-tsc` every code block that imports something, which makes it a complete example (S12), in the English pages, the READMEs and `skills/*/SKILL.md`. `upload`, `translations` and `container` stand for the code of the reader, and the test declares them.
+- The examples test lives next to it. It compiles with `vue-tsc` every code block that imports something, which makes it a complete example (S12), in the English pages, the READMEs and `skills/*/SKILL.md`. `upload`, `readReceipt`, `translations` and `container` stand for the code of the reader, and the test declares them. The code that the Testing page imports, such as `./show-invoice`, lives in `apps/docs/test/fixtures`, and the test compiles it with the blocks.
 
 ## Work plan
 

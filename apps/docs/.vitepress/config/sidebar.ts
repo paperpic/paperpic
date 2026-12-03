@@ -41,6 +41,7 @@ export const sidebar = [
     pages: [
       'guide/accessibility',
       'guide/performance',
+      'guide/testing',
       'guide/troubleshooting',
     ],
   },
@@ -71,6 +72,7 @@ export const sidebar = [
     pages: [
       'examples/attach-and-scan',
       'examples/upload',
+      'examples/ocr',
       'examples/read-only',
       'examples/custom-toolbar',
       'examples/fixed-proportions',
