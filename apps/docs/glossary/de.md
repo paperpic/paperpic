@@ -33,12 +33,14 @@ Use these words in the German docs, so that each idea has one name on every page
 | preview                                       | Vorschau           |
 | proportions, width to height                  | Seitenverhältnis   |
 | read-only                                     | schreibgeschützt   |
+| receipt, a photo to read                      | Kassenbon          |
 | result                                        | Ergebnis           |
 | ruler, the slider of Adjust and Clean up      | Skala              |
 | sample image                                  | Beispielbild       |
 | screen reader                                 | Screenreader       |
 | softness, of the cleaned edges                | Weichheit          |
 | source image                                  | Quellbild          |
+| stand-in, for PaperPic in a unit test         | Platzhalter        |
 | state                                         | Zustand            |
 | tool                                          | Werkzeug           |
 | toolbar, the bar of buttons at the right      | Werkzeugleiste     |

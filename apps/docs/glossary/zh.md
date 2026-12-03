@@ -33,12 +33,14 @@ Use these words in the Chinese docs, so that each idea has one name on every pag
 | preview                                       | 预览       |
 | proportions, width to height                  | 宽高比     |
 | read-only                                     | 只读       |
+| receipt, a photo to read                      | 收据       |
 | result                                        | 结果       |
 | ruler, the slider of Adjust and Clean up      | 刻度尺     |
 | sample image                                  | 示例图片   |
 | screen reader                                 | 屏幕阅读器 |
 | softness, of the cleaned edges                | 柔和度     |
 | source image                                  | 原图       |
+| stand-in, for PaperPic in a unit test         | 替身       |
 | state                                         | 状态       |
 | tool                                          | 工具       |
 | toolbar, the bar of buttons at the right      | 工具栏     |

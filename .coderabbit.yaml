@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit reviews pull requests against `development`. See .github/WORKFLOW.md.
+language: en-US
+reviews:
+  profile: chill
+  poem: false
+  # CodeRabbit pushes no fixes for its own comments.
+  finishing_touches:
+    autofix:
+      enabled: false
+  auto_review:
+    enabled: true
+    drafts: false
+    ignore_usernames:
+      - dependabot[bot]
+      - paperpic-release[bot]
+  path_filters:
+    - '!pnpm-lock.yaml'
+    # The English docs are the source; the other languages are translations of them.
+    - '!apps/docs/src/de/**'
+    - '!apps/docs/src/es/**'
+    - '!apps/docs/src/fr/**'
+    - '!apps/docs/src/it/**'
+    - '!apps/docs/src/ja/**'
+    - '!apps/docs/src/ko/**'
+    - '!apps/docs/src/pt/**'
+    - '!apps/docs/src/ru/**'
+    - '!apps/docs/src/zh/**'

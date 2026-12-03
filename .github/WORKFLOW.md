@@ -29,6 +29,8 @@ There is no hotfix branch: fixes follow the same path as any other change.
    - one approval from a code owner (`@Unlooper`, see [CODEOWNERS](CODEOWNERS)); a new push dismisses earlier approvals;
    - every review thread resolved.
 
+   [CodeRabbit](https://coderabbit.ai) reviews each pull request and comments on it. Its threads count like any other: fix what it finds, or reply and resolve the thread. Its autofix is off, so it never pushes fixes for its own comments. [`.coderabbit.yaml`](../.coderabbit.yaml) sets what it reviews: it skips drafts, Dependabot, the version PR, `pnpm-lock.yaml` and the translations of the docs.
+
    Pull requests are **squash merged**, so the PR title becomes the only commit on `development`. Make it describe the whole change.
 
 ## Changesets
@@ -130,6 +132,7 @@ Nothing has to be merged back into `development`: the versions were bumped there
 - Publishing runs only when the repository variable `NPM_PUBLISH` is `true`.
 - The **Release tags** ruleset blocks deleting, moving or force-pushing any `@paperpic/*` tag, so a tag always points at the code that was published.
 - The `npm` environment can only deploy from `main`, and administrators cannot skip its approval.
+- The private key of the GitHub App that opens the version PR is a secret of the `release` environment, which only `development` can use. A workflow pushed on any other branch cannot read it.
 
 ## Automation reference
 

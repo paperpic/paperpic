@@ -35,6 +35,7 @@ Use these words in the Spanish docs, so that each idea has one name on every pag
 | preview                                       | vista previa           |
 | proportions, width to height                  | proporciones           |
 | read-only                                     | de solo lectura        |
+| receipt, a photo to read                      | tique                  |
 | result                                        | resultado              |
 | ruler, the slider of Adjust and Clean up      | regla                  |
 | sample image                                  | imagen de ejemplo      |
@@ -42,6 +43,7 @@ Use these words in the Spanish docs, so that each idea has one name on every pag
 | scroll, the page                              | hacer scroll           |
 | softness, of the cleaned edges                | suavidad               |
 | source image                                  | imagen original        |
+| stand-in, for PaperPic in a unit test         | sustituto              |
 | state                                         | estado                 |
 | tool                                          | herramienta            |
 | toolbar, the bar of buttons at the right      | barra de herramientas  |

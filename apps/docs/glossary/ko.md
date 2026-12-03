@@ -33,12 +33,14 @@ Use these words in the Korean docs, so that each idea has one name on every page
 | preview                                       | 미리보기       |
 | proportions, width to height                  | 가로세로 비율  |
 | read-only                                     | 읽기 전용      |
+| receipt, a photo to read                      | 영수증         |
 | result                                        | 결과           |
 | ruler, the slider of Adjust and Clean up      | 눈금자         |
 | sample image                                  | 샘플 이미지    |
 | screen reader                                 | 스크린 리더    |
 | softness, of the cleaned edges                | 부드러움       |
 | source image                                  | 원본 이미지    |
+| stand-in, for PaperPic in a unit test         | 대역           |
 | state                                         | 상태           |
 | tool                                          | 도구           |
 | toolbar, the bar of buttons at the right      | 도구 모음      |

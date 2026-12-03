@@ -33,12 +33,14 @@ Use these words in the Italian docs, so that each idea has one name on every pag
 | preview                                       | anteprima                   |
 | proportions, width to height                  | proporzioni                 |
 | read-only                                     | di sola lettura             |
+| receipt, a photo to read                      | scontrino                   |
 | result                                        | risultato                   |
 | ruler, the slider of Adjust and Clean up      | righello                    |
 | sample image                                  | immagine di esempio         |
 | screen reader                                 | lettore di schermo          |
 | softness, of the cleaned edges                | morbidezza                  |
 | source image                                  | immagine originale          |
+| stand-in, for PaperPic in a unit test         | sostituto                   |
 | state                                         | stato                       |
 | tool                                          | strumento                   |
 | toolbar, the bar of buttons at the right      | barra degli strumenti       |
