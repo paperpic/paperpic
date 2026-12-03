@@ -29,7 +29,7 @@ There is no hotfix branch: fixes follow the same path as any other change.
    - one approval from a code owner (`@Unlooper`, see [CODEOWNERS](CODEOWNERS)); a new push dismisses earlier approvals;
    - every review thread resolved.
 
-   [CodeRabbit](https://coderabbit.ai) reviews each pull request and comments on it. Its threads count like any other: fix what it finds, or reply and resolve the thread. [`.coderabbit.yaml`](../.coderabbit.yaml) sets what it reviews: it skips drafts, Dependabot, the version PR, `pnpm-lock.yaml` and the translations of the docs.
+   [CodeRabbit](https://coderabbit.ai) reviews each pull request and comments on it. Its threads count like any other: fix what it finds, or reply and resolve the thread. It never pushes commits, since its autofix is off. [`.coderabbit.yaml`](../.coderabbit.yaml) sets what it reviews: it skips drafts, Dependabot, the version PR, `pnpm-lock.yaml` and the translations of the docs.
 
    Pull requests are **squash merged**, so the PR title becomes the only commit on `development`. Make it describe the whole change.
 

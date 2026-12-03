@@ -4,6 +4,10 @@ language: en-US
 reviews:
   profile: chill
   poem: false
+  # Only people push commits to a pull request.
+  finishing_touches:
+    autofix:
+      enabled: false
   auto_review:
     enabled: true
     drafts: false
