@@ -24,6 +24,7 @@ Use these words in the German docs, so that each idea has one name on every page
 | label, a text of the interface                   | Beschriftung       |
 | magnifier                                        | Lupe               |
 | method                                           | Methode            |
+| module, a package that extends Nuxt              | Modul              |
 | option                                           | Option             |
 | pan, move a zoomed image                         | verschieben        |
 | panel, the controls of an open tool              | Bedienfeld         |

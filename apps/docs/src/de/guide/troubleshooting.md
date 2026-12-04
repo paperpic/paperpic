@@ -13,7 +13,7 @@ Der Viewer füllt seinen Container, und ein Container ohne Höhe schrumpft auf d
 
 ## Die Schaltflächen haben keine Gestaltung, und die Konsole warnt {#no-stylesheet}
 
-Die Konsole meldet `PaperPic: the stylesheet is missing, so the viewer has no layout.` Importiere das Stylesheet einmal in deiner App: `@paperpic/core/style.css` oder die `style.css` von `@paperpic/vue` oder `@paperpic/react`.
+Die Konsole meldet `PaperPic: the stylesheet is missing, so the viewer has no layout.` Importiere das Stylesheet einmal in deiner App: `@paperpic/core/style.css` oder die `style.css` von `@paperpic/vue` oder `@paperpic/react`. Mit `@paperpic/nuxt` fügt das Modul das Stylesheet selbst hinzu. Prüfe dann, ob `@paperpic/nuxt` in den `modules` von `nuxt.config.ts` steht.
 
 ## Tailwind CSS entfernt Rahmen und Innenabstand des Viewers {#tailwind}
 

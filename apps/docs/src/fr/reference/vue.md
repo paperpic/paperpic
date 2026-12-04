@@ -77,4 +77,4 @@ Passer le même `src` une nouvelle fois ne recharge pas l’image, donc elle gar
 
 ## Rendu côté serveur
 
-Avec un rendu côté serveur, comme dans Nuxt, le composant rend un élément vide sur le serveur et crée la visionneuse dans le navigateur.
+Avec un rendu côté serveur, comme dans Nuxt, le composant rend un élément vide sur le serveur et crée la visionneuse dans le navigateur. Dans une application Nuxt, [`@paperpic/nuxt`](./nuxt) met en place le composant et sa feuille de style pour vous.

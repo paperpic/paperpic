@@ -77,4 +77,4 @@ Passar o mesmo `src` de novo não recarrega a imagem, então ela mantém o resul
 
 ## Renderização no servidor
 
-Com renderização no servidor, como no Nuxt, o componente renderiza um elemento vazio no servidor e cria o visualizador no navegador.
+Com renderização no servidor, como no Nuxt, o componente renderiza um elemento vazio no servidor e cria o visualizador no navegador. Num app Nuxt, o [`@paperpic/nuxt`](./nuxt) prepara o componente e a folha de estilos para você.

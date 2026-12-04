@@ -58,7 +58,7 @@ const pic = new PaperPic(document.querySelector<HTMLElement>('#viewer')!, {
 pic.on('apply', ({ blob }) => upload(blob))
 ```
 
-The viewer fills its container, so give `#viewer` a height. With Vue or React, use [`@paperpic/vue`](packages/vue) or [`@paperpic/react`](packages/react) instead. The [docs](https://paperpic.dev/reference/options) list every option, method and event.
+The viewer fills its container, so give `#viewer` a height. With Vue or React, use [`@paperpic/vue`](packages/vue) or [`@paperpic/react`](packages/react) instead. In a Nuxt app, [`@paperpic/nuxt`](packages/nuxt) sets up the Vue component for you. The [docs](https://paperpic.dev/reference/options) list every option, method and event.
 
 To try it without installing anything, open a starter in StackBlitz: [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue) or [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx). The [starters](starters) folder has them, to copy as the base of a project.
 
@@ -81,8 +81,9 @@ Agents can also read the docs from [`llms-full.txt`](https://paperpic.dev/llms-f
 | [`@paperpic/core`](packages/core)   | The viewer and editor, for plain JavaScript or any framework |
 | [`@paperpic/vue`](packages/vue)     | Component for Vue 3.5 or newer                               |
 | [`@paperpic/react`](packages/react) | Component for React 19 or newer                              |
+| [`@paperpic/nuxt`](packages/nuxt)   | Module for Nuxt 4, which sets up the Vue component           |
 
-The three packages share one version. Until 1.0, a minor version can change the API.
+The four packages share one version. Until 1.0, a minor version can change the API.
 
 ## Development
 
@@ -93,6 +94,7 @@ pnpm install
 pnpm dev         # vanilla playground with hot reload
 pnpm dev:vue     # Vue playground with hot reload
 pnpm dev:react   # React playground with hot reload
+pnpm dev:nuxt    # Nuxt playground against the built packages
 pnpm dev:docs    # docs site
 pnpm lint
 pnpm typecheck

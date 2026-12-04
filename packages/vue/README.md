@@ -27,7 +27,7 @@ Vue 3 component of PaperPic, the document scanner and image viewer.
 pnpm add @paperpic/vue
 ```
 
-`@paperpic/vue` requires Vue 3.5 or newer.
+`@paperpic/vue` requires Vue 3.5 or newer. In a Nuxt 4 app, install [`@paperpic/nuxt`](https://www.npmjs.com/package/@paperpic/nuxt) instead: it sets up this component and its stylesheet for you.
 
 ## Usage
 

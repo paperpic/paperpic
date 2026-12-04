@@ -30,6 +30,8 @@ import type { ExportedImage, PaperPicState, ToolId } from '@paperpic/react'
 
 :::
 
+Nuxt のアプリでは、`@paperpic/vue` のすべての型をエクスポートしている `@paperpic/nuxt` からインポートします。
+
 ## オプション
 
 ### `PaperPicOptions`
@@ -322,7 +324,7 @@ interface ViewPoint {
 
 ## Vue と React
 
-`@paperpic/vue` と `@paperpic/react` は、コンポーネントの型もエクスポートしています。使い方は [Vue](./vue) と [React](./react) を参照してください。
+`@paperpic/vue` と `@paperpic/react` は、コンポーネントの型もエクスポートしています。`@paperpic/nuxt` も、`@paperpic/vue` と同じ型をエクスポートしています。使い方は [Vue](./vue) と [React](./react) を参照してください。
 
 ### `PaperPicInstance`
 

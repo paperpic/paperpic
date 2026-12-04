@@ -29,8 +29,9 @@ description: PaperPic は Web アプリ向けのオープンソースのドキ�
 | `@paperpic/core`  | 素の JavaScript、またはあらゆるフレームワーク |
 | `@paperpic/vue`   | Vue 3.5 以降                                  |
 | `@paperpic/react` | React 19 以降                                 |
+| `@paperpic/nuxt`  | Nuxt 4                                        |
 
-3 つとも同じオプション、イベント、メソッドを持ち、コアには実行時の依存関係がありません。編集は Web Worker で行われるため、大きな写真でもページの応答性が保たれます。
+コアと 2 つのコンポーネントは同じオプション、イベント、メソッドを持ち、コアには実行時の依存関係がありません。Nuxt のアプリでは、`@paperpic/nuxt` が Vue コンポーネントを組み込みます。編集は Web Worker で行われるため、大きな写真でもページの応答性が保たれます。
 
 ## 試してみる
 

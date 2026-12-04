@@ -13,7 +13,7 @@ La visionneuse remplit son conteneur, et un conteneur sans hauteur se réduit à
 
 ## Les boutons n’ont pas de style, et la console avertit {#no-stylesheet}
 
-La console affiche `PaperPic: the stylesheet is missing, so the viewer has no layout.` Importez la feuille de style une fois dans votre application : `@paperpic/core/style.css`, ou le `style.css` de `@paperpic/vue` ou de `@paperpic/react`.
+La console affiche `PaperPic: the stylesheet is missing, so the viewer has no layout.` Importez la feuille de style une fois dans votre application : `@paperpic/core/style.css`, ou le `style.css` de `@paperpic/vue` ou de `@paperpic/react`. Avec `@paperpic/nuxt`, c’est le module qui ajoute la feuille de style : vérifiez que `@paperpic/nuxt` figure bien dans les `modules` de `nuxt.config.ts`.
 
 ## Tailwind CSS retire les bordures et les marges intérieures de la visionneuse {#tailwind}
 

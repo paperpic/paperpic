@@ -26,6 +26,7 @@ Use these words in the Spanish docs, so that each idea has one name on every pag
 | label, a text of the interface                   | texto de la interfaz   |
 | magnifier                                        | lupa                   |
 | method                                           | método                 |
+| module, a package that extends Nuxt              | módulo                 |
 | option                                           | opción                 |
 | pan, move a zoomed image                         | desplazar              |
 | panel, the controls of an open tool              | panel                  |

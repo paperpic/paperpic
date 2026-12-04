@@ -56,7 +56,7 @@ bun add @paperpic/vue
 
 :::
 
-`@paperpic/vue` には Vue 3.5 以降が必要です。
+`@paperpic/vue` には Vue 3.5 以降が必要です。Nuxt 4 のアプリでは、代わりに [`@paperpic/nuxt`](../reference/nuxt) をインストールしてください。モジュールがコンポーネントとスタイルシートを組み込むので、Vue の例にあるそれらのインポート行は省略できます。
 
 == React
 

@@ -13,7 +13,7 @@ The viewer fills its container, and a container without a height collapses to th
 
 ## The buttons have no style, and the console warns {#no-stylesheet}
 
-The console says `PaperPic: the stylesheet is missing, so the viewer has no layout.` Import the stylesheet once in your app: `@paperpic/core/style.css`, or the `style.css` of `@paperpic/vue` or `@paperpic/react`.
+The console says `PaperPic: the stylesheet is missing, so the viewer has no layout.` Import the stylesheet once in your app: `@paperpic/core/style.css`, or the `style.css` of `@paperpic/vue` or `@paperpic/react`. With `@paperpic/nuxt`, the module adds the stylesheet for you, so check that `@paperpic/nuxt` is in the `modules` of `nuxt.config.ts`.
 
 ## Tailwind CSS removes the borders and the padding of the viewer {#tailwind}
 

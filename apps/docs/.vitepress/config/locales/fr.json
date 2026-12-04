@@ -51,6 +51,7 @@
     "reference/css-tokens": "Jetons CSS",
     "reference/vue": "Vue",
     "reference/react": "React",
+    "reference/nuxt": "Nuxt",
     "examples/attach-and-scan": "Joindre et numériser",
     "examples/upload": "Envoyer à un serveur",
     "examples/ocr": "OCR et IA",

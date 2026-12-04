@@ -51,6 +51,7 @@
     "reference/css-tokens": "Token CSS",
     "reference/vue": "Vue",
     "reference/react": "React",
+    "reference/nuxt": "Nuxt",
     "examples/attach-and-scan": "Allega e scansiona",
     "examples/upload": "Caricare su un server",
     "examples/ocr": "OCR e IA",

@@ -26,7 +26,7 @@ function markdownIn(directory: string): string[] {
 const pages = [
   ...markdownIn(join(docs, 'src/en')),
   join(root, 'README.md'),
-  ...['core', 'vue', 'react'].map(name => join(packages, name, 'README.md')),
+  ...['core', 'vue', 'react', 'nuxt'].map(name => join(packages, name, 'README.md')),
   ...markdownIn(join(root, 'skills')).filter(path => path.endsWith('SKILL.md')),
 ]
 
@@ -125,6 +125,10 @@ it('compiles every complete example of the English docs and the agent skills', {
         ],
         '@paperpic/react': [
           join(packages, 'react/src/index.ts'),
+        ],
+        // The module exports every type of @paperpic/vue, which is all that the examples import from it
+        '@paperpic/nuxt': [
+          join(packages, 'vue/src/index.ts'),
         ],
         'react': [
           join(packages, 'react/node_modules/@types/react'),

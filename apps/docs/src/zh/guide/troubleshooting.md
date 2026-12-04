@@ -13,7 +13,7 @@ PaperPic 的大多数问题来自配置，而不是图片本身。找到你看�
 
 ## 按钮没有样式，控制台出现警告 {#no-stylesheet}
 
-控制台显示 `PaperPic: the stylesheet is missing, so the viewer has no layout.`。请在应用中导入一次样式表：`@paperpic/core/style.css`，或 `@paperpic/vue`、`@paperpic/react` 的 `style.css`。
+控制台显示 `PaperPic: the stylesheet is missing, so the viewer has no layout.`。请在应用中导入一次样式表：`@paperpic/core/style.css`，或 `@paperpic/vue`、`@paperpic/react` 的 `style.css`。使用 `@paperpic/nuxt` 时，样式表由模块添加，请检查 `nuxt.config.ts` 的 `modules` 中是否有 `@paperpic/nuxt`。
 
 ## Tailwind CSS 去掉了查看器的边框和内边距 {#tailwind}
 

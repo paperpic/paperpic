@@ -13,7 +13,7 @@ El visor llena su contenedor, y un contenedor sin altura se queda en la altura m
 
 ## Los botones no tienen estilo, y la consola avisa {#no-stylesheet}
 
-La consola dice `PaperPic: the stylesheet is missing, so the viewer has no layout.` Importa la hoja de estilos una vez en tu app: `@paperpic/core/style.css`, o el `style.css` de `@paperpic/vue` o de `@paperpic/react`.
+La consola dice `PaperPic: the stylesheet is missing, so the viewer has no layout.` Importa la hoja de estilos una vez en tu app: `@paperpic/core/style.css`, o el `style.css` de `@paperpic/vue` o de `@paperpic/react`. Con `@paperpic/nuxt`, el módulo añade la hoja de estilos por ti, así que comprueba que `@paperpic/nuxt` esté en los `modules` de `nuxt.config.ts`.
 
 ## Tailwind CSS quita los bordes y el padding del visor {#tailwind}
 

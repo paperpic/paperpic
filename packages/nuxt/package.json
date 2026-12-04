@@ -1,0 +1,76 @@
+{
+  "name": "@paperpic/nuxt",
+  "type": "module",
+  "version": "0.8.0",
+  "description": "Open-source document scanner and image viewer for Nuxt: users straighten, crop and clean up photos of receipts, invoices and other documents, and reviewers read them with zoom.",
+  "author": "Marco Caparrós <hello@paperpic.dev>",
+  "license": "MIT",
+  "homepage": "https://paperpic.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paperpic/paperpic.git",
+    "directory": "packages/nuxt"
+  },
+  "bugs": "https://github.com/paperpic/paperpic/issues",
+  "keywords": [
+    "document-scanner",
+    "document-capture",
+    "scanner",
+    "image-viewer",
+    "image-editor",
+    "image-cropper",
+    "crop",
+    "perspective-correction",
+    "deskew",
+    "receipt",
+    "invoice",
+    "threshold",
+    "shadow-removal",
+    "redaction",
+    "zoom",
+    "image-processing",
+    "web-worker",
+    "typescript",
+    "vue",
+    "nuxt",
+    "nuxt-module"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/module.d.mts",
+      "import": "./dist/module.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "peerDependencies": {
+    "nuxt": ">=4.0.0",
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^4.0.0",
+    "@nuxt/schema": "^4.0.0",
+    "@paperpic/vue": "workspace:*"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "0.18.5",
+    "@types/node": "26.6.11",
+    "nuxt": "4.7.1",
+    "publint": "0.3.25",
+    "tsdown": "0.23.7",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vue": "3.5.46",
+    "vue-tsc": "3.3.14"
+  }
+}

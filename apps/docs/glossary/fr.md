@@ -25,6 +25,7 @@ Use these words in the French docs, so that each idea has one name on every page
 | label, a text of the interface                   | libellé                |
 | magnifier                                        | loupe                  |
 | method                                           | méthode                |
+| module, a package that extends Nuxt              | module                 |
 | option                                           | option                 |
 | pan, move a zoomed image                         | déplacer               |
 | panel, the controls of an open tool              | panneau                |

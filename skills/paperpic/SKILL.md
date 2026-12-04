@@ -1,6 +1,6 @@
 ---
 name: paperpic
-description: Add PaperPic to an app, an open-source document scanner and image viewer that straightens, crops and cleans up photos of documents in the browser, and lets reviewers read them with zoom. Use when code imports @paperpic/core, @paperpic/vue or @paperpic/react, or when the user wants to show, crop, straighten or clean up photos of documents, receipts or ID cards.
+description: Add PaperPic to an app, an open-source document scanner and image viewer that straightens, crops and cleans up photos of documents in the browser, and lets reviewers read them with zoom. Use when code imports @paperpic/core, @paperpic/vue, @paperpic/react or @paperpic/nuxt, or when the user wants to show, crop, straighten or clean up photos of documents, receipts or ID cards.
 ---
 
 # PaperPic
@@ -16,10 +16,11 @@ PaperPic shows an image of a document and lets the user crop, straighten, rotate
    | Plain JavaScript | `@paperpic/core`  | Nothing           |
    | Vue              | `@paperpic/vue`   | Vue 3.5 or newer  |
    | React            | `@paperpic/react` | React 19 or newer |
+   | Nuxt             | `@paperpic/nuxt`  | Nuxt 4            |
 
    PaperPic runs in the browsers of Baseline Widely Available.
 
-2. **Import the stylesheet once**, from the same package: `@paperpic/core/style.css`, `@paperpic/vue/style.css` or `@paperpic/react/style.css`. Without it, the console warns `PaperPic: the stylesheet is missing`.
+2. **Import the stylesheet once**, from the same package: `@paperpic/core/style.css`, `@paperpic/vue/style.css` or `@paperpic/react/style.css`. Without it, the console warns `PaperPic: the stylesheet is missing`. In Nuxt, add `@paperpic/nuxt` to `modules` instead: the module adds the stylesheet and the component for you.
 3. **Give the container a height.** The viewer fills its container, and otherwise stays at its minimum height.
 4. **Pass `src` and `alt`.** `src` is a URL from the same origin as the page, or a `File` or `Blob` that the user attached. `alt` describes the image for screen readers.
 5. **Read the result from the `apply` event.** Its payload is an `ExportedImage`: `{ blob, width, height, type }`.
@@ -78,6 +79,17 @@ export function Receipt() {
 ```
 
 `ref` receives a `PaperPicInstance` with the methods, which is `null` until mount. Events are props: `onApply`, `onChange`, `onDownload`, `onError`, `onLoad`.
+
+### Nuxt
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  modules: ['@paperpic/nuxt'],
+})
+```
+
+The module registers the `PaperPic` component of `@paperpic/vue` and adds its stylesheet, so templates use `<PaperPic>` as in Vue, without importing the component or `style.css`. `@paperpic/nuxt` installs `@paperpic/vue` itself and exports all its types: import types from `@paperpic/nuxt`, and do not install or import `@paperpic/vue` in a Nuxt app. `<LazyPaperPic>` loads the viewer only when it renders, and no `<ClientOnly>` is needed.
 
 ### Upload the result
 

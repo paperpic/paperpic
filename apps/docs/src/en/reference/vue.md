@@ -77,4 +77,4 @@ Passing the same `src` again does not reload the image, so it keeps the result o
 
 ## Server-side rendering
 
-With server-side rendering, such as in Nuxt, the component renders an empty element on the server and creates the viewer in the browser.
+With server-side rendering, such as in Nuxt, the component renders an empty element on the server and creates the viewer in the browser. In a Nuxt app, [`@paperpic/nuxt`](./nuxt) sets up the component and its stylesheet for you.

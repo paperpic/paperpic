@@ -29,8 +29,9 @@ description: PaperPic 是一个面向 Web 应用的开源文档扫描器和图�
 | `@paperpic/core`  | 原生 JavaScript，或任何框架 |
 | `@paperpic/vue`   | Vue 3.5 或更高版本          |
 | `@paperpic/react` | React 19 或更高版本         |
+| `@paperpic/nuxt`  | Nuxt 4                      |
 
-三个包的选项、事件和方法相同，核心没有运行时依赖。编辑在 Web Worker 中运行，因此处理大照片时页面依然流畅。
+核心和两个组件的选项、事件和方法相同，核心没有运行时依赖。在 Nuxt 应用中，`@paperpic/nuxt` 会替你配置 Vue 组件。编辑在 Web Worker 中运行，因此处理大照片时页面依然流畅。
 
 ## 试一试
 
