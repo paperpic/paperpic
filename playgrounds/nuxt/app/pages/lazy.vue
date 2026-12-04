@@ -1,6 +1,11 @@
+<script setup lang="ts">
+import type { ExportedImage } from '@paperpic/nuxt'
+
+defineProps<{ sample: { alt: string, src: string } }>()
+const emit = defineEmits<{ apply: [image: ExportedImage] }>()
+</script>
+
 <template>
-  <p>
-    <code>&lt;LazyPaperPic&gt;</code> loads the code of the viewer only when it renders.
-  </p>
-  <LazyPaperPic class="stage" src="/samples/receipt.jpg" alt="Sample receipt" />
+  <!-- The same component, whose code loads only when it renders -->
+  <LazyPaperPic :src="sample.src" :alt="sample.alt" download @apply="emit('apply', $event)" />
 </template>

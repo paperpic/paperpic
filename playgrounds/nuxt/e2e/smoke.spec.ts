@@ -18,7 +18,7 @@ function collectErrors(page: Page): string[] {
 
 test('renders an empty element on the server', async ({ request }) => {
   const html = await (await request.get('/')).text()
-  expect(html).toMatch(/<div class="paperpic-host stage"><\/div>/)
+  expect(html).toMatch(/<div class="paperpic-host"><\/div>/)
 })
 
 test('auto-imports PaperPic with its stylesheet, and edits in the worker', async ({ page }) => {
