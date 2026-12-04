@@ -60,7 +60,7 @@ pic.on('apply', ({ blob }) => upload(blob))
 
 The viewer fills its container, so give `#viewer` a height. With Vue or React, use [`@paperpic/vue`](packages/vue) or [`@paperpic/react`](packages/react) instead. In a Nuxt app, [`@paperpic/nuxt`](packages/nuxt) sets up the Vue component for you. The [docs](https://paperpic.dev/reference/options) list every option, method and event.
 
-To try it without installing anything, open a starter in StackBlitz: [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue) or [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx). The [starters](starters) folder has them, to copy as the base of a project.
+To try it without installing anything, open a starter in StackBlitz: [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue), [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx) or [Nuxt](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/nuxt?file=app/app.vue). The [starters](starters) folder has them, to copy as the base of a project.
 
 PaperPic supports the browsers of [Baseline Widely Available](https://web.dev/baseline): Chrome and Edge 124, Firefox 125 and Safari 17.5 or newer.
 

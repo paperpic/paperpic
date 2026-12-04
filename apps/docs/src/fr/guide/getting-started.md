@@ -7,7 +7,7 @@ description: Installez PaperPic pour JavaScript, Vue ou React, affichez votre pr
 
 Cette page vous mène de l’installation de PaperPic à l’affichage d’une image et à la récupération du résultat modifié. Choisissez votre framework dans n’importe quel exemple, et les autres exemples du site suivent.
 
-Pour essayer PaperPic avant de l’installer, ouvrez un projet de démarrage dans StackBlitz : [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue) ou [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx). Chacun affiche un ticket d’exemple à modifier.
+Pour essayer PaperPic avant de l’installer, ouvrez un projet de démarrage dans StackBlitz : [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue), [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx) ou [Nuxt](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/nuxt?file=app/app.vue). Chacun affiche un ticket d’exemple à modifier.
 
 ## Installation
 
