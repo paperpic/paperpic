@@ -24,6 +24,7 @@ Use these words in the Russian docs, so that each idea has one name on every pag
 | label, a text of the interface                   | подпись                         |
 | magnifier                                        | лупа                            |
 | method                                           | метод                           |
+| module, a package that extends Nuxt              | модуль                          |
 | option                                           | опция                           |
 | pan, move a zoomed image                         | перемещать                      |
 | panel, the controls of an open tool              | элементы управления инструмента |

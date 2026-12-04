@@ -77,4 +77,4 @@ Passare di nuovo lo stesso `src` non ricarica l’immagine, quindi conserva il r
 
 ## Rendering lato server
 
-Con il rendering lato server, come in Nuxt, il componente renderizza un elemento vuoto sul server e crea il visualizzatore nel browser.
+Con il rendering lato server, come in Nuxt, il componente renderizza un elemento vuoto sul server e crea il visualizzatore nel browser. In un’app Nuxt, [`@paperpic/nuxt`](./nuxt) prepara per te il componente e il suo foglio di stile.

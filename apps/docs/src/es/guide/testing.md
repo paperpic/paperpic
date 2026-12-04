@@ -136,6 +136,37 @@ it('guarda la factura editada', async () => {
 
 La imagen no necesita píxeles de verdad: basta un `Blob` de unos pocos bytes, porque a tu código solo le importan su tipo y su tamaño. En [`ExportedImage`](../reference/types#exportedimage) tienes todo lo que trae `apply`.
 
+## En Nuxt {#nuxt}
+
+En Nuxt, las pruebas unitarias se ejecutan con [`@nuxt/test-utils`](https://nuxt.com/docs/getting-started/testing), en el entorno `nuxt` de Vitest. Ese entorno usa happy-dom, o jsdom si lo eliges, así que PaperPic sigue necesitando un sustituto. El sustituto funciona igual que en Vue, con dos cambios. `mountSuspended()` ocupa el lugar de `mount()` y monta el componente dentro de tu app de Nuxt. Y como `@paperpic/nuxt` registra PaperPic por ti, tu componente no lo importa y la prueba lo encuentra por su nombre. Esta prueba cubre el mismo componente, guardado como `Invoice.vue` y adaptado a Nuxt como explica la página [Nuxt](../reference/nuxt):
+
+```ts
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { expect, it, vi } from 'vitest'
+import Invoice from './Invoice.vue'
+
+it('guarda la factura editada', async () => {
+  const fetch = vi.fn(async () => new Response(null, { status: 204 }))
+  vi.stubGlobal('fetch', fetch)
+  // PaperPic necesita un navegador de verdad, así que un stub ocupa su lugar
+  const wrapper = await mountSuspended(Invoice, {
+    global: {
+      stubs: { PaperPic: true },
+    },
+  })
+
+  wrapper.findComponent({ name: 'PaperPic' }).vm.$emit('apply', {
+    blob: new Blob(['png']),
+    type: 'image/png',
+    width: 1,
+    height: 1,
+  })
+
+  await vi.waitFor(() => expect(wrapper.text()).toContain('Guardado'))
+  expect(fetch).toHaveBeenCalledWith('/api/documents/42', expect.objectContaining({ method: 'PUT' }))
+})
+```
+
 ## En un navegador de verdad {#browser}
 
 En un navegador, el visor funciona de verdad: carga la imagen, la edita en el worker y aplica los cambios. Esta prueba de [Playwright](https://playwright.dev) abre la factura, la gira, aplica los cambios y espera a que se suba:

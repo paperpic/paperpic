@@ -10,6 +10,7 @@ body:
         - '@paperpic/core'
         - '@paperpic/vue'
         - '@paperpic/react'
+        - '@paperpic/nuxt'
         - Docs
     validations:
       required: true

@@ -13,7 +13,7 @@ Il visualizzatore riempie il suo contenitore, e un contenitore senza altezza si 
 
 ## I pulsanti non hanno stile, e la console avvisa {#no-stylesheet}
 
-La console dice `PaperPic: the stylesheet is missing, so the viewer has no layout.` Importa il foglio di stile una volta nella tua app: `@paperpic/core/style.css`, o lo `style.css` di `@paperpic/vue` o di `@paperpic/react`.
+La console dice `PaperPic: the stylesheet is missing, so the viewer has no layout.` Importa il foglio di stile una volta nella tua app: `@paperpic/core/style.css`, o lo `style.css` di `@paperpic/vue` o di `@paperpic/react`. Con `@paperpic/nuxt` il foglio di stile lo aggiunge il modulo, quindi controlla che `@paperpic/nuxt` sia tra i `modules` di `nuxt.config.ts`.
 
 ## Tailwind CSS toglie i bordi e il padding del visualizzatore {#tailwind}
 

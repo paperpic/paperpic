@@ -29,8 +29,9 @@ Chaque étape n’a lieu que lorsque l’utilisateur la demande. Rien ne modifie
 | `@paperpic/core`  | JavaScript sans framework, ou tout framework |
 | `@paperpic/vue`   | Vue 3.5 ou plus récent                       |
 | `@paperpic/react` | React 19 ou plus récent                      |
+| `@paperpic/nuxt`  | Nuxt 4                                       |
 
-Les trois ont les mêmes options, événements et méthodes, et le cœur n’a aucune dépendance à l’exécution. La modification s’exécute dans un Web Worker, donc la page reste réactive avec de grandes photos.
+Le cœur et les deux composants ont les mêmes options, événements et méthodes, et le cœur n’a aucune dépendance à l’exécution. Dans une application Nuxt, `@paperpic/nuxt` met en place le composant Vue pour vous. La modification s’exécute dans un Web Worker, donc la page reste réactive avec de grandes photos.
 
 ## Essayer
 

@@ -13,7 +13,7 @@ description: Что делать, если у просмотрщика PaperPic 
 
 ## У кнопок нет оформления, а консоль выдаёт предупреждение {#no-stylesheet}
 
-Консоль пишет `PaperPic: the stylesheet is missing, so the viewer has no layout.` Импортируйте таблицу стилей один раз в приложении: `@paperpic/core/style.css` или `style.css` из `@paperpic/vue` либо `@paperpic/react`.
+Консоль пишет `PaperPic: the stylesheet is missing, so the viewer has no layout.` Импортируйте таблицу стилей один раз в приложении: `@paperpic/core/style.css` или `style.css` из `@paperpic/vue` либо `@paperpic/react`. С `@paperpic/nuxt` таблицу стилей добавляет модуль, поэтому проверьте, что `@paperpic/nuxt` указан в `modules` файла `nuxt.config.ts`.
 
 ## Tailwind CSS убирает рамки и отступы просмотрщика {#tailwind}
 

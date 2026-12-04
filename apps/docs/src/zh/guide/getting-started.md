@@ -7,7 +7,7 @@ description: 为 JavaScript、Vue 或 React 安装 PaperPic，显示你的第一
 
 本页带你从安装 PaperPic 到显示图片并取回编辑结果。在任意示例中选择你的框架，站点上的其他示例都会随之切换。
 
-想在安装前试用 PaperPic，可以在 StackBlitz 中打开一个起步项目：[JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts)、[Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue) 或 [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx)。每个项目都会显示一张可编辑的示例收据。
+想在安装前试用 PaperPic，可以在 StackBlitz 中打开一个起步项目：[JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts)、[Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue)、[React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx) 或 [Nuxt](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/nuxt?file=app/app.vue)。每个项目都会显示一张可编辑的示例收据。
 
 ## 安装
 
@@ -56,7 +56,7 @@ bun add @paperpic/vue
 
 :::
 
-`@paperpic/vue` 需要 Vue 3.5 或更高版本。
+`@paperpic/vue` 需要 Vue 3.5 或更高版本。在 Nuxt 4 应用中，请改为安装 [`@paperpic/nuxt`](../reference/nuxt)，并把它加入 `nuxt.config.ts` 的 `modules`。该模块会替你配置组件及其样式表，因此 Vue 示例中导入它们的那几行可以省略。
 
 == React
 

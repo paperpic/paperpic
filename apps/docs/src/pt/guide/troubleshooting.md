@@ -13,7 +13,7 @@ O visualizador preenche o seu contêiner, e um contêiner sem altura encolhe par
 
 ## Os botões não têm estilo, e o console avisa {#no-stylesheet}
 
-O console diz `PaperPic: the stylesheet is missing, so the viewer has no layout.` Importe a folha de estilos uma vez no seu app: `@paperpic/core/style.css`, ou o `style.css` de `@paperpic/vue` ou de `@paperpic/react`.
+O console diz `PaperPic: the stylesheet is missing, so the viewer has no layout.` Importe a folha de estilos uma vez no seu app: `@paperpic/core/style.css`, ou o `style.css` de `@paperpic/vue` ou de `@paperpic/react`. Com `@paperpic/nuxt`, quem adiciona a folha de estilos é o módulo, então confira se o `@paperpic/nuxt` está nos `modules` do `nuxt.config.ts`.
 
 ## O Tailwind CSS tira as bordas e o padding do visualizador {#tailwind}
 

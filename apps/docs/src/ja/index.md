@@ -2,12 +2,12 @@
 layout: home
 title: PaperPic
 titleTemplate: Web 向けのドキュメントスキャナー兼画像ビューアー
-description: Web アプリ向けのオープンソースのドキュメントスキャナー兼画像ビューアー。レシート、請求書などの写真の傾き補正、切り抜き、クリーンアップ。JavaScript、Vue、React 向け。
+description: Web アプリ向けのオープンソースのドキュメントスキャナー兼画像ビューアー。レシート、請求書などの写真の傾き補正、切り抜き、クリーンアップ。JavaScript、Vue、React、Nuxt 向け。
 
 hero:
   name: Paper<span class="name-accent">Pic</span>
   text: Web アプリのためのオープンソースのドキュメントスキャナー
-  tagline: ユーザーはレシートや請求書などの文書の写真の傾き補正、切り抜き、クリーンアップができ、確認する人はズームして読めます。JavaScript、Vue、React で使え、あなたのコードが送るまで何も端末から出ません。
+  tagline: ユーザーはレシートや請求書などの文書の写真の傾き補正、切り抜き、クリーンアップができ、確認する人はズームして読めます。JavaScript、Vue、React、Nuxt で使え、あなたのコードが送るまで何も端末から出ません。
   image:
     src: /logo.webp
     alt: ""
@@ -45,7 +45,7 @@ features:
     link: /ja/guide/accessibility
   - icon: { src: /icons/frameworks.svg, wrap: true, width: 24, height: 24 }
     title: "あらゆるフレームワーク"
-    details: "素の JavaScript 用のコアと、Vue と React 用の軽量ラッパー。実行時の依存関係はなく、スタイル込みで gzip 後 40 kB 未満です。"
+    details: "素の JavaScript 用のコアに加え、Vue と React 用の軽量ラッパーと Nuxt 用のモジュール。実行時の依存関係はなく、スタイル込みで gzip 後 40 kB 未満です。"
     link: /ja/guide/getting-started
 
 comparison:
@@ -110,5 +110,7 @@ export function Receipt() {
 ```
 
 :::
+
+Nuxt では [`@paperpic/nuxt`](./reference/nuxt) をインストールして `modules` に追加します。テンプレートでは何もインポートせずに `<PaperPic>` を使えます。
 
 インストールと各手順は[はじめに](./guide/getting-started)で説明しています。

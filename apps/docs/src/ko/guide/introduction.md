@@ -29,8 +29,9 @@ description: PaperPic은 웹 앱을 위한 오픈 소스 문서 스캐너이자 
 | `@paperpic/core`  | 순수 JavaScript 또는 모든 프레임워크 |
 | `@paperpic/vue`   | Vue 3.5 이상                         |
 | `@paperpic/react` | React 19 이상                        |
+| `@paperpic/nuxt`  | Nuxt 4                               |
 
-세 패키지는 옵션, 이벤트, 메서드가 같고, 코어에는 런타임 의존성이 없습니다. 편집은 Web Worker에서 실행되므로 큰 사진에서도 페이지가 계속 반응합니다.
+코어와 두 컴포넌트는 옵션, 이벤트, 메서드가 같고, 코어에는 런타임 의존성이 없습니다. Nuxt 앱에서는 `@paperpic/nuxt`가 Vue 컴포넌트를 설정해 줍니다. 편집은 Web Worker에서 실행되므로 큰 사진에서도 페이지가 계속 반응합니다.
 
 ## 사용해 보기
 

@@ -51,6 +51,7 @@
     "reference/css-tokens": "CSS 令牌",
     "reference/vue": "Vue",
     "reference/react": "React",
+    "reference/nuxt": "Nuxt",
     "examples/attach-and-scan": "附加并扫描",
     "examples/upload": "上传到服务器",
     "examples/ocr": "OCR 与 AI",

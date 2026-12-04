@@ -7,7 +7,7 @@ description: Instale o PaperPic para JavaScript, Vue ou React, mostre sua primei
 
 Esta página leva você da instalação do PaperPic até mostrar uma imagem e receber o resultado editado. Escolha o seu framework em qualquer exemplo, e os outros exemplos do site acompanham.
 
-Para experimentar o PaperPic antes de instalá-lo, abra um projeto inicial no StackBlitz: [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue) ou [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx). Cada um mostra um recibo de exemplo para editar.
+Para experimentar o PaperPic antes de instalá-lo, abra um projeto inicial no StackBlitz: [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue), [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx) ou [Nuxt](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/nuxt?file=app/app.vue). Cada um mostra um recibo de exemplo para editar.
 
 ## Instalação
 
@@ -56,7 +56,7 @@ bun add @paperpic/vue
 
 :::
 
-`@paperpic/vue` requer Vue 3.5 ou mais recente.
+`@paperpic/vue` requer Vue 3.5 ou mais recente. Num app Nuxt 4, instale [`@paperpic/nuxt`](../reference/nuxt) no lugar dele e adicione-o a `modules` no `nuxt.config.ts`. O módulo prepara o componente e a folha de estilos para você, então nos exemplos de Vue você pode tirar as linhas que os importam.
 
 == React
 

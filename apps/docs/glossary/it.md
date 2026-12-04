@@ -24,6 +24,7 @@ Use these words in the Italian docs, so that each idea has one name on every pag
 | label, a text of the interface                   | etichetta                   |
 | magnifier                                        | lente d’ingrandimento       |
 | method                                           | metodo                      |
+| module, a package that extends Nuxt              | modulo                      |
 | option                                           | opzione                     |
 | pan, move a zoomed image                         | spostare                    |
 | panel, the controls of an open tool              | pannello                    |

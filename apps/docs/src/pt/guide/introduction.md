@@ -29,8 +29,9 @@ Cada passo só acontece quando o usuário pede. Nada muda a foto sozinho.
 | `@paperpic/core`  | JavaScript sem framework, ou qualquer framework |
 | `@paperpic/vue`   | Vue 3.5 ou mais recente                         |
 | `@paperpic/react` | React 19 ou mais recente                        |
+| `@paperpic/nuxt`  | Nuxt 4                                          |
 
-Os três têm as mesmas opções, eventos e métodos, e o core não tem dependências em tempo de execução. A edição roda num Web Worker, então a página continua respondendo com fotos grandes.
+O core e os dois componentes têm as mesmas opções, eventos e métodos, e o core não tem dependências em tempo de execução. Num app Nuxt, o `@paperpic/nuxt` prepara o componente Vue para você. A edição roda num Web Worker, então a página continua respondendo com fotos grandes.
 
 ## Experimente
 

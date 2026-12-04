@@ -2,12 +2,12 @@
 layout: home
 title: PaperPic
 titleTemplate: 웹을 위한 문서 스캐너 및 이미지 뷰어
-description: "웹 앱을 위한 오픈 소스 문서 스캐너 및 이미지 뷰어: 영수증, 청구서 등의 사진을 기울기 보정하고 자르고 정리합니다. JavaScript, Vue, React용."
+description: "웹 앱을 위한 오픈 소스 문서 스캐너 및 이미지 뷰어: 영수증, 청구서 등의 사진을 기울기 보정하고 자르고 정리합니다. JavaScript, Vue, React, Nuxt용."
 
 hero:
   name: Paper<span class="name-accent">Pic</span>
   text: 웹 앱을 위한 오픈 소스 문서 스캐너
-  tagline: 사용자는 영수증, 청구서 등 문서 사진의 기울기를 보정하고, 자르고, 정리할 수 있으며, 검토하는 사람은 확대해서 읽을 수 있습니다. JavaScript, Vue, React에서 쓸 수 있고, 여러분의 코드가 보내기 전까지 아무것도 기기를 떠나지 않습니다.
+  tagline: 사용자는 영수증, 청구서 등 문서 사진의 기울기를 보정하고, 자르고, 정리할 수 있으며, 검토하는 사람은 확대해서 읽을 수 있습니다. JavaScript, Vue, React, Nuxt에서 쓸 수 있고, 여러분의 코드가 보내기 전까지 아무것도 기기를 떠나지 않습니다.
   image:
     src: /logo.webp
     alt: ""
@@ -45,7 +45,7 @@ features:
     link: /ko/guide/accessibility
   - icon: { src: /icons/frameworks.svg, wrap: true, width: 24, height: 24 }
     title: "모든 프레임워크"
-    details: "순수 JavaScript용 코어와 Vue, React용 가벼운 래퍼. 런타임 의존성이 없고, 스타일을 포함해 gzip 후 40 kB 미만입니다."
+    details: "순수 JavaScript용 코어와 Vue, React용 가벼운 래퍼, Nuxt용 모듈. 런타임 의존성이 없고, 스타일을 포함해 gzip 후 40 kB 미만입니다."
     link: /ko/guide/getting-started
 
 comparison:
@@ -110,5 +110,7 @@ export function Receipt() {
 ```
 
 :::
+
+Nuxt에서는 [`@paperpic/nuxt`](./reference/nuxt)를 설치하고 `modules`에 추가하세요. 그러면 템플릿에서 아무것도 가져오지 않고 `<PaperPic>`을 쓸 수 있습니다.
 
 설치와 각 단계는 [시작하기](./guide/getting-started)에서 설명합니다.

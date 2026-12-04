@@ -29,8 +29,9 @@ Jeder Schritt passiert nur, wenn der Nutzer ihn anstößt. Nichts verändert das
 | `@paperpic/core`  | JavaScript ohne Framework, oder jedes Framework |
 | `@paperpic/vue`   | Vue 3.5 oder neuer                              |
 | `@paperpic/react` | React 19 oder neuer                             |
+| `@paperpic/nuxt`  | Nuxt 4                                          |
 
-Alle drei haben dieselben Optionen, Ereignisse und Methoden, und der Kern hat keine Laufzeitabhängigkeiten. Die Bearbeitung läuft in einem Web Worker, die Seite bleibt also auch bei großen Fotos reaktionsschnell.
+Der Kern und die beiden Komponenten haben dieselben Optionen, Ereignisse und Methoden, und der Kern hat keine Laufzeitabhängigkeiten. In einer Nuxt-App richtet `@paperpic/nuxt` die Vue-Komponente für dich ein. Die Bearbeitung läuft in einem Web Worker, die Seite bleibt also auch bei großen Fotos reaktionsschnell.
 
 ## Ausprobieren
 

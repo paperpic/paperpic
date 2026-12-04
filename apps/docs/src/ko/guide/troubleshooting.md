@@ -13,7 +13,7 @@ PaperPic의 문제는 대부분 이미지가 아니라 설정에서 생깁니다
 
 ## 버튼에 스타일이 없고 콘솔에 경고가 나옴 {#no-stylesheet}
 
-콘솔에 `PaperPic: the stylesheet is missing, so the viewer has no layout.`이 나옵니다. 앱에서 스타일시트를 한 번 가져오세요. `@paperpic/core/style.css`, 또는 `@paperpic/vue`나 `@paperpic/react`의 `style.css`입니다.
+콘솔에 `PaperPic: the stylesheet is missing, so the viewer has no layout.`이 나옵니다. 앱에서 스타일시트를 한 번 가져오세요. `@paperpic/core/style.css`, 또는 `@paperpic/vue`나 `@paperpic/react`의 `style.css`입니다. `@paperpic/nuxt`를 쓴다면 모듈이 스타일시트를 추가하므로, `nuxt.config.ts`의 `modules`에 `@paperpic/nuxt`가 있는지 확인하세요.
 
 ## Tailwind CSS가 뷰어의 테두리와 여백을 없앰 {#tailwind}
 

@@ -19,10 +19,10 @@ There is no hotfix branch: fixes follow the same path as any other change.
 ## From a change to `development`
 
 1. **Branch from `development`** with a name from the list above.
-2. **Commit** with [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <subject>`, scopes `core`, `vue`, `react`, `docs` or `playground`. Two git hooks run on every commit:
+2. **Commit** with [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <subject>`, scopes `core`, `vue`, `react`, `nuxt`, `docs` or `playground`. Two git hooks run on every commit:
    - `pre-commit` runs lint-staged, which fixes ESLint and Stylelint problems in the staged files.
    - `commit-msg` runs commitlint. It rejects messages that break the convention, and body lines over 100 characters.
-3. **Add a changeset** if the change affects `@paperpic/core`, `@paperpic/vue` or `@paperpic/react`. See [Changesets](#changesets).
+3. **Add a changeset** if the change affects `@paperpic/core`, `@paperpic/vue`, `@paperpic/react` or `@paperpic/nuxt`. See [Changesets](#changesets).
 4. **Open a pull request against `development`.** Fill in the template. The title must follow Conventional Commits with a lowercase subject, for example `feat(vue): add zoom controls`. The `emoji` job then adds the type's [gitmoji](https://gitmoji.dev) after the colon (`feat(vue): ✨ add zoom controls`) and swaps it when the type changes. PRs from forks and Dependabot keep the plain title, since their token cannot edit it.
 5. **Get it merged.** `development` requires:
    - the `ci` check, which passes when every job of the CI workflow does (lint, typecheck, test, docs, e2e), and the `pr-title` check, on a branch that is up to date with `development`;
@@ -39,7 +39,7 @@ The changelog is written by people, not generated from commits. Each pull reques
 
 ### When a changeset is needed
 
-- **Needed:** any change to what `@paperpic/core`, `@paperpic/vue` or `@paperpic/react` ship to users, such as their source, types or styles.
+- **Needed:** any change to what `@paperpic/core`, `@paperpic/vue`, `@paperpic/react` or `@paperpic/nuxt` ship to users, such as their source, types or styles.
 - **Not needed:** tests, docs, the docs site (`apps/docs`), the playgrounds (`playgrounds/*`), CI and tooling.
 
 ### How to create one
@@ -122,7 +122,7 @@ Leaving the version PR open is fine: it keeps collecting changes until the next 
 2. Open a pull request from `development` into `main`. `main` requires the `ci` check and a code owner approval, and only accepts **merge commits**, which keeps the history of `development` intact.
 3. Merge it. The Release workflow runs on `main`:
    - `pack` builds the packages and packs the tarballs;
-   - `publish` waits in the `npm` environment until a required reviewer (`@Unlooper`) approves it in the workflow run (**Review deployments**). Then it publishes to npm with trusted publishing and provenance, pushes one git tag per package (`@paperpic/core@x.y.z`, `@paperpic/vue@x.y.z`, `@paperpic/react@x.y.z`) and creates a GitHub Release for each.
+   - `publish` waits in the `npm` environment until a required reviewer (`@Unlooper`) approves it in the workflow run (**Review deployments**). Then it publishes to npm with trusted publishing and provenance, pushes one git tag per package (`@paperpic/core@x.y.z`, `@paperpic/vue@x.y.z`, `@paperpic/react@x.y.z`, `@paperpic/nuxt@x.y.z`) and creates a GitHub Release for each.
 
 Nothing has to be merged back into `development`: the versions were bumped there in step 1.
 

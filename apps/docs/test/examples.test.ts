@@ -26,7 +26,7 @@ function markdownIn(directory: string): string[] {
 const pages = [
   ...markdownIn(join(docs, 'src/en')),
   join(root, 'README.md'),
-  ...['core', 'vue', 'react'].map(name => join(packages, name, 'README.md')),
+  ...['core', 'vue', 'react', 'nuxt'].map(name => join(packages, name, 'README.md')),
   ...markdownIn(join(root, 'skills')).filter(path => path.endsWith('SKILL.md')),
 ]
 
@@ -52,8 +52,8 @@ function examplesOf(path: string) {
 
 /**
  * What the pages leave to the reader: `upload`, `readReceipt` and `translations` stand for their own code, `container`
- * for their element, and vue-i18n and Testing Library for libraries the repository does not install. Templates in Vue
- * reach `upload` through the component.
+ * for their element, and vue-i18n, Testing Library and Nuxt Test Utils for libraries the repository does not install.
+ * Templates in Vue reach `upload` through the component.
  */
 const globals = `
 declare global {
@@ -82,6 +82,12 @@ declare module '@testing-library/react' {
     findByText: (text: string | RegExp) => Promise<HTMLElement>
   }
   export const fireEvent: { click: (element: Element) => boolean }
+}
+declare module '@nuxt/test-utils/runtime' {
+  export function mountSuspended(
+    component: import('vue').Component,
+    options?: { global?: { stubs?: Record<string, boolean> } },
+  ): Promise<import('@vue/test-utils').VueWrapper>
 }
 `
 
@@ -125,6 +131,10 @@ it('compiles every complete example of the English docs and the agent skills', {
         ],
         '@paperpic/react': [
           join(packages, 'react/src/index.ts'),
+        ],
+        // The module exports every type of @paperpic/vue, which is all that the examples import from it
+        '@paperpic/nuxt': [
+          join(packages, 'vue/src/index.ts'),
         ],
         'react': [
           join(packages, 'react/node_modules/@types/react'),

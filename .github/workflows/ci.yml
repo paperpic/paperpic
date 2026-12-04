@@ -71,7 +71,7 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -91,12 +91,26 @@ jobs:
             --volume "$node_dir:$node_dir:ro" \
             --workdir "$PWD/playgrounds/vanilla" \
             "mcr.microsoft.com/playwright:v$version-noble" playwright test
+      # The same in a Nuxt app, which loads the packages through @paperpic/nuxt and renders the page on the server
+      - name: Smoke tests of the Nuxt module
+        if: ${{ !cancelled() }}
+        run: |
+          version=$(node -p "require('./playgrounds/nuxt/package.json').devDependencies['@playwright/test']")
+          node_dir=$(dirname "$(dirname "$(command -v node)")")
+          docker run --rm --init --ipc=host             --env CI             --env "PATH=$PWD/playgrounds/nuxt/node_modules/.bin:$node_dir/bin:/usr/bin:/bin"             --volume "$PWD:$PWD"             --volume "$node_dir:$node_dir:ro"             --workdir "$PWD/playgrounds/nuxt"             "mcr.microsoft.com/playwright:v$version-noble" playwright test
       - name: Upload the Playwright report
         if: ${{ failure() && hashFiles('playgrounds/vanilla/playwright-report/**') != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report
           path: playgrounds/vanilla/playwright-report
+          retention-days: 7
+      - name: Upload the Playwright report of the Nuxt module
+        if: ${{ failure() && hashFiles('playgrounds/nuxt/playwright-report/**') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report-nuxt
+          path: playgrounds/nuxt/playwright-report
           retention-days: 7
 
   # The only check of this workflow that the rulesets require: a job missing from `needs` cannot block a merge.

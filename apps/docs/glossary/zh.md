@@ -24,6 +24,7 @@ Use these words in the Chinese docs, so that each idea has one name on every pag
 | label, a text of the interface                   | 标签       |
 | magnifier                                        | 放大镜     |
 | method                                           | 方法       |
+| module, a package that extends Nuxt              | 模块       |
 | option                                           | 选项       |
 | pan, move a zoomed image                         | 平移       |
 | panel, the controls of an open tool              | 面板       |

@@ -136,6 +136,37 @@ it('enregistre la facture modifiée', async () => {
 
 Pas besoin de vrais pixels : un `Blob` de quelques octets suffit, car votre code ne regarde que son type et sa taille. [`ExportedImage`](../reference/types#exportedimage) détaille tout ce que transporte `apply`.
 
+## Avec Nuxt {#nuxt}
+
+Dans une application Nuxt, les tests unitaires passent par [`@nuxt/test-utils`](https://nuxt.com/docs/getting-started/testing), qui les exécute dans l’environnement `nuxt` de Vitest. Cet environnement s’appuie sur happy-dom, ou sur jsdom si vous le choisissez : PaperPic a donc toujours besoin d’un substitut. Celui-ci fonctionne comme avec Vue, à deux différences près. `mountSuspended()` prend la place de `mount()` et monte le composant dans votre application Nuxt. Et comme `@paperpic/nuxt` enregistre PaperPic pour vous, votre composant ne l’importe pas, et le test le trouve par son nom. Ce test couvre le même composant, placé dans `Invoice.vue` et adapté à Nuxt comme l’explique la page [Nuxt](../reference/nuxt) :
+
+```ts
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { expect, it, vi } from 'vitest'
+import Invoice from './Invoice.vue'
+
+it('enregistre la facture modifiée', async () => {
+  const fetch = vi.fn(async () => new Response(null, { status: 204 }))
+  vi.stubGlobal('fetch', fetch)
+  // PaperPic a besoin d’un vrai navigateur : un stub prend sa place
+  const wrapper = await mountSuspended(Invoice, {
+    global: {
+      stubs: { PaperPic: true },
+    },
+  })
+
+  wrapper.findComponent({ name: 'PaperPic' }).vm.$emit('apply', {
+    blob: new Blob(['png']),
+    type: 'image/png',
+    width: 1,
+    height: 1,
+  })
+
+  await vi.waitFor(() => expect(wrapper.text()).toContain('Enregistré'))
+  expect(fetch).toHaveBeenCalledWith('/api/documents/42', expect.objectContaining({ method: 'PUT' }))
+})
+```
+
 ## Dans un vrai navigateur {#browser}
 
 Dans un navigateur, la visionneuse fonctionne pour de bon : elle charge l’image, la modifie dans le worker et applique les modifications. Ce test [Playwright](https://playwright.dev) ouvre la facture, la fait pivoter, applique les modifications et attend l’envoi :

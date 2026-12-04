@@ -64,7 +64,7 @@ export const sidebar = [
   {
     section: 'reference',
     group: 'frameworks',
-    pages: ['reference/vue', 'reference/react'],
+    pages: ['reference/vue', 'reference/react', 'reference/nuxt'],
   },
   {
     section: 'examples',

@@ -1,0 +1,19 @@
+{
+  "name": "playground-nuxt",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev --open",
+    "build": "nuxt build",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@paperpic/nuxt": "workspace:*",
+    "nuxt": "4.7.1",
+    "playground-shared": "workspace:*",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

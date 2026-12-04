@@ -136,6 +136,37 @@ it('편집한 청구서를 저장한다', async () => {
 
 이미지에 진짜 픽셀은 필요 없습니다. 코드가 보는 것은 형식과 크기뿐이라 몇 바이트짜리 `Blob`이면 됩니다. `apply`에 담기는 내용은 [`ExportedImage`](../reference/types#exportedimage)에서 볼 수 있습니다.
 
+## Nuxt에서 {#nuxt}
+
+Nuxt의 단위 테스트는 [`@nuxt/test-utils`](https://nuxt.com/docs/getting-started/testing)로 Vitest의 `nuxt` 환경에서 실행합니다. 이 환경은 happy-dom을 쓰고, 설정하면 jsdom으로 바꿀 수 있습니다. 어느 쪽이든 PaperPic은 제대로 동작하지 않으므로 여기서도 대역을 둡니다. 대역은 Vue에서와 같고, 다른 점은 두 가지입니다. 먼저 `mount()` 대신 `mountSuspended()`를 써서 컴포넌트를 Nuxt 앱 안에 마운트합니다. 그리고 `@paperpic/nuxt`가 PaperPic을 등록해 주므로 컴포넌트는 PaperPic을 가져오지 않고, 테스트는 이름으로 PaperPic을 찾습니다. 아래 테스트는 같은 컴포넌트를 다룹니다. [Nuxt](../reference/nuxt) 페이지의 설명대로 Nuxt에 맞게 고쳐 `Invoice.vue`로 저장한 것입니다.
+
+```ts
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { expect, it, vi } from 'vitest'
+import Invoice from './Invoice.vue'
+
+it('편집한 청구서를 저장한다', async () => {
+  const fetch = vi.fn(async () => new Response(null, { status: 204 }))
+  vi.stubGlobal('fetch', fetch)
+  // PaperPic에는 실제 브라우저가 필요하므로 stub으로 바꾼다
+  const wrapper = await mountSuspended(Invoice, {
+    global: {
+      stubs: { PaperPic: true },
+    },
+  })
+
+  wrapper.findComponent({ name: 'PaperPic' }).vm.$emit('apply', {
+    blob: new Blob(['png']),
+    type: 'image/png',
+    width: 1,
+    height: 1,
+  })
+
+  await vi.waitFor(() => expect(wrapper.text()).toContain('저장됨'))
+  expect(fetch).toHaveBeenCalledWith('/api/documents/42', expect.objectContaining({ method: 'PUT' }))
+})
+```
+
 ## 실제 브라우저에서 {#browser}
 
 브라우저에서는 뷰어가 실제로 동작합니다. 이미지를 불러오고, worker에서 편집하고, 변경 사항을 적용합니다. 다음 [Playwright](https://playwright.dev) 테스트는 청구서를 열어 회전시키고, 변경 사항을 적용한 뒤 업로드를 기다립니다.
