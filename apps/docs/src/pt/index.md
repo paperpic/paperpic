@@ -2,12 +2,12 @@
 layout: home
 title: PaperPic
 titleTemplate: Scanner de documentos e visualizador de imagens para a web
-description: "Scanner de documentos e visualizador open source para apps web: endireite, corte e limpe fotos de recibos e notas fiscais. JavaScript, Vue e React."
+description: "Scanner de documentos e visualizador open source para apps web: endireite, corte e limpe fotos de recibos e notas fiscais. JavaScript, Vue, React e Nuxt."
 
 hero:
   name: Paper<span class="name-accent">Pic</span>
   text: Um scanner de documentos open source para o seu app web
-  tagline: Deixe os usuários endireitarem, cortarem e limparem fotos de recibos, notas fiscais e outros documentos, e quem os revisa lê-los com zoom. Com JavaScript, Vue ou React, e nada sai do dispositivo até o seu código enviar.
+  tagline: Deixe os usuários endireitarem, cortarem e limparem fotos de recibos, notas fiscais e outros documentos, e quem os revisa lê-los com zoom. Com JavaScript, Vue, React ou Nuxt, e nada sai do dispositivo até o seu código enviar.
   image:
     src: /logo.webp
     alt: ""
@@ -45,7 +45,7 @@ features:
     link: /pt/guide/accessibility
   - icon: { src: /icons/frameworks.svg, wrap: true, width: 24, height: 24 }
     title: "Qualquer framework"
-    details: "Um core para JavaScript sem framework, wrappers leves para Vue e React, nenhuma dependência em tempo de execução e menos de 40 kB com gzip, estilos incluídos."
+    details: "Um core para JavaScript sem framework, wrappers leves para Vue e React, um módulo para Nuxt, nenhuma dependência em tempo de execução e menos de 40 kB com gzip, estilos incluídos."
     link: /pt/guide/getting-started
 
 comparison:
@@ -110,5 +110,7 @@ export function Receipt() {
 ```
 
 :::
+
+No Nuxt, instale o [`@paperpic/nuxt`](./reference/nuxt) e adicione-o a `modules`: os seus templates usam o `<PaperPic>` sem importar nada.
 
 [Primeiros passos](./guide/getting-started) explica a instalação e cada etapa.

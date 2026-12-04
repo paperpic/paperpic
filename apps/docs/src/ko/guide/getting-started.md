@@ -7,7 +7,7 @@ description: JavaScript, Vue, React용 PaperPic을 설치하고, 첫 문서 이�
 
 이 페이지는 PaperPic 설치부터 이미지를 보여 주고 편집 결과를 받는 데까지 안내합니다. 어느 예시에서든 프레임워크를 고르면 사이트의 다른 예시도 따라 바뀝니다.
 
-설치하기 전에 PaperPic을 써 보려면 StackBlitz에서 스타터를 여세요: [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue), [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx). 각각 편집할 수 있는 샘플 영수증을 보여 줍니다.
+설치하기 전에 PaperPic을 써 보려면 StackBlitz에서 스타터를 여세요: [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue), [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx), [Nuxt](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/nuxt?file=app/app.vue). 각각 편집할 수 있는 샘플 영수증을 보여 줍니다.
 
 ## 설치
 
@@ -56,7 +56,7 @@ bun add @paperpic/vue
 
 :::
 
-`@paperpic/vue`에는 Vue 3.5 이상이 필요합니다.
+`@paperpic/vue`에는 Vue 3.5 이상이 필요합니다. Nuxt 4 앱에서는 대신 [`@paperpic/nuxt`](../reference/nuxt)를 설치하고 `nuxt.config.ts`의 `modules`에 추가하세요. 모듈이 컴포넌트와 스타일시트를 설정해 주므로, Vue 예제에서 이 둘을 가져오는 줄은 빼도 됩니다.
 
 == React
 

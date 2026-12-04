@@ -30,6 +30,8 @@ import type { ExportedImage, PaperPicState, ToolId } from '@paperpic/react'
 
 :::
 
+En una app de Nuxt, impórtalos desde `@paperpic/nuxt`, que exporta todos los tipos de `@paperpic/vue`.
+
 ## Opciones
 
 ### `PaperPicOptions`
@@ -322,7 +324,7 @@ Un punto en píxeles CSS desde la esquina superior izquierda del visor, para [`z
 
 ## Vue y React
 
-`@paperpic/vue` y `@paperpic/react` también exportan los tipos de su componente. [Vue](./vue) y [React](./react) muestran cómo usarlo.
+`@paperpic/vue` y `@paperpic/react` también exportan los tipos de su componente, y `@paperpic/nuxt` exporta los mismos que `@paperpic/vue`. [Vue](./vue) y [React](./react) muestran cómo usarlo.
 
 ### `PaperPicInstance`
 

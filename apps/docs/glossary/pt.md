@@ -25,6 +25,7 @@ Use these words in the Portuguese docs, so that each idea has one name on every 
 | label, a text of the interface                   | rótulo                |
 | magnifier                                        | lupa                  |
 | method                                           | método                |
+| module, a package that extends Nuxt              | módulo                |
 | option                                           | opção                 |
 | pan, move a zoomed image                         | mover                 |
 | panel, the controls of an open tool              | painel                |

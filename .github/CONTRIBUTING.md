@@ -29,10 +29,12 @@ pnpm install
 | `packages/core`       | `@paperpic/core`: framework-agnostic viewer and editor        |
 | `packages/vue`        | `@paperpic/vue`: Vue 3 wrapper around `@paperpic/core`        |
 | `packages/react`      | `@paperpic/react`: React 19 wrapper around `@paperpic/core`   |
+| `packages/nuxt`       | `@paperpic/nuxt`: Nuxt 4 module that sets up `@paperpic/vue`  |
 | `apps/docs`           | Documentation site, built with VitePress                      |
 | `playgrounds/vanilla` | Local playground to develop `@paperpic/core`, not deployed    |
 | `playgrounds/vue`     | Local playground to develop `@paperpic/vue`, not deployed     |
 | `playgrounds/react`   | Local playground to develop `@paperpic/react`, not deployed   |
+| `playgrounds/nuxt`    | Local Nuxt app to develop `@paperpic/nuxt`, not deployed      |
 | `playgrounds/shared`  | Page, controls, config and samples the playgrounds share      |
 | `playgrounds/bench`   | Benchmarks of the image processing, not deployed              |
 | `starters`            | Projects to try PaperPic in StackBlitz, outside the workspace |
@@ -59,6 +61,7 @@ pnpm install
 | `pnpm dev`            | Starts the vanilla playground, with hot reload of the packages' source        |
 | `pnpm dev:vue`        | Starts the Vue playground, with hot reload of the packages' source            |
 | `pnpm dev:react`      | Starts the React playground, with hot reload of the packages' source          |
+| `pnpm dev:nuxt`       | Builds the packages and starts the Nuxt playground against their `dist`       |
 | `pnpm dev:dist`       | Builds the packages and starts the vanilla playground against their `dist`    |
 | `pnpm dev:vue:dist`   | Builds the packages and starts the Vue playground against their `dist`        |
 | `pnpm dev:react:dist` | Builds the packages and starts the React playground against their `dist`      |
@@ -75,7 +78,7 @@ pnpm install
 
 CI runs lint, typecheck, test, build and the smoke tests on every pull request.
 
-The smoke tests (`playgrounds/vanilla/e2e`) load the vanilla playground in real browsers, against the built packages, from the development server and from a production build. They cover what the unit tests cannot see in happy-dom: the canvas, the gestures and the bundled worker. Install the browsers once with `pnpm --filter playground-vanilla exec playwright install chromium firefox webkit`.
+The smoke tests (`playgrounds/vanilla/e2e`) load the vanilla playground in real browsers, against the built packages, from the development server and from a production build. They cover what the unit tests cannot see in happy-dom: the canvas, the gestures and the bundled worker. Those of `playgrounds/nuxt/e2e` do the same in a Nuxt app, which loads the packages through `@paperpic/nuxt` and renders the page on the server. Install the browsers once with `pnpm --filter playground-vanilla exec playwright install chromium firefox webkit`.
 
 `pnpm dev:bench:host` exposes the development server, and files of the repository, to your whole network. Use it only on a network you trust, and stop it when you finish. Photos you choose in the benchmarks stay in the browser, so never add real documents to the repository.
 
@@ -85,9 +88,9 @@ The smoke tests (`playgrounds/vanilla/e2e`) load the vanilla playground in real 
    If you push to this repository instead of a fork, the branch name must start with a type, such as `feat/zoom-controls` or `fix/rotation-angle`.
 2. Commit using [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(vue): add zoom controls`.
    - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
-   - Optional scopes: `core`, `vue`, `react`, `docs`, `playground`.
+   - Optional scopes: `core`, `vue`, `react`, `nuxt`, `docs`, `playground`.
    - A git hook checks each commit message, and another one fixes lint problems in staged files.
-3. If your change affects `@paperpic/core`, `@paperpic/vue` or `@paperpic/react`, add a changeset:
+3. If your change affects `@paperpic/core`, `@paperpic/vue`, `@paperpic/react` or `@paperpic/nuxt`, add a changeset:
 
    ```sh
    pnpm changeset

@@ -24,6 +24,7 @@ Use these words in the Japanese docs, so that each idea has one name on every pa
 | label, a text of the interface                   | ラベル                   |
 | magnifier                                        | ルーペ                   |
 | method                                           | メソッド                 |
+| module, a package that extends Nuxt              | モジュール               |
 | option                                           | オプション               |
 | pan, move a zoomed image                         | 移動                     |
 | panel, the controls of an open tool              | パネル                   |

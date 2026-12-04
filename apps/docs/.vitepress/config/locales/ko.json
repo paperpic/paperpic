@@ -51,6 +51,7 @@
     "reference/css-tokens": "CSS 토큰",
     "reference/vue": "Vue",
     "reference/react": "React",
+    "reference/nuxt": "Nuxt",
     "examples/attach-and-scan": "첨부하고 스캔하기",
     "examples/upload": "서버에 업로드",
     "examples/ocr": "OCR과 AI",

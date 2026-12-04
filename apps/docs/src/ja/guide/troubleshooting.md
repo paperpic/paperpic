@@ -13,7 +13,7 @@ PaperPic の問題の多くは、画像ではなくセットアップが原因�
 
 ## ボタンにスタイルがなく、コンソールに警告が出る {#no-stylesheet}
 
-コンソールに `PaperPic: the stylesheet is missing, so the viewer has no layout.` と出ます。アプリでスタイルシートを一度読み込んでください。`@paperpic/core/style.css`、または `@paperpic/vue` か `@paperpic/react` の `style.css` です。
+コンソールに `PaperPic: the stylesheet is missing, so the viewer has no layout.` と出ます。アプリでスタイルシートを一度読み込んでください。`@paperpic/core/style.css`、または `@paperpic/vue` か `@paperpic/react` の `style.css` です。`@paperpic/nuxt` を使う場合はモジュールがスタイルシートを追加するので、`nuxt.config.ts` の `modules` に `@paperpic/nuxt` が入っているか確認してください。
 
 ## Tailwind CSS でビューアーの枠線と余白が消える {#tailwind}
 

@@ -30,6 +30,8 @@ import type { ExportedImage, PaperPicState, ToolId } from '@paperpic/react'
 
 :::
 
+在 Nuxt 应用中，请从 `@paperpic/nuxt` 导入，它导出了 `@paperpic/vue` 的所有类型。
+
 ## 选项
 
 ### `PaperPicOptions`
@@ -322,7 +324,7 @@ interface ViewPoint {
 
 ## Vue 和 React
 
-`@paperpic/vue` 和 `@paperpic/react` 还导出了各自组件的类型。[Vue](./vue) 和 [React](./react) 介绍了用法。
+`@paperpic/vue` 和 `@paperpic/react` 还导出了各自组件的类型，`@paperpic/nuxt` 导出的类型与 `@paperpic/vue` 相同。[Vue](./vue) 和 [React](./react) 介绍了用法。
 
 ### `PaperPicInstance`
 

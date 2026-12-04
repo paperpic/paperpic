@@ -77,4 +77,4 @@ Derselbe `src` ein zweites Mal lädt das Bild nicht neu, es behält also das Erg
 
 ## Serverseitiges Rendern
 
-Beim serverseitigen Rendern, etwa in Nuxt, rendert die Komponente auf dem Server ein leeres Element und erstellt den Viewer im Browser.
+Beim serverseitigen Rendern, etwa in Nuxt, rendert die Komponente auf dem Server ein leeres Element und erstellt den Viewer im Browser. In einer Nuxt-App richtet [`@paperpic/nuxt`](./nuxt) die Komponente und ihr Stylesheet für dich ein.

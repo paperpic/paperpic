@@ -136,6 +136,37 @@ it('speichert die bearbeitete Rechnung', async () => {
 
 Echte Pixel braucht das Bild nicht: Ein `Blob` aus ein paar Bytes genügt, denn dein Code achtet nur auf Typ und Größe. Was `apply` alles mitbringt, steht unter [`ExportedImage`](../reference/types#exportedimage).
 
+## In Nuxt {#nuxt}
+
+In Nuxt laufen Unit-Tests mit [`@nuxt/test-utils`](https://nuxt.com/docs/getting-started/testing) in der `nuxt`-Umgebung von Vitest. Diese Umgebung läuft auf happy-dom oder, wenn du es so einstellst, auf jsdom, also braucht PaperPic auch hier einen Platzhalter. Er funktioniert wie in Vue, mit zwei Unterschieden. `mountSuspended()` ersetzt `mount()` und mountet die Komponente innerhalb deiner Nuxt-App. Außerdem registriert `@paperpic/nuxt` PaperPic für dich, deine Komponente importiert es also nicht, und der Test findet es über seinen Namen. Dieser Test prüft dieselbe Komponente, gespeichert als `Invoice.vue` und für Nuxt angepasst, wie die Seite [Nuxt](../reference/nuxt) erklärt:
+
+```ts
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { expect, it, vi } from 'vitest'
+import Invoice from './Invoice.vue'
+
+it('speichert die bearbeitete Rechnung', async () => {
+  const fetch = vi.fn(async () => new Response(null, { status: 204 }))
+  vi.stubGlobal('fetch', fetch)
+  // PaperPic braucht einen echten Browser, also springt ein Stub ein
+  const wrapper = await mountSuspended(Invoice, {
+    global: {
+      stubs: { PaperPic: true },
+    },
+  })
+
+  wrapper.findComponent({ name: 'PaperPic' }).vm.$emit('apply', {
+    blob: new Blob(['png']),
+    type: 'image/png',
+    width: 1,
+    height: 1,
+  })
+
+  await vi.waitFor(() => expect(wrapper.text()).toContain('Gespeichert'))
+  expect(fetch).toHaveBeenCalledWith('/api/documents/42', expect.objectContaining({ method: 'PUT' }))
+})
+```
+
 ## In einem echten Browser {#browser}
 
 Im Browser läuft der Viewer wirklich: Er lädt das Bild, bearbeitet es im Worker und übernimmt die Änderungen. Dieser [Playwright](https://playwright.dev)-Test öffnet die Rechnung, dreht sie, übernimmt die Änderungen und wartet auf den Upload:

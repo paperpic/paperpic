@@ -24,6 +24,7 @@ Use these words in the Korean docs, so that each idea has one name on every page
 | label, a text of the interface                   | 레이블         |
 | magnifier                                        | 돋보기         |
 | method                                           | 메서드         |
+| module, a package that extends Nuxt              | 모듈           |
 | option                                           | 옵션           |
 | pan, move a zoomed image                         | 이동           |
 | panel, the controls of an open tool              | 패널           |

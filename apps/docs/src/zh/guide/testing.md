@@ -136,6 +136,37 @@ it('保存编辑后的发票', async () => {
 
 图片不需要真实像素，几个字节的 `Blob` 就够了，因为你的代码只关心它的类型和尺寸。`apply` 带来的全部内容见 [`ExportedImage`](../reference/types#exportedimage)。
 
+## 在 Nuxt 中 {#nuxt}
+
+在 Nuxt 中，单元测试借助 [`@nuxt/test-utils`](https://nuxt.com/docs/getting-started/testing) 运行在 Vitest 的 `nuxt` 环境里。这个环境默认使用 happy-dom，也可以改用 jsdom，所以这里同样要给 PaperPic 放一个替身。替身的用法和 Vue 一样，只有两处不同。一是用 `mountSuspended()` 代替 `mount()`，它会把组件挂载到你的 Nuxt 应用里。二是 `@paperpic/nuxt` 已经替你注册了 PaperPic，你的组件不会导入它，所以测试按名字来找它。下面的测试针对同一个组件，它按照 [Nuxt](../reference/nuxt) 页面的说明改写后保存为 `Invoice.vue`：
+
+```ts
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { expect, it, vi } from 'vitest'
+import Invoice from './Invoice.vue'
+
+it('保存编辑后的发票', async () => {
+  const fetch = vi.fn(async () => new Response(null, { status: 204 }))
+  vi.stubGlobal('fetch', fetch)
+  // PaperPic 需要真实浏览器，这里用 stub 顶替
+  const wrapper = await mountSuspended(Invoice, {
+    global: {
+      stubs: { PaperPic: true },
+    },
+  })
+
+  wrapper.findComponent({ name: 'PaperPic' }).vm.$emit('apply', {
+    blob: new Blob(['png']),
+    type: 'image/png',
+    width: 1,
+    height: 1,
+  })
+
+  await vi.waitFor(() => expect(wrapper.text()).toContain('已保存'))
+  expect(fetch).toHaveBeenCalledWith('/api/documents/42', expect.objectContaining({ method: 'PUT' }))
+})
+```
+
 ## 在真实浏览器中 {#browser}
 
 在浏览器里，查看器是真正在运行：加载图片，在 worker 中编辑，再应用修改。下面这个 [Playwright](https://playwright.dev) 测试会打开发票，旋转图片，应用修改，然后等待上传：

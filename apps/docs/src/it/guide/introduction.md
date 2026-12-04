@@ -29,8 +29,9 @@ Ogni passo avviene solo quando l’utente lo chiede. Niente cambia la foto da so
 | `@paperpic/core`  | JavaScript senza framework, o qualsiasi framework |
 | `@paperpic/vue`   | Vue 3.5 o successivo                              |
 | `@paperpic/react` | React 19 o successivo                             |
+| `@paperpic/nuxt`  | Nuxt 4                                            |
 
-I tre hanno le stesse opzioni, gli stessi eventi e metodi, e il core non ha dipendenze a runtime. La modifica gira in un Web Worker, quindi la pagina resta reattiva con foto grandi.
+Il core e i due componenti hanno le stesse opzioni, gli stessi eventi e metodi, e il core non ha dipendenze a runtime. In un’app Nuxt, `@paperpic/nuxt` prepara per te il componente Vue. La modifica gira in un Web Worker, quindi la pagina resta reattiva con foto grandi.
 
 ## Provalo
 

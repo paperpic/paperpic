@@ -2,12 +2,12 @@
 layout: home
 title: PaperPic
 titleTemplate: 面向 Web 的文档扫描器和图像查看器
-description: 面向 Web 应用的开源文档扫描器和图像查看器：矫正、裁剪和清理收据、发票等文档的照片。适用于原生 JavaScript、Vue 和 React。
+description: 面向 Web 应用的开源文档扫描器和图像查看器：矫正、裁剪和清理收据、发票等文档的照片。适用于原生 JavaScript、Vue、React 和 Nuxt。
 
 hero:
   name: Paper<span class="name-accent">Pic</span>
   text: 为你的 Web 应用打造的开源文档扫描器
-  tagline: 让用户矫正、裁剪和清理收据、发票等文档的照片，审核的人可以缩放阅读。支持原生 JavaScript、Vue 和 React，在你的代码发送之前，任何内容都不会离开设备。
+  tagline: 让用户矫正、裁剪和清理收据、发票等文档的照片，审核的人可以缩放阅读。支持原生 JavaScript、Vue、React 和 Nuxt，在你的代码发送之前，任何内容都不会离开设备。
   image:
     src: /logo.webp
     alt: ""
@@ -45,7 +45,7 @@ features:
     link: /zh/guide/accessibility
   - icon: { src: /icons/frameworks.svg, wrap: true, width: 24, height: 24 }
     title: "任意框架"
-    details: "核心适用于原生 JavaScript，并为 Vue 和 React 提供轻量封装，没有运行时依赖，包含样式在内 gzip 后不到 40 kB。"
+    details: "核心适用于原生 JavaScript，并为 Vue 和 React 提供轻量封装、为 Nuxt 提供模块，没有运行时依赖，包含样式在内 gzip 后不到 40 kB。"
     link: /zh/guide/getting-started
 
 comparison:
@@ -110,5 +110,7 @@ export function Receipt() {
 ```
 
 :::
+
+在 Nuxt 中，安装 [`@paperpic/nuxt`](./reference/nuxt) 并把它加入 `modules`，模板无需任何导入就能使用 `<PaperPic>`。
 
 [快速开始](./guide/getting-started)介绍了安装和每一步。
