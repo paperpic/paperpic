@@ -7,6 +7,8 @@ description: JavaScript, Vue, React용 PaperPic을 설치하고, 첫 문서 이�
 
 이 페이지는 PaperPic 설치부터 이미지를 보여 주고 편집 결과를 받는 데까지 안내합니다. 어느 예시에서든 프레임워크를 고르면 사이트의 다른 예시도 따라 바뀝니다.
 
+설치하기 전에 PaperPic을 써 보려면 StackBlitz에서 스타터를 여세요: [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue), [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx). 각각 편집할 수 있는 샘플 영수증을 보여 줍니다.
+
 ## 설치
 
 ::::tabs key:framework

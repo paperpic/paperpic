@@ -7,6 +7,8 @@ description: Instale o PaperPic para JavaScript, Vue ou React, mostre sua primei
 
 Esta página leva você da instalação do PaperPic até mostrar uma imagem e receber o resultado editado. Escolha o seu framework em qualquer exemplo, e os outros exemplos do site acompanham.
 
+Para experimentar o PaperPic antes de instalá-lo, abra um projeto inicial no StackBlitz: [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue) ou [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx). Cada um mostra um recibo de exemplo para editar.
+
 ## Instalação
 
 ::::tabs key:framework

@@ -7,6 +7,8 @@ description: Установите PaperPic для JavaScript, Vue или React, 
 
 Эта страница проведёт вас от установки PaperPic до показа изображения и получения отредактированного результата. Выберите свой фреймворк в любом примере, и остальные примеры на сайте переключатся следом.
 
+Чтобы попробовать PaperPic до установки, откройте стартовый проект в StackBlitz: [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue) или [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx). Каждый показывает пример чека для редактирования.
+
 ## Установка
 
 ::::tabs key:framework

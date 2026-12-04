@@ -24,18 +24,19 @@ pnpm install
 
 ## Project structure
 
-| Path                  | Contents                                                    |
-| --------------------- | ----------------------------------------------------------- |
-| `packages/core`       | `@paperpic/core`: framework-agnostic viewer and editor      |
-| `packages/vue`        | `@paperpic/vue`: Vue 3 wrapper around `@paperpic/core`      |
-| `packages/react`      | `@paperpic/react`: React 19 wrapper around `@paperpic/core` |
-| `apps/docs`           | Documentation site, built with VitePress                    |
-| `playgrounds/vanilla` | Local playground to develop `@paperpic/core`, not deployed  |
-| `playgrounds/vue`     | Local playground to develop `@paperpic/vue`, not deployed   |
-| `playgrounds/react`   | Local playground to develop `@paperpic/react`, not deployed |
-| `playgrounds/shared`  | Page, controls, config and samples the playgrounds share    |
-| `playgrounds/bench`   | Benchmarks of the image processing, not deployed            |
-| `docs/spec`           | Component spec, and the measurements behind its decisions   |
+| Path                  | Contents                                                      |
+| --------------------- | ------------------------------------------------------------- |
+| `packages/core`       | `@paperpic/core`: framework-agnostic viewer and editor        |
+| `packages/vue`        | `@paperpic/vue`: Vue 3 wrapper around `@paperpic/core`        |
+| `packages/react`      | `@paperpic/react`: React 19 wrapper around `@paperpic/core`   |
+| `apps/docs`           | Documentation site, built with VitePress                      |
+| `playgrounds/vanilla` | Local playground to develop `@paperpic/core`, not deployed    |
+| `playgrounds/vue`     | Local playground to develop `@paperpic/vue`, not deployed     |
+| `playgrounds/react`   | Local playground to develop `@paperpic/react`, not deployed   |
+| `playgrounds/shared`  | Page, controls, config and samples the playgrounds share      |
+| `playgrounds/bench`   | Benchmarks of the image processing, not deployed              |
+| `starters`            | Projects to try PaperPic in StackBlitz, outside the workspace |
+| `docs/spec`           | Component spec, and the measurements behind its decisions     |
 
 ## Architecture
 
