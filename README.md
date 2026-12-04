@@ -40,8 +40,6 @@ Users straighten, crop and clean up photos of receipts, invoices and other docum
 - 📦 **No runtime dependencies** in the core
 - 🧩 **Framework agnostic**, with thin wrappers for Vue and React
 
-![The PaperPic viewer showing a photo of a receipt, with its toolbar to edit, zoom, fit and download](.github/assets/viewer.jpg)
-
 ## Quick start
 
 ```sh
