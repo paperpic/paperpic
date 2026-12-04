@@ -1,0 +1,17 @@
+{
+  "name": "paperpic-starter-javascript",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@paperpic/core": "latest"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vite": "8.4.0"
+  }
+}
