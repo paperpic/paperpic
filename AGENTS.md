@@ -10,7 +10,8 @@
 
 ## Done means
 
-A task is done when both of these hold:
+A task is done when all of these hold:
 
 - `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm test:e2e` pass. Run lint with `CI=true`, because ESLint disables some rules inside an editor terminal and CI enforces them.
 - Any visual change has been seen working in a browser, through `pnpm dev` for `packages/core`, `pnpm dev:vue` for `packages/vue`, `pnpm dev:react` for `packages/react` or `pnpm dev:nuxt` for `packages/nuxt`. Set `BROWSER=none` to keep these scripts from opening a window.
+- Text that people read, such as docs, READMEs, specs, changesets and translations, reads as if a native speaker wrote it: short but whole sentences, with the articles, verbs and connectors a person would write. Each translation says what the English says, in the words its own language would choose.
