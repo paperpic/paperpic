@@ -136,6 +136,37 @@ it('saves the edited invoice', async () => {
 
 The image needs no real pixels: a `Blob` of a few bytes is enough, because your code only looks at its type and size. [`ExportedImage`](../reference/types#exportedimage) lists everything that `apply` carries.
 
+## In Nuxt {#nuxt}
+
+In Nuxt, unit tests run with [`@nuxt/test-utils`](https://nuxt.com/docs/getting-started/testing), in the `nuxt` environment of Vitest. That environment runs on happy-dom, or on jsdom if you choose it, so PaperPic still needs a stand-in. It works as in Vue, with two changes. `mountSuspended()` takes the place of `mount()` and mounts the component inside your Nuxt app. And since `@paperpic/nuxt` registers PaperPic for you, your component does not import it, so the test finds it by its name. This test covers the same component, saved as `Invoice.vue` and adapted to Nuxt as the [Nuxt](../reference/nuxt) page explains:
+
+```ts
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { expect, it, vi } from 'vitest'
+import Invoice from './Invoice.vue'
+
+it('saves the edited invoice', async () => {
+  const fetch = vi.fn(async () => new Response(null, { status: 204 }))
+  vi.stubGlobal('fetch', fetch)
+  // A stub takes the place of PaperPic, which needs a real browser
+  const wrapper = await mountSuspended(Invoice, {
+    global: {
+      stubs: { PaperPic: true },
+    },
+  })
+
+  wrapper.findComponent({ name: 'PaperPic' }).vm.$emit('apply', {
+    blob: new Blob(['png']),
+    type: 'image/png',
+    width: 1,
+    height: 1,
+  })
+
+  await vi.waitFor(() => expect(wrapper.text()).toContain('Saved'))
+  expect(fetch).toHaveBeenCalledWith('/api/documents/42', expect.objectContaining({ method: 'PUT' }))
+})
+```
+
 ## In a real browser {#browser}
 
 In a browser, the viewer runs for real: it loads the image, edits it in the worker and applies the changes. This [Playwright](https://playwright.dev) test opens the invoice, rotates it, applies the changes and waits for the upload:

@@ -59,7 +59,7 @@ function upload({ blob }: ExportedImage) {
 
 组件会填满其父元素，因此请为父元素设置高度。它就是 `@paperpic/vue` 导出的那个组件，因此它的 props、事件和方法请参阅 [Vue](./vue) 页面。
 
-本文档中的 Vue 示例在 Nuxt 中同样可用：删掉从 `@paperpic/vue` 导入组件和 `style.css` 的那几行，并改为从 `@paperpic/nuxt` 导入类型。
+本文档中的 Vue 示例在 Nuxt 中同样可用：删掉从 `@paperpic/vue` 导入组件和 `style.css` 的那几行，并改为从 `@paperpic/nuxt` 导入类型。测试也要稍作调整，见[测试](../guide/testing#nuxt)页面。
 
 ## 懒加载 {#lazy}
 
@@ -67,7 +67,7 @@ Nuxt 还会把该组件注册为 `<LazyPaperPic>`。它只在首次渲染时才�
 
 ## 类型 {#types}
 
-`@paperpic/nuxt` 导出了 `@paperpic/vue` 的所有类型，因此请从它导入类型，例如 `import type { PaperPicInstance } from '@paperpic/nuxt'`。[类型](./types) 页面列出了每个类型包含的内容。
+`@paperpic/nuxt` 导出了 `@paperpic/vue` 的所有类型，因此请从它导入类型，例如 `import type { PaperPicInstance } from '@paperpic/nuxt'`。[类型](./types)页面列出了每个类型包含的内容。
 
 ## 服务端渲染
 

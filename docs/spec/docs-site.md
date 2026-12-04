@@ -61,7 +61,7 @@ The top navigation has Guide, Reference, Examples and Playground, and a menu nam
 | Labels                  | `/guide/labels`                | Replacing or translating any text of the interface.                                                                                                                                          |
 | Accessibility           | `/guide/accessibility`         | Keyboard shortcuts, screen readers, `alt`, reduced motion and forced colors.                                                                                                                 |
 | Performance and support | `/guide/performance`           | The worker, bundlers and Content Security Policy, preview and full resolution, and supported browsers, and measured times.                                                                   |
-| Testing                 | `/guide/testing`               | What jsdom and happy-dom do with the viewer, a stand-in in unit tests for JavaScript, Vue and React, and a Playwright test with `data-paperpic-control`.                                     |
+| Testing                 | `/guide/testing`               | What jsdom and happy-dom do with the viewer, a stand-in in unit tests for JavaScript, Vue, React and Nuxt, and a Playwright test with `data-paperpic-control`.                               |
 | Troubleshooting         | `/guide/troubleshooting`       | The usual problems and their fix: no height, no stylesheet, Tailwind CSS, other origins, load errors, a blocked worker, large photos and the wheel.                                          |
 
 ### Reference

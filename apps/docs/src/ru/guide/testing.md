@@ -136,6 +136,37 @@ it('сохраняет отредактированный счёт', async () =>
 
 Настоящие пиксели не нужны: хватит `Blob` в несколько байт, ведь вашему коду важны только тип и размер. Всё, что приходит в `apply`, описано в [`ExportedImage`](../reference/types#exportedimage).
 
+## В Nuxt {#nuxt}
+
+В Nuxt модульные тесты запускаются через [`@nuxt/test-utils`](https://nuxt.com/docs/getting-started/testing) в окружении `nuxt` для Vitest. Это окружение работает на happy-dom или, если вы так настроите, на jsdom, поэтому PaperPic и здесь нужна замена. Замена делается так же, как во Vue, с двумя отличиями. `mountSuspended()` используется вместо `mount()` и монтирует компонент внутри вашего приложения Nuxt. А поскольку `@paperpic/nuxt` сам регистрирует PaperPic, ваш компонент его не импортирует, и тест находит его по имени. Этот тест проверяет тот же компонент, сохранённый как `Invoice.vue` и переделанный под Nuxt, как описано на странице [Nuxt](../reference/nuxt):
+
+```ts
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { expect, it, vi } from 'vitest'
+import Invoice from './Invoice.vue'
+
+it('сохраняет отредактированный счёт', async () => {
+  const fetch = vi.fn(async () => new Response(null, { status: 204 }))
+  vi.stubGlobal('fetch', fetch)
+  // PaperPic нужен настоящий браузер, поэтому вместо него stub
+  const wrapper = await mountSuspended(Invoice, {
+    global: {
+      stubs: { PaperPic: true },
+    },
+  })
+
+  wrapper.findComponent({ name: 'PaperPic' }).vm.$emit('apply', {
+    blob: new Blob(['png']),
+    type: 'image/png',
+    width: 1,
+    height: 1,
+  })
+
+  await vi.waitFor(() => expect(wrapper.text()).toContain('Сохранено'))
+  expect(fetch).toHaveBeenCalledWith('/api/documents/42', expect.objectContaining({ method: 'PUT' }))
+})
+```
+
 ## В настоящем браузере {#browser}
 
 В браузере просмотрщик работает по-настоящему: загружает изображение, редактирует его в worker и применяет изменения. Этот тест [Playwright](https://playwright.dev) открывает счёт, поворачивает изображение, применяет изменения и ждёт загрузки:

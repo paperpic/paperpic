@@ -59,7 +59,7 @@ function upload({ blob }: ExportedImage) {
 
 El componente llena su elemento padre, así que dale una altura al padre. Es el mismo componente que exporta `@paperpic/vue`, así que la página [Vue](./vue) describe sus props, eventos y métodos.
 
-Los ejemplos de Vue de esta documentación también funcionan en Nuxt. Quita las líneas que importan el componente y `style.css` desde `@paperpic/vue`, e importa los tipos desde `@paperpic/nuxt`.
+Los ejemplos de Vue de esta documentación también funcionan en Nuxt. Quita las líneas que importan el componente y `style.css` desde `@paperpic/vue`, e importa los tipos desde `@paperpic/nuxt`. Las pruebas también cambian un poco, como muestra la página [Pruebas](../guide/testing#nuxt).
 
 ## Carga diferida {#lazy}
 

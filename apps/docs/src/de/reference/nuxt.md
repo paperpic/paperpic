@@ -59,7 +59,7 @@ function upload({ blob }: ExportedImage) {
 
 Die Komponente füllt ihr Elternelement aus, gib diesem also eine Höhe. Es ist dieselbe Komponente, die `@paperpic/vue` exportiert, deshalb beschreibt die Seite [Vue](./vue) ihre Props, Ereignisse und Methoden.
 
-Auch die Vue-Beispiele dieser Dokumentation funktionieren in Nuxt. Lass die Zeilen weg, die die Komponente und `style.css` aus `@paperpic/vue` importieren, und importiere die Typen stattdessen aus `@paperpic/nuxt`.
+Auch die Vue-Beispiele dieser Dokumentation funktionieren in Nuxt. Lass die Zeilen weg, die die Komponente und `style.css` aus `@paperpic/vue` importieren, und importiere die Typen stattdessen aus `@paperpic/nuxt`. Auch Tests ändern sich ein wenig, wie die Seite [Testen](../guide/testing#nuxt) zeigt.
 
 ## Lazy Loading {#lazy}
 

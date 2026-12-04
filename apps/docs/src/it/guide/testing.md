@@ -136,6 +136,37 @@ it('salva la fattura modificata', async () => {
 
 All’immagine non servono pixel veri: basta un `Blob` di pochi byte, perché al tuo codice interessano solo il tipo e la dimensione. In [`ExportedImage`](../reference/types#exportedimage) trovi tutto quello che porta `apply`.
 
+## Con Nuxt {#nuxt}
+
+In un’app Nuxt, i test unitari girano con [`@nuxt/test-utils`](https://nuxt.com/docs/getting-started/testing), nell’ambiente `nuxt` di Vitest. Quell’ambiente usa happy-dom, oppure jsdom se lo scegli, quindi anche qui PaperPic ha bisogno di un sostituto. Il sostituto funziona come in Vue, con due differenze. `mountSuspended()` prende il posto di `mount()` e monta il componente dentro la tua app Nuxt. E siccome `@paperpic/nuxt` registra PaperPic per te, il tuo componente non lo importa e il test lo trova per nome. Questo test copre lo stesso componente, salvato come `Invoice.vue` e adattato a Nuxt come spiega la pagina [Nuxt](../reference/nuxt):
+
+```ts
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { expect, it, vi } from 'vitest'
+import Invoice from './Invoice.vue'
+
+it('salva la fattura modificata', async () => {
+  const fetch = vi.fn(async () => new Response(null, { status: 204 }))
+  vi.stubGlobal('fetch', fetch)
+  // PaperPic ha bisogno di un browser vero, quindi al suo posto c’è uno stub
+  const wrapper = await mountSuspended(Invoice, {
+    global: {
+      stubs: { PaperPic: true },
+    },
+  })
+
+  wrapper.findComponent({ name: 'PaperPic' }).vm.$emit('apply', {
+    blob: new Blob(['png']),
+    type: 'image/png',
+    width: 1,
+    height: 1,
+  })
+
+  await vi.waitFor(() => expect(wrapper.text()).toContain('Salvato'))
+  expect(fetch).toHaveBeenCalledWith('/api/documents/42', expect.objectContaining({ method: 'PUT' }))
+})
+```
+
 ## In un browser vero {#browser}
 
 In un browser il visualizzatore funziona sul serio: carica l’immagine, la modifica nel worker e applica le modifiche. Questo test [Playwright](https://playwright.dev) apre la fattura, la ruota, applica le modifiche e aspetta il caricamento:

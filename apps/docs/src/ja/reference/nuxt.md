@@ -59,7 +59,7 @@ function upload({ blob }: ExportedImage) {
 
 コンポーネントは親要素いっぱいに広がるため、親要素に高さを指定してください。`@paperpic/vue` がエクスポートしているものと同じコンポーネントなので、props、イベント、メソッドは [Vue](./vue) のページで説明しています。
 
-このドキュメントの Vue の例は Nuxt でも動きます。`@paperpic/vue` からコンポーネントと `style.css` をインポートしている行を削除し、型は `@paperpic/nuxt` からインポートしてください。
+このドキュメントの Vue の例は Nuxt でも動きます。`@paperpic/vue` からコンポーネントと `style.css` をインポートしている行を削除し、型は `@paperpic/nuxt` からインポートしてください。テストも少し変わります。[テスト](../guide/testing#nuxt)のページを参照してください。
 
 ## 遅延読み込み {#lazy}
 
@@ -67,7 +67,7 @@ Nuxt はこのコンポーネントを `<LazyPaperPic>` としても登録しま
 
 ## 型 {#types}
 
-`@paperpic/nuxt` は `@paperpic/vue` のすべての型をエクスポートしているので、`import type { PaperPicInstance } from '@paperpic/nuxt'` のように型は `@paperpic/nuxt` からインポートします。それぞれの型の中身は [型](./types) のページで確認できます。
+`@paperpic/nuxt` は `@paperpic/vue` のすべての型をエクスポートしているので、`import type { PaperPicInstance } from '@paperpic/nuxt'` のように型は `@paperpic/nuxt` からインポートします。それぞれの型の中身は[型](./types)のページで確認できます。
 
 ## サーバーサイドレンダリング
 

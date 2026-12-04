@@ -136,6 +136,37 @@ it('salva a fatura editada', async () => {
 
 A imagem não precisa de pixels de verdade: um `Blob` de poucos bytes basta, porque o seu código só se importa com o tipo e o tamanho. Em [`ExportedImage`](../reference/types#exportedimage) está tudo o que `apply` traz.
 
+## No Nuxt {#nuxt}
+
+No Nuxt, os testes unitários rodam com o [`@nuxt/test-utils`](https://nuxt.com/docs/getting-started/testing), no ambiente `nuxt` do Vitest. Esse ambiente usa o happy-dom, ou o jsdom se você preferir, então o PaperPic continua precisando de um substituto. O substituto funciona como no Vue, com duas mudanças. O `mountSuspended()` toma o lugar do `mount()` e monta o componente dentro do seu app Nuxt. E como o `@paperpic/nuxt` registra o PaperPic para você, o seu componente não o importa, e o teste o encontra pelo nome. Este teste cobre o mesmo componente, salvo como `Invoice.vue` e adaptado ao Nuxt como explica a página [Nuxt](../reference/nuxt):
+
+```ts
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { expect, it, vi } from 'vitest'
+import Invoice from './Invoice.vue'
+
+it('salva a fatura editada', async () => {
+  const fetch = vi.fn(async () => new Response(null, { status: 204 }))
+  vi.stubGlobal('fetch', fetch)
+  // O PaperPic precisa de um navegador de verdade, então um stub entra no lugar dele
+  const wrapper = await mountSuspended(Invoice, {
+    global: {
+      stubs: { PaperPic: true },
+    },
+  })
+
+  wrapper.findComponent({ name: 'PaperPic' }).vm.$emit('apply', {
+    blob: new Blob(['png']),
+    type: 'image/png',
+    width: 1,
+    height: 1,
+  })
+
+  await vi.waitFor(() => expect(wrapper.text()).toContain('Salvo'))
+  expect(fetch).toHaveBeenCalledWith('/api/documents/42', expect.objectContaining({ method: 'PUT' }))
+})
+```
+
 ## Num navegador de verdade {#browser}
 
 Num navegador, o visualizador funciona de verdade: carrega a imagem, edita no worker e aplica as alterações. Este teste do [Playwright](https://playwright.dev) abre a fatura, gira a imagem, aplica as alterações e espera o envio:

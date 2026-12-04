@@ -59,7 +59,7 @@ function upload({ blob }: ExportedImage) {
 
 컴포넌트는 부모 요소를 가득 채우므로 부모 요소에 높이를 지정하세요. `@paperpic/vue`가 내보내는 것과 같은 컴포넌트이므로, props, 이벤트, 메서드는 [Vue](./vue) 페이지에서 설명합니다.
 
-이 문서의 Vue 예제는 Nuxt에서도 동작합니다. `@paperpic/vue`에서 컴포넌트와 `style.css`를 가져오는 줄은 지우고, 타입은 `@paperpic/nuxt`에서 가져오세요.
+이 문서의 Vue 예제는 Nuxt에서도 동작합니다. `@paperpic/vue`에서 컴포넌트와 `style.css`를 가져오는 줄은 지우고, 타입은 `@paperpic/nuxt`에서 가져오세요. 테스트도 조금 달라지며, [테스트](../guide/testing#nuxt) 페이지에서 설명합니다.
 
 ## 지연 로딩 {#lazy}
 
