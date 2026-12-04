@@ -2,12 +2,12 @@
 layout: home
 title: PaperPic
 titleTemplate: Escáner de documentos y visor de imágenes para la web
-description: "Escáner de documentos y visor de imágenes open source para apps web: endereza, recorta y limpia fotos de tickets, facturas y más. JavaScript, Vue y React."
+description: "Escáner de documentos y visor de imágenes open source para apps web: endereza, recorta y limpia fotos de tickets y facturas. JavaScript, Vue, React y Nuxt."
 
 hero:
   name: Paper<span class="name-accent">Pic</span>
   text: Un escáner de documentos open source para tu app web
-  tagline: Deja que los usuarios enderecen, recorten y limpien fotos de tickets, facturas y otros documentos, y que quien los revisa los lea con zoom. Con JavaScript, Vue o React, y nada sale del dispositivo hasta que tu código lo envía.
+  tagline: Deja que los usuarios enderecen, recorten y limpien fotos de tickets, facturas y otros documentos, y que quien los revisa los lea con zoom. Con JavaScript, Vue, React o Nuxt, y nada sale del dispositivo hasta que tu código lo envía.
   image:
     src: /logo.webp
     alt: ""
@@ -45,7 +45,7 @@ features:
     link: /es/guide/accessibility
   - icon: { src: /icons/frameworks.svg, wrap: true, width: 24, height: 24 }
     title: "Cualquier framework"
-    details: "Un core para JavaScript sin framework, con wrappers ligeros para Vue y React, sin dependencias en tiempo de ejecución y menos de 40 kB con gzip, estilos incluidos."
+    details: "Un core para JavaScript sin framework, wrappers ligeros para Vue y React, un módulo para Nuxt, sin dependencias en tiempo de ejecución y menos de 40 kB con gzip, estilos incluidos."
     link: /es/guide/getting-started
 
 comparison:
@@ -110,5 +110,7 @@ export function Receipt() {
 ```
 
 :::
+
+En Nuxt, instala [`@paperpic/nuxt`](./reference/nuxt) y añádelo a `modules`: tus plantillas usan `<PaperPic>` sin importar nada.
 
 [Primeros pasos](./guide/getting-started) explica la instalación y cada paso.

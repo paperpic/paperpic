@@ -2,12 +2,12 @@
 layout: home
 title: PaperPic
 titleTemplate: Scanner de documents et visionneuse d’images pour le web
-description: "Scanner de documents et visionneuse open source pour le web : redressez, recadrez et nettoyez des photos de tickets et de factures. JavaScript, Vue, React."
+description: "Scanner de documents et visionneuse web open source : redressez, recadrez et nettoyez des photos de tickets et de factures. JavaScript, Vue, React, Nuxt."
 
 hero:
   name: Paper<span class="name-accent">Pic</span>
   text: Un scanner de documents open source pour votre application web
-  tagline: Vos utilisateurs redressent, recadrent et nettoient des photos de tickets, de factures et d’autres documents, et ceux qui les vérifient les lisent avec le zoom. En JavaScript, Vue ou React, et rien ne quitte l’appareil avant que votre code ne l’envoie.
+  tagline: Vos utilisateurs redressent, recadrent et nettoient des photos de tickets, de factures et d’autres documents, et ceux qui les vérifient les lisent avec le zoom. En JavaScript, Vue, React ou Nuxt, et rien ne quitte l’appareil avant que votre code ne l’envoie.
   image:
     src: /logo.webp
     alt: ""
@@ -45,7 +45,7 @@ features:
     link: /fr/guide/accessibility
   - icon: { src: /icons/frameworks.svg, wrap: true, width: 24, height: 24 }
     title: "Tout framework"
-    details: "Un cœur pour JavaScript sans framework, des wrappers légers pour Vue et React, aucune dépendance à l’exécution, et moins de 40 ko avec gzip, styles compris."
+    details: "Un cœur pour JavaScript sans framework, des wrappers légers pour Vue et React, un module pour Nuxt, aucune dépendance à l’exécution, et moins de 40 ko avec gzip, styles compris."
     link: /fr/guide/getting-started
 
 comparison:
@@ -110,5 +110,7 @@ export function Receipt() {
 ```
 
 :::
+
+Avec Nuxt, installez [`@paperpic/nuxt`](./reference/nuxt) et ajoutez-le à `modules` : vos templates utilisent alors `<PaperPic>` sans rien importer.
 
 [Bien démarrer](./guide/getting-started) détaille l’installation et chaque étape.

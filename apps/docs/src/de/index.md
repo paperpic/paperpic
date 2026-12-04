@@ -2,12 +2,12 @@
 layout: home
 title: PaperPic
 titleTemplate: Dokumentenscanner und Bild-Viewer für das Web
-description: "Open-Source-Dokumentenscanner und Bild-Viewer für Web-Apps: Fotos von Belegen und Rechnungen begradigen, beschneiden, bereinigen. JavaScript, Vue, React."
+description: "Open-Source-Dokumentenscanner und Bild-Viewer fürs Web: Fotos von Belegen und Rechnungen begradigen, beschneiden, bereinigen. JavaScript, Vue, React, Nuxt."
 
 hero:
   name: Paper<span class="name-accent">Pic</span>
   text: Ein Open-Source-Dokumentenscanner für deine Web-App
-  tagline: Lass Nutzer Fotos von Belegen, Rechnungen und anderen Dokumenten begradigen, beschneiden und bereinigen, und Prüfer sie mit Zoom lesen. Mit JavaScript, Vue oder React, und nichts verlässt das Gerät, bis dein Code es sendet.
+  tagline: Lass Nutzer Fotos von Belegen, Rechnungen und anderen Dokumenten begradigen, beschneiden und bereinigen, und Prüfer sie mit Zoom lesen. Mit JavaScript, Vue, React oder Nuxt, und nichts verlässt das Gerät, bis dein Code es sendet.
   image:
     src: /logo.webp
     alt: ""
@@ -45,7 +45,7 @@ features:
     link: /de/guide/accessibility
   - icon: { src: /icons/frameworks.svg, wrap: true, width: 24, height: 24 }
     title: "Jedes Framework"
-    details: "Ein Kern für JavaScript ohne Framework, schlanke Wrapper für Vue und React, keine Laufzeitabhängigkeiten und unter 40 kB mit gzip, Styles inklusive."
+    details: "Ein Kern für JavaScript ohne Framework, schlanke Wrapper für Vue und React, ein Modul für Nuxt, keine Laufzeitabhängigkeiten und unter 40 kB mit gzip, Styles inklusive."
     link: /de/guide/getting-started
 
 comparison:
@@ -110,5 +110,7 @@ export function Receipt() {
 ```
 
 :::
+
+In Nuxt installierst du [`@paperpic/nuxt`](./reference/nuxt) und trägst es unter `modules` ein. Dann verwenden deine Templates `<PaperPic>`, ohne etwas zu importieren.
 
 [Erste Schritte](./guide/getting-started) erklärt die Installation und jeden Schritt.
