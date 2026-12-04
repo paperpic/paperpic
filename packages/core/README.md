@@ -2,9 +2,11 @@
 
 An open-source document scanner and image viewer for web apps. Users straighten, crop and clean up photos of receipts, invoices and other documents, and reviewers read them with zoom.
 
-**[Docs](https://paperpic.dev) · [Playground](https://paperpic.dev/playground) · [GitHub](https://github.com/paperpic/paperpic)**
+**[Docs](https://paperpic.dev) · [Playground](https://paperpic.dev/playground) · [Try it in StackBlitz](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts) · [GitHub](https://github.com/paperpic/paperpic)**
 
-![A photo of a receipt taken at an angle, next to the straight black and white document that PaperPic made from it](https://paperpic.dev/og-image.jpg)
+<p align="center">
+<img src="https://paperpic.dev/demo.gif" alt="A photo of a receipt taken at an angle: PaperPic finds the receipt, straightens it, cleans it up into black and white and applies the edit" width="720">
+</p>
 
 Framework-agnostic document scanner and image viewer, for use with plain JavaScript or through a PaperPic wrapper such as [`@paperpic/vue`](https://www.npmjs.com/package/@paperpic/vue) or [`@paperpic/react`](https://www.npmjs.com/package/@paperpic/react).
 

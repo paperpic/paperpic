@@ -17,7 +17,9 @@ Users straighten, crop and clean up photos of receipts, invoices and other docum
 <a href="https://github.com/paperpic/paperpic/stargazers"><img src="https://img.shields.io/github/stars/paperpic/paperpic?style=social" alt="GitHub stars"></a>
 </p>
 
-![A photo of a receipt taken at an angle, next to the straight black and white document that PaperPic made from it](apps/docs/src/public/og-image.jpg)
+<p align="center">
+<img src="apps/docs/src/public/demo.gif" alt="A photo of a receipt taken at an angle: PaperPic finds the receipt, straightens it, cleans it up into black and white and applies the edit" width="720">
+</p>
 
 ## Features
 
@@ -38,8 +40,6 @@ Users straighten, crop and clean up photos of receipts, invoices and other docum
 - 📦 **No runtime dependencies** in the core
 - 🧩 **Framework agnostic**, with thin wrappers for Vue and React
 
-![The PaperPic viewer showing a photo of a receipt, with its toolbar to edit, zoom, fit and download](.github/assets/viewer.jpg)
-
 ## Quick start
 
 ```sh
@@ -59,6 +59,8 @@ pic.on('apply', ({ blob }) => upload(blob))
 ```
 
 The viewer fills its container, so give `#viewer` a height. With Vue or React, use [`@paperpic/vue`](packages/vue) or [`@paperpic/react`](packages/react) instead. The [docs](https://paperpic.dev/reference/options) list every option, method and event.
+
+To try it without installing anything, open a starter in StackBlitz: [JavaScript](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/javascript?file=src/main.ts), [Vue](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue) or [React](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/react?file=src/App.tsx). The [starters](starters) folder has them, to copy as the base of a project.
 
 PaperPic supports the browsers of [Baseline Widely Available](https://web.dev/baseline): Chrome and Edge 124, Firefox 125 and Safari 17.5 or newer.
 
