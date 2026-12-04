@@ -56,7 +56,7 @@ bun add @paperpic/vue
 
 :::
 
-`@paperpic/vue`에는 Vue 3.5 이상이 필요합니다. Nuxt 4 앱에서는 대신 [`@paperpic/nuxt`](../reference/nuxt)를 설치하세요. 모듈이 컴포넌트와 스타일시트를 설정해 주므로, Vue 예제에서 이 둘을 가져오는 줄은 빼도 됩니다.
+`@paperpic/vue`에는 Vue 3.5 이상이 필요합니다. Nuxt 4 앱에서는 대신 [`@paperpic/nuxt`](../reference/nuxt)를 설치하고 `nuxt.config.ts`의 `modules`에 추가하세요. 모듈이 컴포넌트와 스타일시트를 설정해 주므로, Vue 예제에서 이 둘을 가져오는 줄은 빼도 됩니다.
 
 == React
 

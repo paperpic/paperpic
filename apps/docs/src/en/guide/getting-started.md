@@ -56,7 +56,7 @@ bun add @paperpic/vue
 
 :::
 
-`@paperpic/vue` requires Vue 3.5 or newer. In a Nuxt 4 app, install [`@paperpic/nuxt`](../reference/nuxt) instead. It sets up the component and its stylesheet for you, so you can leave out the lines of the Vue examples that import them.
+`@paperpic/vue` requires Vue 3.5 or newer. In a Nuxt 4 app, install [`@paperpic/nuxt`](../reference/nuxt) instead and add it to the `modules` of `nuxt.config.ts`. It sets up the component and its stylesheet for you, so you can leave out the lines of the Vue examples that import them.
 
 == React
 

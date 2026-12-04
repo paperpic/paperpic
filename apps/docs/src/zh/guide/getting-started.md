@@ -56,7 +56,7 @@ bun add @paperpic/vue
 
 :::
 
-`@paperpic/vue` 需要 Vue 3.5 或更高版本。在 Nuxt 4 应用中，请改为安装 [`@paperpic/nuxt`](../reference/nuxt)。该模块会替你配置组件及其样式表，因此 Vue 示例中导入它们的那几行可以省略。
+`@paperpic/vue` 需要 Vue 3.5 或更高版本。在 Nuxt 4 应用中，请改为安装 [`@paperpic/nuxt`](../reference/nuxt)，并把它加入 `nuxt.config.ts` 的 `modules`。该模块会替你配置组件及其样式表，因此 Vue 示例中导入它们的那几行可以省略。
 
 == React
 

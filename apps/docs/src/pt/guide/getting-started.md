@@ -56,7 +56,7 @@ bun add @paperpic/vue
 
 :::
 
-`@paperpic/vue` requer Vue 3.5 ou mais recente. Num app Nuxt 4, instale [`@paperpic/nuxt`](../reference/nuxt) no lugar dele. O módulo prepara o componente e a folha de estilos para você, então nos exemplos de Vue você pode tirar as linhas que os importam.
+`@paperpic/vue` requer Vue 3.5 ou mais recente. Num app Nuxt 4, instale [`@paperpic/nuxt`](../reference/nuxt) no lugar dele e adicione-o a `modules` no `nuxt.config.ts`. O módulo prepara o componente e a folha de estilos para você, então nos exemplos de Vue você pode tirar as linhas que os importam.
 
 == React
 
