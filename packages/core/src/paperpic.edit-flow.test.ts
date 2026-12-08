@@ -726,7 +726,9 @@ describe('editing', () => {
         busy: false,
         image: { width: 250, height: 600 },
       })
+      expect(container.querySelector('.paperpic-status-visible')?.textContent).toBe('The changes could not be applied')
       pic.edit()
+      expect(container.querySelector('.paperpic-status-visible')).toBeNull()
       expect(pic.getState()).toMatchObject({ canUndo: false, rotation: 0 })
     })
 

@@ -589,15 +589,17 @@ export class PaperPic {
     }
     const hadFocus = this.hasFocus()
     this.mode = 'edit'
+    // A failed Apply that ended the history left its message while viewing, which a new edit has no use for
+    this.failure = null
     if (this.applied) {
       // The view showed the result, and the edits go on over the source. The preview is usually ready by now
       this.updatePreview()
-      this.showStatus()
       this.resetView()
     }
     else {
       this.refresh()
     }
+    this.showStatus()
     this.announce(this.labels.editing)
     if (hadFocus && this.options.toolbar) {
       this.editBar.focus()
@@ -938,9 +940,8 @@ export class PaperPic {
         this.endHistory()
         this.restoreFocus(hadFocus)
       }
-      else {
-        this.failure = 'apply'
-      }
+      // Set after the history ends, which clears it, so the built-in status reports the failure either way
+      this.failure = 'apply'
       this.showStatus()
       this.refresh()
       this.emit('error', {
