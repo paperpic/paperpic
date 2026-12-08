@@ -45,7 +45,7 @@ Com os quatro cantos nos cantos da imagem, Auto não muda nada, e um tamanho dá
 
 Uma foto não diz a forma real da página, então Endireitar estima as proporções dela a partir de onde os cantos estão na foto. A estimativa funciona bem para fotos tiradas de uma distância normal, mas não pode ser exata.
 
-A estimativa usa a foto original, mesmo depois de um recorte ou de um giro na mesma edição. Assim que o usuário aplica, o resultado passa a contar como a nova foto, então endireite antes de aplicar.
+A estimativa usa a foto original, mesmo depois de um recorte, de um giro ou de aplicar as alterações. Quando o histórico é apagado, por exemplo ao aplicar com [`keepHistory: false`](../../reference/options#keephistory), o resultado passa a contar como a nova foto, então nesse caso endireite primeiro.
 
 Quando você conhece o documento, defina em [`aspectRatio`](../../reference/options#aspectratio) a largura dele dividida pela altura, e o resultado assume essas proporções:
 

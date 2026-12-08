@@ -38,7 +38,7 @@ pic.on('apply', ({ blob, type }) => upload(blob, type))
 
 :::
 
-应用之后，结果成为显示的图片，历史记录清空，下一次编辑从结果开始。[`reload()`](../reference/methods#reload) 可以恢复原来的 `src`。
+应用之后，结果成为显示的图片。历史记录会保留，所以下一次编辑会接着同样的修改继续，点击“撤销”可以一直退回到原图。而使用 [`keepHistory: false`](../reference/options#keephistory) 时，历史记录会清空，下一次编辑从结果开始。[`reload()`](../reference/methods#reload) 可以恢复原来的 `src`。
 
 ## 上传
 

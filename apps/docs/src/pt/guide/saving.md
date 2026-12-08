@@ -38,7 +38,7 @@ pic.on('apply', ({ blob, type }) => upload(blob, type))
 
 :::
 
-Depois de aplicar as alterações, o resultado é a imagem na tela, o histórico fica vazio, e a próxima edição parte do resultado. [`reload()`](../reference/methods#reload) traz de volta o `src` original.
+Depois de aplicar as alterações, o resultado é a imagem na tela. O histórico é mantido, então a próxima edição retoma as mesmas alterações, e com Desfazer dá para voltar até o original. Com [`keepHistory: false`](../reference/options#keephistory), por outro lado, o histórico se esvazia, e a próxima edição parte do resultado. [`reload()`](../reference/methods#reload) traz de volta o `src` original.
 
 ## Enviar
 

@@ -20,6 +20,7 @@ Use these words in the Chinese docs, so that each idea has one name on every pag
 | find, the document in the photo                  | 找到       |
 | finish, of Clean up                              | 效果       |
 | guide                                            | 指南       |
+| history, the list of edits                       | 历史记录   |
 | keyboard shortcut                                | 键盘快捷键 |
 | label, a text of the interface                   | 标签       |
 | magnifier                                        | 放大镜     |

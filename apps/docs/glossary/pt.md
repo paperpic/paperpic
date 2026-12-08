@@ -21,6 +21,7 @@ Use these words in the Portuguese docs, so that each idea has one name on every 
 | finish, of Clean up                              | acabamento            |
 | fit, of the image in the viewer                  | encaixar, encaixe     |
 | guide                                            | Guia                  |
+| history, the list of edits                       | histórico             |
 | keyboard shortcut                                | atalho de teclado     |
 | label, a text of the interface                   | rótulo                |
 | magnifier                                        | lupa                  |
