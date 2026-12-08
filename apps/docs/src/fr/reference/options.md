@@ -49,7 +49,7 @@ Indique si l’utilisateur peut modifier l’image. Avec `false`, c’est une vi
 
 Indique si l’application des modifications conserve l’historique. Par défaut, un utilisateur qui appuie sur Modifier après avoir appliqué les modifications reprend les mêmes changements, et le bouton Annuler la dernière action remonte au-delà de l’application, jusqu’à l’original. Un appui sur Annuler ramène au dernier résultat appliqué. Avec `false`, l’application des modifications vide l’historique, et la modification suivante part du résultat.
 
-Tant que l’historique dure, la visionneuse garde l’image source, donc le bouton Annuler la dernière action peut montrer de nouveau ce que [Masquer](../guide/tools/redact) a recouvert, même si le résultat appliqué ne le contient jamais. Désactivez cette option quand l’écran ne doit plus le montrer. Un nouveau `src`, [`reload()`](./methods#reload), un changement d’`editable` et la désactivation de cette option mettent fin à l’historique. [Modification](../guide/editing#apply) explique le déroulement.
+Tant que l’historique dure, la visionneuse garde l’image source, donc le bouton Annuler la dernière action peut montrer de nouveau ce que [Masquer](../guide/tools/redact) a recouvert. Le résultat ne le contient pas tant que la zone reste dans les changements : si l’utilisateur l’annule et applique de nouveau, le nouveau résultat le montre. Désactivez cette option quand l’écran ne doit plus le montrer. Un nouveau `src`, [`reload()`](./methods#reload), un changement d’`editable` et la désactivation de cette option mettent fin à l’historique. [Modification](../guide/editing#apply) explique le déroulement.
 
 ### `toolbar`
 

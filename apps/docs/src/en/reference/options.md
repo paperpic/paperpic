@@ -49,7 +49,7 @@ Whether the user can edit the image. With `false`, it is a read-only viewer, and
 
 Whether Apply keeps the history. By default, a user who presses Edit after Apply goes on with the same edits, and Undo goes back past the Apply, as far as the original. Cancel goes back to the last Apply. With `false`, Apply empties the history, and the next edit starts from the result.
 
-While the history lasts, the viewer keeps the source, so Undo can show again what [Redact](../guide/tools/redact) covered, although the result of Apply never contains it. Turn this option off when the screen must not show it again. A new `src`, [`reload()`](./methods#reload), a change of `editable` and turning this option off end the history. [Editing](../guide/editing#apply) explains the flow.
+While the history lasts, the viewer keeps the source, so Undo can show again what [Redact](../guide/tools/redact) covered. The result leaves it out only while the area stays in the edits: if the user undoes it and applies again, the new result shows it. Turn this option off when the screen must not show it again. A new `src`, [`reload()`](./methods#reload), a change of `editable` and turning this option off end the history. [Editing](../guide/editing#apply) explains the flow.
 
 ### `toolbar`
 

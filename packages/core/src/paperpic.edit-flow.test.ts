@@ -669,7 +669,20 @@ describe('editing', () => {
       })
     })
 
-    it('discards an open edit when keepHistory turns off after an Apply, and ignores its result', async () => {
+    it('discards an open edit when keepHistory turns off after an Apply', async () => {
+      pic.edit()
+      pic.rotate(1)
+      await applyEdits()
+
+      pic.edit()
+      pic.rotate(1)
+      pic.setOptions({ keepHistory: false })
+      expect(pic.getState()).toMatchObject({ mode: 'view', busy: false })
+      pic.edit()
+      expect(pic.getState()).toMatchObject({ canUndo: false, rotation: 0 })
+    })
+
+    it('lets a running Apply finish when keepHistory turns off, and ends the history then', async () => {
       const onApply = vi.fn()
       pic.on('apply', onApply)
       pic.edit()
@@ -680,11 +693,36 @@ describe('editing', () => {
       pic.rotate(1)
       const applying = pic.apply()
       pic.setOptions({ keepHistory: false })
-      expect(pic.getState()).toMatchObject({ mode: 'view', busy: false })
+      expect(pic.getState()).toMatchObject({ mode: 'edit', busy: true })
       await flush()
       await finishLoading()
       await applying
-      expect(onApply).toHaveBeenCalledOnce()
+      expect(onApply).toHaveBeenCalledTimes(2)
+      pic.edit()
+      expect(pic.getState()).toMatchObject({
+        image: { width: 250, height: 600 },
+        canUndo: false,
+        rotation: 0,
+      })
+    })
+
+    it('renders a preview again after it failed while editing', async () => {
+      pic.edit()
+      pic.setFinish({ mode: 'mono' })
+      await flush()
+      await applyEdits()
+      pic.edit()
+      pic.setFinish({ mode: 'gray' })
+      await flush()
+
+      pic.on('error', vi.fn())
+      mocks.renderPreview.mockRejectedValueOnce(new Error('No memory'))
+      pic.undo()
+      await flush()
+      const renders = mocks.renderPreview.mock.calls.length
+      pic.cancel()
+      pic.edit()
+      expect(mocks.renderPreview).toHaveBeenCalledTimes(renders + 1)
     })
   })
 

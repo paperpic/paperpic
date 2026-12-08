@@ -448,8 +448,9 @@ export class PaperPic {
       this.describeImage(next.alt)
     }
 
-    // A read-only viewer has no use for the history, and an app that turns it off wants the source gone
-    if (next.editable !== wasEditable || (this.applied && !next.keepHistory)) {
+    // A read-only viewer has no use for the history, and an app that turns it off wants the source gone. An Apply
+    // that runs ends the history itself when it is done, so its result is not lost
+    if (next.editable !== wasEditable || (this.applied && !next.keepHistory && !this.busy)) {
       this.endHistory()
       if (this.view.rotation !== 0) {
         this.resetRotation()
@@ -913,6 +914,8 @@ export class PaperPic {
         this.resetView()
       }
       else {
+        this.applied?.result.release()
+        this.applied = null
         this.history = createHistory()
         this.setPreview(null)
         this.setImage(loaded, 'ready')
@@ -1386,9 +1389,10 @@ export class PaperPic {
 
   /** Keeps the edit open, and reports that its pixels could not be shown. */
   private previewFailed(cause: unknown): void {
+    // The preview on display is not the one of the key, so the next request for it renders again
+    this.previewKey = NO_PREVIEW
     if (this.mode === 'view') {
       // Nothing on display needed it. The next Edit asks for it again, and reports a failure then
-      this.previewKey = NO_PREVIEW
       this.showStatus()
       return
     }

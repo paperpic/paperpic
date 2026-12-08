@@ -49,7 +49,7 @@ Se l’utente può modificare l’immagine. Con `false` è un visualizzatore di 
 
 Se l’applicazione delle modifiche conserva la cronologia. Per impostazione predefinita, un utente che preme Modifica dopo aver applicato le modifiche riprende gli stessi cambiamenti, e con Annulla l’ultima azione può tornare oltre le modifiche applicate, fino all’originale. Premendo Annulla si torna alle ultime modifiche applicate. Con `false`, l’applicazione delle modifiche svuota la cronologia e la modifica successiva parte dal risultato.
 
-Finché dura la cronologia, il visualizzatore conserva l’immagine originale, quindi con Annulla l’ultima azione si può rivedere ciò che [Copri](../guide/tools/redact) ha coperto, anche se il risultato non lo contiene mai. Disattiva questa opzione quando lo schermo non deve più mostrarlo. Un nuovo `src`, [`reload()`](./methods#reload), un cambio di `editable` e la disattivazione di questa opzione cancellano la cronologia. [Modifica](../guide/editing#apply) spiega come funziona.
+Finché dura la cronologia, il visualizzatore conserva l’immagine originale, quindi con Annulla l’ultima azione si può rivedere ciò che [Copri](../guide/tools/redact) ha coperto. Il risultato lo esclude solo finché l’area resta tra i cambiamenti: se l’utente la annulla e applica di nuovo, il nuovo risultato lo mostra. Disattiva questa opzione quando lo schermo non deve più mostrarlo. Un nuovo `src`, [`reload()`](./methods#reload), un cambio di `editable` e la disattivazione di questa opzione cancellano la cronologia. [Modifica](../guide/editing#apply) spiega come funziona.
 
 ### `toolbar`
 
