@@ -28,6 +28,7 @@ const switches = [
   'wheelZoom',
   'download',
   'toolbar',
+  'keepHistory',
 ] as const
 
 export interface PlaygroundOptions {
@@ -36,6 +37,7 @@ export interface PlaygroundOptions {
   download: boolean
   editable: boolean
   filename?: string
+  keepHistory: boolean
   maxOutputSize?: number
   output?: { quality?: number, type?: string }
   softness?: number
@@ -81,6 +83,7 @@ function defaultOptions(): PlaygroundOptions {
     wheelZoom: true,
     download: true,
     toolbar: true,
+    keepHistory: true,
     tools: [...tools],
     aspectRatio: undefined,
     softness: undefined,
@@ -282,6 +285,7 @@ export function createPlayground({ name, mount }: Playground): void {
       case 'download':
       case 'wheelZoom':
       case 'toolbar':
+      case 'keepHistory':
         options[target.name] = target.checked
         break
       case 'tools':

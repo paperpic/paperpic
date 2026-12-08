@@ -46,6 +46,7 @@ const ZOOM_STEP = 1.25
 const ZOOM_TOLERANCE = 0.001
 const TOOLBAR_GAP = 16
 const NO_PREVIEW = JSON.stringify({ steps: [], tone: null })
+const NO_STEPS = JSON.stringify([])
 /** How close to the edge of the viewer a point can be and still count as on screen. */
 const REVEAL_MARGIN = 24
 
@@ -71,16 +72,19 @@ export interface PaperPicState {
   adjustments: { brightness: number, contrast: number }
   /** Whether the changes are being applied. */
   busy: boolean
-  /** Whether there are changes to apply. Rotations and flips that cancel out are no change. */
+  /**
+   * Whether there are changes to apply, which is only while editing, when the edits differ from those of the last
+   * Apply. Rotations and flips that cancel out are no change.
+   */
   canApply: boolean
   /**
    * Whether `confirmTool()` can keep what the open tool shows, which is when Done is available. Straighten waits until
    * it finds the document or a corner moves. It is `false` with no tool open.
    */
   canConfirm: boolean
-  /** Whether there is an edit to bring back. */
+  /** Whether there is an edit to bring back, which is only while editing. */
   canRedo: boolean
-  /** Whether there is an edit to undo. */
+  /** Whether there is an edit to undo, which is only while editing. After an Apply, it can be one from before it. */
   canUndo: boolean
   /**
    * The finish of the image, and the sensitivity of black and white, from 0 to 1. While Clean up is open, what it
@@ -216,6 +220,12 @@ export class PaperPic {
   private viewport: Size = { width: 0, height: 0 }
   private mode: PaperPicState['mode'] = 'view'
   private history: History<Operation> = createHistory()
+  /**
+   * With `keepHistory`, the last Apply: its edits, which Cancel goes back to, the steps they make, which tell whether
+   * there is something new to apply, and its result, which the view mode shows. `null` until an Apply, and again once
+   * the history ends.
+   */
+  private applied: { history: History<Operation>, result: LoadedImage, steps: string } | null = null
   private busy = false
   /** What failed in the edit open, which the message on screen names until the next edit. */
   private failure: 'apply' | 'preview' | null = null
@@ -438,8 +448,9 @@ export class PaperPic {
       this.describeImage(next.alt)
     }
 
-    if (next.editable !== wasEditable) {
-      this.leaveEdit()
+    // A read-only viewer has no use for the history, and an app that turns it off wants the source gone
+    if (next.editable !== wasEditable || (this.applied && !next.keepHistory)) {
+      this.endHistory()
       if (this.view.rotation !== 0) {
         this.resetRotation()
       }
@@ -454,7 +465,7 @@ export class PaperPic {
 
   /** Returns what the viewer is showing. */
   getState(): PaperPicState {
-    const shown = this.preview ?? this.image
+    const shown = this.shownImage()
     const draft = this.draft
     // An open Adjust or Clean up reports what it shows, which Done would keep
     const { mode, sensitivity } = draft?.tool === 'finish'
@@ -471,9 +482,10 @@ export class PaperPic {
       fit: this.view.fit,
       hint: this.hint(),
       rotation: this.view.rotation,
-      canUndo: this.history.done.length > 0,
-      canRedo: this.history.undone.length > 0,
-      canApply: toPipelineSteps(this.history.done).length > 0,
+      // The history stays after an Apply, but only editing uses it
+      canUndo: this.mode === 'edit' && this.history.done.length > 0,
+      canRedo: this.mode === 'edit' && this.history.undone.length > 0,
+      canApply: this.hasChanges(),
       canConfirm: this.canConfirm(),
       busy: this.busy,
       activeTool: this.openToolId(),
@@ -566,14 +578,25 @@ export class PaperPic {
     this.addOperation({ type: 'flip' })
   }
 
-  /** Starts editing. It does nothing if the image is not ready or cannot be edited. */
+  /**
+   * Starts editing. After an Apply, it goes on with the edits of that Apply, unless `keepHistory` is `false`.
+   * It does nothing if the image is not ready or cannot be edited.
+   */
   edit(): void {
     if (this.mode === 'edit' || !this.options.editable || this.loadStatus !== 'ready') {
       return
     }
     const hadFocus = this.hasFocus()
     this.mode = 'edit'
-    this.refresh()
+    if (this.applied) {
+      // The view showed the result, and the edits go on over the source. The preview is usually ready by now
+      this.updatePreview()
+      this.showStatus()
+      this.resetView()
+    }
+    else {
+      this.refresh()
+    }
     this.announce(this.labels.editing)
     if (hadFocus && this.options.toolbar) {
       this.editBar.focus()
@@ -818,7 +841,10 @@ export class PaperPic {
     this.emit('change', this.getState())
   }
 
-  /** Discards the edits and goes back to viewing. It does not ask: the built-in Cancel button does that. */
+  /**
+   * Discards the edits since the last Apply, or all of them before the first one, and goes back to viewing. It does not
+   * ask: the built-in Cancel button does that.
+   */
   cancel(): void {
     if (this.mode === 'edit' && !this.busy) {
       const hadFocus = this.hasFocus()
@@ -831,8 +857,10 @@ export class PaperPic {
   }
 
   /**
-   * Applies the edits. The result becomes the image on display, and the `apply` event carries it.
-   * If it fails, the `error` event reports it and the edit stays open. The promise resolves either way.
+   * Applies the edits. The result becomes the image on display, and the `apply` event carries it. The history stays,
+   * so the next `edit()` goes on with the same edits, unless `keepHistory` is `false`. With every edit undone, the
+   * result is the source. If it fails, the `error` event reports it and the edit stays open. The promise resolves
+   * either way.
    *
    * @example
    * pic.on('apply', ({ blob, type }) => upload(blob, type))
@@ -841,7 +869,7 @@ export class PaperPic {
   async apply(): Promise<void> {
     const image = this.image
     const steps = toPipelineSteps(this.history.done)
-    if (this.mode !== 'edit' || this.busy || this.openToolId() || !image || steps.length === 0) {
+    if (this.mode !== 'edit' || this.busy || this.openToolId() || !image || !this.hasChanges()) {
       return
     }
 
@@ -873,9 +901,22 @@ export class PaperPic {
       const hadFocus = this.hasFocus()
       this.busy = false
       this.mode = 'view'
-      this.history = createHistory()
-      this.setPreview(null)
-      this.setImage(loaded, 'ready')
+      if (this.options.keepHistory) {
+        // The source, the edits and their preview stay for the next Edit, and the view shows the result
+        this.applied?.result.release()
+        this.applied = {
+          history: this.history,
+          result: loaded,
+          steps: JSON.stringify(steps),
+        }
+        this.showStatus()
+        this.resetView()
+      }
+      else {
+        this.history = createHistory()
+        this.setPreview(null)
+        this.setImage(loaded, 'ready')
+      }
       this.setSaved(exported.blob)
       this.restoreFocus(hadFocus)
       this.announce(this.labels.applied)
@@ -930,7 +971,7 @@ export class PaperPic {
     }
   }
 
-  /** Loads the current `src` again, which brings back the original after applying edits. */
+  /** Loads the current `src` again, which brings back the original after applying edits, and ends their history. */
   reload(): void {
     if (this.source !== undefined) {
       this.load(this.source)
@@ -959,6 +1000,8 @@ export class PaperPic {
     this.runner.destroy()
     this.preview?.release()
     this.preview = null
+    this.applied?.result.release()
+    this.applied = null
     this.image?.release()
     this.image = null
     this.setSaved(undefined)
@@ -986,7 +1029,7 @@ export class PaperPic {
   }
 
   private scene(): Scene | null {
-    const shown = this.preview ?? this.image
+    const shown = this.shownImage()
     return shown && {
       image: shown.element,
       imageSize: shown,
@@ -997,7 +1040,7 @@ export class PaperPic {
   }
 
   private toolHost(): ToolHost {
-    const shown = () => (this.preview ?? this.image)!
+    const shown = () => this.shownImage()!
     return {
       layer: this.handles,
       frameSize: () => displayedSize(shown(), this.view.rotation),
@@ -1142,7 +1185,8 @@ export class PaperPic {
     const id = ++this.loadId
     this.source = source
     this.setSaved(source)
-    this.leaveEdit()
+    // The result of an Apply stays on display while the image loads
+    this.endHistory()
 
     if (source === undefined) {
       this.setImage(null, 'empty')
@@ -1192,16 +1236,68 @@ export class PaperPic {
     this.applyViewport()
   }
 
-  /** Ends the edit without a trace. An Apply in progress is ignored when it finishes, because `editId` changes. */
+  /**
+   * Ends the edit without a trace, back to the edits of the last Apply, or to none before the first one. An Apply in
+   * progress is ignored when it finishes, because `editId` changes.
+   */
   private leaveEdit(): void {
     this.editId++
     this.closeTool()
     this.mode = 'view'
     this.busy = false
     this.failure = null
+    if (this.applied) {
+      this.history = this.applied.history
+      // The view shows the result, and the preview of those edits gets ready for the next Edit
+      this.updatePreview()
+      this.resetView()
+      return
+    }
     this.history = createHistory()
     this.setPreview(null)
     this.syncRotation()
+  }
+
+  /**
+   * Ends the edit and the history of `keepHistory`: the result of the last Apply becomes the image, and the source and
+   * the edits go. A new `src`, `reload()`, a change of `editable` and turning `keepHistory` off end them.
+   */
+  private endHistory(): void {
+    const applied = this.applied
+    // First, so the edit ends with no edits at all
+    this.applied = null
+    this.leaveEdit()
+    if (applied) {
+      this.setImage(applied.result, 'ready')
+    }
+  }
+
+  /** Whether the edits differ from those of the last Apply, or from none before the first one, so Apply has something to do. */
+  private hasChanges(): boolean {
+    return this.mode === 'edit' && JSON.stringify(toPipelineSteps(this.history.done)) !== (this.applied?.steps ?? NO_STEPS)
+  }
+
+  /** The image on display: the result of the last Apply that kept its history while viewing, or else the preview of the edits, or the image. */
+  private shownImage(): LoadedImage | null {
+    return this.mode === 'view' && this.applied
+      ? this.applied.result
+      : this.preview ?? this.image
+  }
+
+  /** The turn of the image on display: the one that the edits leave for the view, or none for a result, which has it in its pixels. */
+  private shownRotation(): Rotation {
+    return this.mode === 'view' && this.applied
+      ? 0
+      : trailingRotation(this.history.done)
+  }
+
+  /** Shows the image on display fitted, as a new image shows, because it changed between a result and the edits. */
+  private resetView(): void {
+    this.view = {
+      ...createView(),
+      rotation: this.shownRotation(),
+    }
+    this.applyViewport()
   }
 
   private addOperation(operation: Operation): void {
@@ -1223,7 +1319,7 @@ export class PaperPic {
   private syncRotation(): void {
     const image = this.measuredImage()
     if (image && this.options.editable) {
-      this.view = setRotation(this.view, trailingRotation(this.history.done), image, this.viewport)
+      this.view = setRotation(this.view, this.shownRotation(), image, this.viewport)
     }
   }
 
@@ -1282,11 +1378,20 @@ export class PaperPic {
     if (latest) {
       preview.tint?.(latest)
     }
-    this.emit('change', this.getState())
+    // While viewing, nothing on display changes: the preview waits for the next Edit
+    if (this.mode === 'edit') {
+      this.emit('change', this.getState())
+    }
   }
 
   /** Keeps the edit open, and reports that its pixels could not be shown. */
   private previewFailed(cause: unknown): void {
+    if (this.mode === 'view') {
+      // Nothing on display needed it. The next Edit asks for it again, and reports a failure then
+      this.previewKey = NO_PREVIEW
+      this.showStatus()
+      return
+    }
     this.failure = 'preview'
     this.showStatus()
     this.refresh()
@@ -1310,6 +1415,11 @@ export class PaperPic {
     }
     this.preview?.release()
     this.preview = preview
+    if (this.mode === 'view' && this.applied) {
+      // The view shows the result of the last Apply, and stays as the user left it
+      this.showStatus()
+      return
+    }
     const after = this.preview ?? this.image
     if (before?.width === after?.width && before?.height === after?.height) {
       this.syncRotation()
@@ -1317,7 +1427,7 @@ export class PaperPic {
     else {
       this.view = {
         ...createView(),
-        rotation: trailingRotation(this.history.done),
+        rotation: this.shownRotation(),
       }
     }
     this.applyViewport()
@@ -1343,7 +1453,9 @@ export class PaperPic {
     this.status.textContent = text
     this.status.classList.toggle('paperpic-status-visible', text !== '')
     // Only the image is busy. Around the messages, it could make screen readers hold them back until the work ends
-    this.viewportElement.setAttribute('aria-busy', String(this.busy || this.previewQueue.pending || this.loadStatus === 'loading'))
+    // A preview that gets ready while viewing changes nothing on display
+    const previewing = this.previewQueue.pending && this.mode === 'edit'
+    this.viewportElement.setAttribute('aria-busy', String(this.busy || previewing || this.loadStatus === 'loading'))
   }
 
   /** How far past its sides the image can go, so the part under the toolbar can come out from behind it. Editing hides the toolbar. */
@@ -1368,7 +1480,7 @@ export class PaperPic {
   /** The image on display, once the viewer has a size to show it in. A hidden container has none. */
   private measuredImage(): LoadedImage | null {
     return this.viewport.width > 0 && this.viewport.height > 0
-      ? this.preview ?? this.image
+      ? this.shownImage()
       : null
   }
 
