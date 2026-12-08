@@ -38,7 +38,7 @@ pic.on('apply', ({ blob, type }) => upload(blob, type))
 
 :::
 
-適用のあとは、結果が表示中の画像になり、履歴は空になり、次の編集は結果から始まります。[`reload()`](../reference/methods#reload) で元の `src` に戻せます。
+適用のあとは、結果が表示中の画像になります。履歴は残るため、次の編集は同じ変更の続きから始まり、「元に戻す」を押せば元の画像まで戻れます。[`keepHistory: false`](../reference/options#keephistory) の場合は履歴が空になり、次の編集は結果から始まります。[`reload()`](../reference/methods#reload) で元の `src` に戻せます。
 
 ## アップロードする
 

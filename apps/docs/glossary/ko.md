@@ -20,6 +20,7 @@ Use these words in the Korean docs, so that each idea has one name on every page
 | find, the document in the photo                  | 찾다           |
 | finish, of Clean up                              | 마무리         |
 | guide                                            | 가이드         |
+| history, the list of edits                       | 기록           |
 | keyboard shortcut                                | 키보드 단축키  |
 | label, a text of the interface                   | 레이블         |
 | magnifier                                        | 돋보기         |
