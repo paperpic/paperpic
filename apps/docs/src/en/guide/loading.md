@@ -127,4 +127,4 @@ The `status` of [`getState()`](../reference/state) gives the same answer at any 
 
 - **A new `src`** loads the new image. While the user is editing, it discards the edits.
 - **The same `src`** does nothing, so the result of Apply stays on display.
-- **[`reload()`](../reference/methods#reload)** loads the current `src` again, which brings back the original after an Apply. While the user is editing, it discards the edits too.
+- **[`reload()`](../reference/methods#reload)** loads the current `src` again, which brings back the original after an Apply and ends the history. While the user is editing, it discards the edits too.

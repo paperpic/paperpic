@@ -45,7 +45,7 @@ With the four corners on the corners of the image, Auto changes nothing, and a s
 
 A photo does not tell the real shape of the page, so Straighten estimates its proportions from where the corners sit in the photo. The estimate suits photos taken from a normal distance, but it cannot be exact.
 
-The estimate uses the original photo, even after a crop or a rotation in the same edit. Once the user applies, the result counts as the new photo, so straighten before applying.
+The estimate uses the original photo, even after a crop, a rotation or an Apply. Once the history ends, such as after an Apply with [`keepHistory: false`](../../reference/options#keephistory), the result counts as the new photo, so straighten first in that case.
 
 When you know the document, set [`aspectRatio`](../../reference/options#aspectratio) to its width divided by its height, and the result takes those proportions:
 

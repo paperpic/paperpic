@@ -38,7 +38,7 @@ pic.on('apply', ({ blob, type }) => upload(blob, type))
 
 :::
 
-After Apply, the result is the image on display, the history is empty, and the next edit starts from the result. [`reload()`](../reference/methods#reload) brings back the original `src`.
+After Apply, the result is the image on display. The history stays, so the next edit goes on with the same edits, and Undo can go back to the original. With [`keepHistory: false`](../reference/options#keephistory), the history empties instead, and the next edit starts from the result. [`reload()`](../reference/methods#reload) brings back the original `src`.
 
 ## Upload it
 
