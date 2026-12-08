@@ -22,6 +22,7 @@ Use these words in the Spanish docs, so that each idea has one name on every pag
 | finish, of Clean up                              | acabado                |
 | fit, of the image in the viewer                  | encajar, encaje        |
 | guide                                            | Guía                   |
+| history, the list of edits                       | historial              |
 | keyboard shortcut                                | atajo de teclado       |
 | label, a text of the interface                   | texto de la interfaz   |
 | magnifier                                        | lupa                   |

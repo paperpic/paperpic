@@ -45,7 +45,7 @@ Con las cuatro esquinas en las esquinas de la imagen, Auto no cambia nada, y un 
 
 Una foto no dice la forma real de la página, así que Enderezar estima sus proporciones a partir de dónde quedan las esquinas en la foto. La estimación va bien con fotos hechas desde una distancia normal, pero no puede ser exacta.
 
-La estimación usa la foto original, incluso después de un recorte o un giro en la misma edición. En cuanto el usuario aplica, el resultado pasa a contar como la foto nueva, así que endereza antes de aplicar.
+La estimación usa la foto original, incluso después de un recorte, de un giro o de aplicar los cambios. Cuando se borra el historial, por ejemplo al aplicar con [`keepHistory: false`](../../reference/options#keephistory), el resultado pasa a contar como la foto nueva, así que en ese caso endereza primero.
 
 Si conoces el documento, pon en [`aspectRatio`](../../reference/options#aspectratio) su ancho dividido por su alto, y el resultado toma esas proporciones:
 

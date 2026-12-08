@@ -42,6 +42,15 @@ Describe la imagen para los lectores de pantalla. Sin `alt`, los lectores de pan
 
 Si el usuario puede editar la imagen. Con `false` es un visor de solo lectura, y su barra de herramientas añade botones para girar la imagen. Ese giro solo cambia lo que se ve. Cambiar esta opción durante la edición descarta los cambios.
 
+### `keepHistory`
+
+- **Tipo:** `boolean`
+- **Valor por defecto:** `true`
+
+Si Aplicar conserva el historial. Por defecto, cuando el usuario pulsa Editar después de aplicar, sigue con los mismos cambios, y con Deshacer puede ir más atrás de lo aplicado, hasta la imagen original. Cancelar vuelve a lo último aplicado. Con `false`, Aplicar vacía el historial y la siguiente edición parte del resultado.
+
+Mientras dura el historial, el visor conserva la imagen original, así que con Deshacer se puede volver a ver lo que cubrió [Tapar](../guide/tools/redact), aunque el resultado nunca lo contiene. Desactiva esta opción cuando la pantalla no deba volver a mostrarlo. Un `src` nuevo, [`reload()`](./methods#reload), un cambio de `editable` o desactivar esta opción borran el historial. [Edición](../guide/editing#apply) explica el proceso.
+
 ### `toolbar`
 
 - **Tipo:** `boolean`

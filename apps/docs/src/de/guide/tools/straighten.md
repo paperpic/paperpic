@@ -45,7 +45,7 @@ Liegen die vier Ecken auf den Ecken des Bildes, ändert Auto nichts, und ein For
 
 Ein Foto verrät nicht die echte Form der Seite, also schätzt Begradigen ihr Seitenverhältnis aus der Lage der Ecken im Foto. Die Schätzung passt zu Fotos aus normalem Abstand, kann aber nicht exakt sein.
 
-Die Schätzung nutzt das ursprüngliche Foto, auch nach einem Zuschnitt oder einer Drehung in derselben Bearbeitung. Sobald der Nutzer übernimmt, gilt das Ergebnis als neues Foto, also begradige vor dem Übernehmen.
+Die Schätzung nutzt das ursprüngliche Foto, auch nach einem Zuschnitt, einer Drehung oder einem Übernehmen. Sobald der Verlauf endet, etwa nach einem Übernehmen mit [`keepHistory: false`](../../reference/options#keephistory), gilt das Ergebnis als neues Foto, begradige in diesem Fall also zuerst.
 
 Wenn du das Dokument kennst, setze [`aspectRatio`](../../reference/options#aspectratio) auf seine Breite geteilt durch seine Höhe, und das Ergebnis bekommt dieses Seitenverhältnis:
 

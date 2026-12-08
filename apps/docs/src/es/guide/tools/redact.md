@@ -27,7 +27,7 @@ Cada vez que pulsas Aceptar se añade una zona, así que abre Tapar otra vez par
 - Cubre cada píxel que tocan sus bordes, aunque sea en parte, y es opaca también en un PNG transparente.
 - Al aplicar los cambios, las zonas se escriben como píxeles sólidos en el resultado, así que el archivo no guarda nada de lo que cubren.
 
-Mientras no se aplican los cambios, el visor conserva la imagen original, así que con Deshacer se recupera lo que cubre una zona. Comparte siempre el resultado editado, nunca la imagen original.
+El visor conserva la imagen original hasta que se borra el historial, también después de aplicar, así que con Deshacer se recupera lo que cubre una zona. Comparte siempre el resultado editado, nunca la imagen original. Si la pantalla no debe volver a mostrar lo tapado una vez aplicados los cambios, usa [`keepHistory: false`](../../reference/options#keephistory).
 
 ## Desde el código
 

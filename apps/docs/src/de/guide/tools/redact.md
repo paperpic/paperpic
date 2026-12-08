@@ -27,7 +27,7 @@ Jeder Druck auf Fertig fügt einen Bereich hinzu. Öffne Abdecken also erneut, u
 - Er deckt jedes Pixel ab, das seine Kanten auch nur teilweise berühren, und ist auch in einem transparenten PNG deckend.
 - Beim Übernehmen werden deckende Pixel in das Ergebnis geschrieben, sodass die Datei nichts von dem behält, was sie überdecken.
 
-Bis zum Übernehmen behält der Viewer das Quellbild, daher holst du mit Rückgängig zurück, was ein Bereich überdeckt. Teile immer das übernommene Ergebnis, nie das Quellbild.
+Der Viewer behält das Quellbild, bis der Verlauf endet, auch nach dem Übernehmen, daher holst du mit Rückgängig zurück, was ein Bereich überdeckt. Teile immer das übernommene Ergebnis, nie das Quellbild. Darf der Bildschirm das Abgedeckte nach dem Übernehmen nicht mehr zeigen, setze [`keepHistory: false`](../../reference/options#keephistory).
 
 ## Aus dem Code
 
