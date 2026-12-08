@@ -26,3 +26,39 @@ reviews:
     - '!apps/docs/src/pt/**'
     - '!apps/docs/src/ru/**'
     - '!apps/docs/src/zh/**'
+  # Review rules for matching files, on top of AGENTS.md, which CodeRabbit reads on its own.
+  path_instructions:
+    - path: 'packages/*/src/**'
+      instructions: |
+        This code ships to npm as @paperpic/core, @paperpic/vue, @paperpic/react or @paperpic/nuxt.
+        - A change that users of the package can see, or that changes the code they install, needs
+          a changeset in `.changeset/`. Say so if the pull request has none.
+        - A new or changed public option, method, event or package setup must also be described in
+          docs/spec/paperpic-component.md, the English docs in apps/docs/src/en, the READMEs, the
+          playgrounds, skills/paperpic/SKILL.md and the `rules` in context7.json. Name the places
+          the pull request leaves out.
+    - path: '{apps/docs/src/en/**/*.md,**/README.md,.changeset/*.md,docs/spec/**/*.md,.github/*.md}'
+      instructions: |
+        People read this text. It must read as if a native English speaker wrote it: short but
+        whole sentences, with the articles, verbs and connectors a person would write. Flag
+        clipped, note-like sentences, wording that sounds machine-written, and claims that do
+        not match the code.
+    - path: '.changeset/*.md'
+      instructions: |
+        Each entry goes straight into CHANGELOG.md. It must say what changes for users of the
+        package, not how the code changed, and name public APIs in backticks. Check that the bump
+        fits: patch for fixes and changes users cannot see, minor for new features, major only
+        for changes that force users to change their code. A breaking change needs migration
+        steps.
+  # Built-in checks on every pull request. `warning` reports a failure without blocking the merge.
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: |
+        Follow Conventional Commits: `<type>(<scope>): <subject>`, where the scope is optional
+        and one of core, vue, react, nuxt, docs or playground. The subject starts with a
+        lowercase letter. A gitmoji may follow the colon, because a workflow adds it. Pull
+        requests are squash merged, so the title becomes the only commit and must describe the
+        whole change.
+    description:
+      mode: warning
