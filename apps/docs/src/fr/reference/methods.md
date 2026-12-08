@@ -171,7 +171,7 @@ Adapte à la visionneuse l’image entière, sa largeur ou sa hauteur. `fit` est
 function edit(): void
 ```
 
-Commence la modification. Ne fait rien si l’image n’est pas prête ou si [`editable`](./options#editable) vaut `false`.
+Commence la modification. Après l’application des modifications, elle reprend les mêmes changements, sauf si [`keepHistory`](./options#keephistory) vaut `false`. Ne fait rien si l’image n’est pas prête ou si [`editable`](./options#editable) vaut `false`.
 
 ### `rotate()`
 
@@ -261,7 +261,7 @@ Elle lève une `RangeError` si `color` n’est pas une [`RedactColor`](./types#r
 function undo(): void
 ```
 
-Annule le dernier changement. Ne fait rien hors du mode d’édition, avec un outil ouvert ou pendant l’application des modifications.
+Annule le dernier changement, qui peut être antérieur à la dernière application des modifications. Ne fait rien hors du mode d’édition, avec un outil ouvert ou pendant l’application des modifications.
 
 ### `redo()`
 
@@ -277,7 +277,7 @@ Rétablit le dernier changement annulé. Ne fait rien hors du mode d’édition,
 function apply(): Promise<void>
 ```
 
-Applique les changements en pleine résolution, ou à [`maxOutputSize`](./options#maxoutputsize). Le résultat devient l’image affichée, l’historique se vide, la visionneuse revient au mode d’affichage, et l’événement [`apply`](./events#apply) envoie le résultat. Une fois lancée, l’application ne peut pas être interrompue, et bloque les commandes pendant son exécution. Ne fait rien hors du mode d’édition, avec un outil ouvert, ou quand il n’y a rien à appliquer.
+Applique les changements en pleine résolution, ou à [`maxOutputSize`](./options#maxoutputsize). Le résultat devient l’image affichée, la visionneuse revient au mode d’affichage, et l’événement [`apply`](./events#apply) envoie le résultat. L’historique est conservé pour le prochain [`edit()`](#edit), sauf si [`keepHistory`](./options#keephistory) vaut `false`. Si l’utilisateur annule tous les changements après une application, le résultat est l’original. Une fois lancée, l’application ne peut pas être interrompue, et bloque les commandes pendant son exécution. Ne fait rien hors du mode d’édition, avec un outil ouvert, ou quand il n’y a rien à appliquer.
 
 En cas d’échec, l’événement [`error`](./events#error) le signale et la modification reste ouverte. La promesse se résout quand l’application se termine, même en cas d’échec : écoutez donc `error`, car un `try/catch` ne le voit pas.
 
@@ -287,7 +287,7 @@ En cas d’échec, l’événement [`error`](./events#error) le signale et la mo
 function cancel(): void
 ```
 
-Abandonne les changements et revient au mode d’affichage. Elle ne demande rien : c’est le rôle du bouton Annuler intégré et d’`Échap`. Ne fait rien pendant l’application des modifications.
+Abandonne les changements qui ne sont pas encore appliqués et revient au mode d’affichage, avec le dernier résultat appliqué à l’écran. Elle ne demande rien : c’est le rôle du bouton Annuler intégré et d’`Échap`. Ne fait rien pendant l’application des modifications.
 
 ## Image
 
@@ -305,4 +305,4 @@ Enregistre l’image affichée dans un fichier : le dernier résultat appliqué,
 function reload(): void
 ```
 
-Recharge le [`src`](./options#src) actuel, ce qui ramène l’original après l’application des modifications. Pendant la modification, abandonne les changements. Sans `src`, ne fait rien.
+Recharge le [`src`](./options#src) actuel, ce qui ramène l’original après l’application des modifications et met fin à l’historique. Pendant la modification, abandonne les changements. Sans `src`, ne fait rien.

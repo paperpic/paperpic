@@ -27,7 +27,7 @@ Ogni volta che premi Fatto si aggiunge un’area, quindi riapri Copri per coprir
 - Copre ogni pixel che i suoi bordi toccano, anche in parte, ed è opaca anche in un PNG trasparente.
 - Quando si applicano le modifiche, le aree diventano pixel pieni nel risultato, quindi il file non conserva nulla di ciò che coprono.
 
-Finché non si applicano le modifiche, il visualizzatore conserva l’immagine originale, quindi con Annulla l’ultima azione ricompare ciò che un’area copre. Condividi sempre il risultato modificato, mai l’immagine originale.
+Il visualizzatore conserva l’immagine originale finché la cronologia non viene cancellata, anche dopo l’applicazione delle modifiche, quindi con Annulla l’ultima azione ricompare ciò che un’area copre. Condividi sempre il risultato modificato, mai l’immagine originale. Se lo schermo non deve più mostrare le parti coperte dopo l’applicazione delle modifiche, usa [`keepHistory: false`](../../reference/options#keephistory).
 
 ## Dal codice
 

@@ -11,7 +11,7 @@ La photo d’un document a souvent besoin de quelques corrections avant de valoi
 
 1. L’utilisateur appuie sur Modifier, le crayon de la barre d’outils. La barre d’outils se masque, pour que rien ne cache l’image, et la barre de modification apparaît en bas de la visionneuse.
 2. Pivoter à gauche et Retourner ajoutent aussitôt un changement. Les autres outils ouvrent un panneau dans la barre de modification, et un appui sur Terminé ajoute ce que l’utilisateur y a choisi comme un seul changement. Annuler la dernière action et Rétablir permettent de reculer et d’avancer dans les changements.
-3. Un appui sur Appliquer calcule le résultat et ramène la visionneuse à l’affichage. Annuler abandonne les changements, après confirmation s’il y en a.
+3. Un appui sur Appliquer calcule le résultat et ramène la visionneuse à l’affichage. Annuler abandonne les changements qui ne sont pas encore appliqués, après confirmation s’il y en a.
 
 Rien ne modifie l’image tant que l’utilisateur n’a pas appuyé sur Appliquer. Jusque-là, les changements sont une liste dont la visionneuse montre un aperçu.
 
@@ -75,11 +75,13 @@ Recadrer, Redresser, Masquer, Ajuster et Nettoyer ouvrent un panneau à la place
 
 Dans un panneau, l’image apparaît telle que sera le résultat, Nettoyer compris. Redresser fait exception : il montre la photo sans le noir et blanc, pour que les bords du papier restent visibles.
 
-## Aperçu et résultat
+## Aperçu et résultat {#apply}
 
 Pendant la modification, la visionneuse montre un aperçu des changements sur une copie de l’image d’environ 2 mégapixels, pour rester rapide avec de grandes photos. En zoomant, l’aperçu paraît plus doux que le résultat. L’application des modifications calcule tous les changements en pleine résolution, ou à [`maxOutputSize`](../reference/options#maxoutputsize), dans un Web Worker.
 
-Une fois lancée, l’application des modifications ne peut pas être interrompue. Elle bloque les commandes et affiche un message pendant son exécution. Ensuite, le résultat remplace l’image affichée, l’historique se vide et la visionneuse revient au mode d’affichage. En cas d’échec, la modification reste ouverte pour que l’utilisateur puisse réessayer.
+Une fois lancée, l’application des modifications ne peut pas être interrompue. Elle bloque les commandes et affiche un message pendant son exécution. Ensuite, le résultat remplace l’image affichée et la visionneuse revient au mode d’affichage. En cas d’échec, la modification reste ouverte pour que l’utilisateur puisse réessayer.
+
+L’historique est conservé après l’application des modifications. Quand l’utilisateur appuie de nouveau sur Modifier, il retrouve les mêmes changements, et le bouton Annuler la dernière action peut remonter au-delà de l’application, jusqu’à l’original. Le bouton Appliquer redevient disponible dès que quelque chose change, et un appui sur Annuler ramène au dernier résultat appliqué. Chaque résultat est calculé à partir de l’original, donc votre code n’a besoin que du dernier. Pour que chaque modification parte plutôt du résultat, utilisez [`keepHistory: false`](../reference/options#keephistory).
 
 ## Ce que reçoit votre code
 
@@ -124,8 +126,9 @@ pic.on('error', ({ error }) => console.error(error))
 - Annuler, après confirmation de l’utilisateur, ou [`cancel()`](../reference/methods#cancel), qui ne demande rien.
 - Un nouveau `src`, ou [`reload()`](../reference/methods#reload), pendant la modification.
 - Un changement d’`editable` pendant la modification.
+- La désactivation de [`keepHistory`](../reference/options#keephistory) pendant la modification, si des modifications ont déjà été appliquées.
 
-Après l’application des modifications, passer le même `src` une nouvelle fois ne fait rien, donc le résultat reste affiché. [`reload()`](../reference/methods#reload) ramène l’original.
+Après l’application des modifications, passer le même `src` une nouvelle fois ne fait rien, donc le résultat reste affiché. [`reload()`](../reference/methods#reload) ramène l’original et met fin à l’historique.
 
 ## Clavier
 

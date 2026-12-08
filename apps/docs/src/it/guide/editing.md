@@ -11,7 +11,7 @@ La foto di un documento di solito ha bisogno di qualche ritocco prima di valere 
 
 1. L’utente preme Modifica, la matita nella barra degli strumenti. La barra degli strumenti si nasconde, così niente copre l’immagine, e la barra di modifica compare in basso nel visualizzatore.
 2. Ruota a sinistra e Capovolgi aggiungono subito un cambiamento. Gli altri strumenti aprono un pannello nella barra di modifica, e premendo Fatto ciò che l’utente ha scelto lì si aggiunge come un solo cambiamento. Con Annulla l’ultima azione e Ripeti si torna indietro e avanti tra i cambiamenti.
-3. Premendo Applica, il visualizzatore calcola il risultato e torna alla visualizzazione. Annulla scarta i cambiamenti, e prima chiede conferma se ce ne sono.
+3. Premendo Applica, il visualizzatore calcola il risultato e torna alla visualizzazione. Annulla scarta i cambiamenti non ancora applicati, e prima chiede conferma se ce ne sono.
 
 L’immagine non cambia finché l’utente non preme Applica. Fino ad allora, i cambiamenti sono un elenco di cui il visualizzatore mostra l’anteprima.
 
@@ -75,11 +75,13 @@ Ritaglia, Raddrizza, Copri, Regola e Pulisci aprono un pannello al posto degli s
 
 Dentro un pannello, l’immagine appare come sarà il risultato, Pulisci compreso. Raddrizza è l’eccezione: mostra la foto senza il bianco e nero, così i bordi della carta restano visibili.
 
-## Anteprima e risultato
+## Anteprima e risultato {#apply}
 
 Durante la modifica, il visualizzatore mostra l’anteprima dei cambiamenti su una copia dell’immagine di circa 2 megapixel, così resta veloce con foto grandi. Con molto zoom, l’anteprima sembra più morbida del risultato. Quando si applicano le modifiche, ogni cambiamento viene calcolato alla risoluzione piena, o a [`maxOutputSize`](../reference/options#maxoutputsize), in un Web Worker.
 
-Una volta avviata, l’applicazione delle modifiche non si può interrompere. Blocca i controlli e mostra un messaggio mentre è in corso. Poi il risultato sostituisce l’immagine visualizzata, la cronologia si svuota e il visualizzatore torna alla modalità di visualizzazione. Se fallisce, la modifica resta aperta, così l’utente può riprovare.
+Una volta avviata, l’applicazione delle modifiche non si può interrompere. Blocca i controlli e mostra un messaggio mentre è in corso. Poi il risultato sostituisce l’immagine visualizzata e il visualizzatore torna alla modalità di visualizzazione. Se fallisce, la modifica resta aperta, così l’utente può riprovare.
+
+La cronologia resta anche dopo l’applicazione delle modifiche. Quando l’utente preme di nuovo Modifica, ritrova gli stessi cambiamenti, e con Annulla l’ultima azione può tornare oltre le modifiche applicate, fino all’originale. Il pulsante Applica torna disponibile appena qualcosa cambia, e premendo Annulla si torna alle ultime modifiche applicate. Ogni risultato si calcola a partire dall’originale, quindi al tuo codice basta l’ultimo. Perché ogni modifica parta invece dal risultato, usa [`keepHistory: false`](../reference/options#keephistory).
 
 ## Cosa riceve il tuo codice
 
@@ -124,8 +126,9 @@ pic.on('error', ({ error }) => console.error(error))
 - Annulla, dopo che l’utente conferma, o [`cancel()`](../reference/methods#cancel), che non chiede conferma.
 - Un nuovo `src`, o [`reload()`](../reference/methods#reload), durante la modifica.
 - Un cambio di `editable` durante la modifica.
+- La disattivazione di [`keepHistory`](../reference/options#keephistory) durante la modifica, se sono già state applicate delle modifiche.
 
-Dopo aver applicato le modifiche, passare di nuovo lo stesso `src` non fa nulla, quindi il risultato resta visualizzato. [`reload()`](../reference/methods#reload) riporta l’originale.
+Dopo aver applicato le modifiche, passare di nuovo lo stesso `src` non fa nulla, quindi il risultato resta visualizzato. [`reload()`](../reference/methods#reload) riporta l’originale e cancella la cronologia.
 
 ## Tastiera
 

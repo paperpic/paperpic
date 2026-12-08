@@ -42,6 +42,15 @@ Décrit l’image pour les lecteurs d’écran. Sans `alt`, les lecteurs d’éc
 
 Indique si l’utilisateur peut modifier l’image. Avec `false`, c’est une visionneuse en lecture seule, et sa barre d’outils ajoute des boutons pour faire pivoter l’image. Cette rotation ne change que l’affichage. Changer cette option pendant la modification abandonne les changements.
 
+### `keepHistory`
+
+- **Type :** `boolean`
+- **Valeur par défaut :** `true`
+
+Indique si l’application des modifications conserve l’historique. Par défaut, un utilisateur qui appuie sur Modifier après avoir appliqué les modifications reprend les mêmes changements, et le bouton Annuler la dernière action remonte au-delà de l’application, jusqu’à l’original. Un appui sur Annuler ramène au dernier résultat appliqué. Avec `false`, l’application des modifications vide l’historique, et la modification suivante part du résultat.
+
+Tant que l’historique dure, la visionneuse garde l’image source, donc le bouton Annuler la dernière action peut montrer de nouveau ce que [Masquer](../guide/tools/redact) a recouvert, même si le résultat appliqué ne le contient jamais. Désactivez cette option quand l’écran ne doit plus le montrer. Un nouveau `src`, [`reload()`](./methods#reload), un changement d’`editable` et la désactivation de cette option mettent fin à l’historique. [Modification](../guide/editing#apply) explique le déroulement.
+
 ### `toolbar`
 
 - **Type :** `boolean`
