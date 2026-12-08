@@ -126,5 +126,5 @@ export function Invoice() {
 
 - `role="status"` faz os leitores de tela anunciarem o resultado do envio.
 - [`maxOutputSize`](../reference/options#maxoutputsize) mantém o arquivo pequeno. Os documentos continuam legíveis com 3000 pixels no lado mais longo.
-- O botão Aplicar só volta a ficar disponível depois de novas alterações, então as mesmas alterações nunca são enviadas duas vezes. Para oferecer um botão de tentar de novo, guarde o último `blob` e `type` e chame `upload` de novo.
+- O botão Aplicar só volta a ficar disponível quando as alterações diferem das já aplicadas, então ele não serve para tentar de novo um envio que falhou. Para oferecer um botão de tentar de novo, guarde o último `blob` e `type` e chame `upload` de novo.
 - O servidor recebe PNG para um documento em preto e branco, e senão o formato da imagem original quando é JPEG, PNG ou WebP. Veja [Salvar o resultado](../guide/saving#format) para saber como o PaperPic reconhece o formato e para escolher outro.

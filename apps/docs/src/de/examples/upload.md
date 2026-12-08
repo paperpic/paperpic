@@ -126,5 +126,5 @@ export function Invoice() {
 
 - `role="status"` lässt Screenreader das Ergebnis des Hochladens ansagen.
 - [`maxOutputSize`](../reference/options#maxoutputsize) hält die Datei klein. Dokumente bleiben mit 3000 Pixeln an der längsten Seite lesbar.
-- Übernehmen ist erst wieder verfügbar, wenn es neue Änderungen gibt, daher sendet es dieselben Änderungen nie zweimal. Für eine Schaltfläche zum erneuten Versuchen behalte den letzten `blob` und `type` und rufe `upload` erneut auf.
+- Übernehmen ist erst wieder verfügbar, wenn sich die Änderungen von denen des letzten Übernehmens unterscheiden, daher kann es einen fehlgeschlagenen Upload nicht wiederholen. Für eine Schaltfläche zum erneuten Versuchen behalte den letzten `blob` und `type` und rufe `upload` erneut auf.
 - Der Server bekommt PNG für ein Dokument in Schwarzweiß und sonst das Format des Quellbilds, wenn es JPEG, PNG oder WebP ist. Unter [Das Ergebnis speichern](../guide/saving#format) erfährst du, wie PaperPic das Format erkennt, und wählst ein anderes.

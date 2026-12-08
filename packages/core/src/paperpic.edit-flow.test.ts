@@ -706,6 +706,30 @@ describe('editing', () => {
       })
     })
 
+    it('ends the history when a running Apply fails after keepHistory turns off', async () => {
+      const onError = vi.fn()
+      pic.on('error', onError)
+      pic.edit()
+      pic.rotate(1)
+      await applyEdits()
+
+      pic.edit()
+      pic.rotate(1)
+      mocks.exportImage.mockRejectedValueOnce(new Error('No memory'))
+      const applying = pic.apply()
+      pic.setOptions({ keepHistory: false })
+      await flush()
+      await applying
+      expect(onError).toHaveBeenCalledOnce()
+      expect(pic.getState()).toMatchObject({
+        mode: 'view',
+        busy: false,
+        image: { width: 250, height: 600 },
+      })
+      pic.edit()
+      expect(pic.getState()).toMatchObject({ canUndo: false, rotation: 0 })
+    })
+
     it('renders a preview again after it failed while editing', async () => {
       pic.edit()
       pic.setFinish({ mode: 'mono' })

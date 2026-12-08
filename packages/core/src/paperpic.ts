@@ -931,13 +931,25 @@ export class PaperPic {
         return
       }
       this.busy = false
-      this.failure = 'apply'
+      // An app that turned the history off while Apply ran gets it ended now, with the edit, as it would have been then
+      const endsHistory = !!this.applied && !this.options.keepHistory
+      if (endsHistory) {
+        const hadFocus = this.hasFocus()
+        this.endHistory()
+        this.restoreFocus(hadFocus)
+      }
+      else {
+        this.failure = 'apply'
+      }
       this.showStatus()
       this.refresh()
       this.emit('error', {
         error: asError(cause),
         phase: 'apply',
       })
+      if (endsHistory) {
+        this.emit('change', this.getState())
+      }
     }
   }
 

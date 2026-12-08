@@ -126,5 +126,5 @@ export function Invoice() {
 
 - `role="status"` makes screen readers announce the result of the upload.
 - [`maxOutputSize`](../reference/options#maxoutputsize) keeps the file small. Documents stay readable at 3000 pixels on the longest side.
-- Apply is available again only once the edits change, so it never sends the same edits twice. To offer a retry button, keep the last `blob` and `type` and call `upload` again.
+- Apply is available again only once the edits differ from those of the last Apply, so it cannot retry a failed upload. To offer a retry button, keep the last `blob` and `type` and call `upload` again.
 - The server receives PNG for a document in black and white, and otherwise the format of the source when it is JPEG, PNG or WebP. Read [Saving the result](../guide/saving#format) to learn how PaperPic tells the format, and to choose another one.

@@ -49,7 +49,7 @@ Se o usuário pode editar a imagem. Com `false`, é um visualizador somente leit
 
 Se aplicar as alterações mantém o histórico. Por padrão, um usuário que toca em Editar depois de aplicar as alterações continua com as mesmas alterações, e com Desfazer pode voltar além do que foi aplicado, até o original. Tocar em Cancelar volta às últimas alterações aplicadas. Com `false`, aplicar as alterações esvazia o histórico, e a próxima edição parte do resultado.
 
-Enquanto o histórico existe, o visualizador guarda a imagem original, por isso, com Desfazer, pode voltar a aparecer o que [Ocultar](../guide/tools/redact) cobriu. O resultado deixa isso de fora só enquanto a área continua nas alterações: se o usuário a desfizer e aplicar de novo, o novo resultado mostra isso. Desative esta opção quando a tela não puder voltar a mostrá-lo. Um `src` novo, [`reload()`](./methods#reload), uma mudança de `editable` e desativar esta opção apagam o histórico. [Edição](../guide/editing#apply) explica o fluxo.
+Enquanto o histórico existe, o visualizador guarda a imagem original, por isso, com Desfazer, pode voltar a aparecer o que [Ocultar](../guide/tools/redact) cobriu. O resultado deixa isso de fora só enquanto a área continua nas alterações: se o usuário a desfizer e aplicar de novo, o novo resultado mostra isso. Desative esta opção quando a tela não puder voltar a mostrá-lo, e não chame [`reload()`](./methods#reload), que carrega o `src` original. Um `src` novo, `reload()` e uma mudança de `editable` apagam o histórico, assim como desativar esta opção depois de aplicar as alterações. [Edição](../guide/editing#apply) explica o fluxo.
 
 ### `toolbar`
 

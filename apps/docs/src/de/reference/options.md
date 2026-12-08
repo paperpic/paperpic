@@ -49,7 +49,7 @@ Ob der Nutzer das Bild bearbeiten kann. Mit `false` ist es ein schreibgeschützt
 
 Ob Übernehmen den Verlauf behält. Standardmäßig setzt ein Nutzer, der nach dem Übernehmen auf Bearbeiten drückt, dieselben Änderungen fort, und Rückgängig geht über das Übernehmen hinaus bis zum Original zurück. Abbrechen kehrt zum letzten Übernehmen zurück. Mit `false` leert Übernehmen den Verlauf, und die nächste Bearbeitung beginnt beim Ergebnis.
 
-Solange der Verlauf besteht, behält der Viewer das Quellbild, daher kann Rückgängig wieder zeigen, was [Abdecken](../guide/tools/redact) überdeckt hat. Das Ergebnis lässt es nur weg, solange der Bereich in den Änderungen bleibt: Macht der Nutzer ihn rückgängig und übernimmt erneut, zeigt das neue Ergebnis es. Schalte diese Option aus, wenn der Bildschirm es nicht mehr zeigen darf. Ein neuer `src`, [`reload()`](./methods#reload), eine Änderung von `editable` und das Ausschalten dieser Option beenden den Verlauf. [Bearbeitung](../guide/editing#apply) erklärt den Ablauf.
+Solange der Verlauf besteht, behält der Viewer das Quellbild, daher kann Rückgängig wieder zeigen, was [Abdecken](../guide/tools/redact) überdeckt hat. Das Ergebnis lässt es nur weg, solange der Bereich in den Änderungen bleibt: Macht der Nutzer ihn rückgängig und übernimmt erneut, zeigt das neue Ergebnis es. Schalte diese Option aus, wenn der Bildschirm es nicht mehr zeigen darf, und rufe dann nicht [`reload()`](./methods#reload) auf, das den ursprünglichen `src` lädt. Ein neuer `src`, `reload()` und eine Änderung von `editable` beenden den Verlauf, und nach einem Übernehmen auch das Ausschalten dieser Option. [Bearbeitung](../guide/editing#apply) erklärt den Ablauf.
 
 ### `toolbar`
 
