@@ -36,9 +36,10 @@ export interface PaperPicProps {
    */
   icons?: Partial<PaperPicIcons>
   /**
-   * Whether Apply keeps the history, so Edit goes on with the same edits and Undo goes back past the Apply. The viewer
-   * then keeps the source until a new `src` or `reload()`, and Undo can show again what Redact covered, though the
-   * result never contains it. With `false`, the result of each Apply becomes the image to edit. By default, `true`.
+   * Whether Apply keeps the history, so Edit goes on with the same edits and Undo goes back past the Apply. While the
+   * history lasts, the viewer keeps the source, so Undo can show again what Redact covered, and if the user undoes
+   * an area and applies again, the result shows it. A new `src`, `reload()` or a change of `editable` ends the
+   * history. With `false`, the result of each Apply becomes the image to edit. By default, `true`.
    */
   keepHistory?: boolean
   /** Replaces any of the texts, which are in English by default. */
