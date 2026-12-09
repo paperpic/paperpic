@@ -862,8 +862,9 @@ export class PaperPic {
   /**
    * Applies the edits. The result becomes the image on display, and the `apply` event carries it. The history stays,
    * so the next `edit()` goes on with the same edits, unless `keepHistory` is `false`. With every edit undone, the
-   * result is the source. If it fails, the `error` event reports it and the edit stays open. The promise resolves
-   * either way.
+   * result is the source. If it fails, the `error` event reports it and the edit stays open, unless `keepHistory` turned
+   * off while it ran after an earlier Apply: then the edit ends, and the result of that Apply becomes the image. The
+   * promise resolves either way.
    *
    * @example
    * pic.on('apply', ({ blob, type }) => upload(blob, type))
