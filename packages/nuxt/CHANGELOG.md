@@ -1,5 +1,13 @@
 # @paperpic/nuxt
 
+## 0.10.0
+
+### Patch Changes
+
+- [#165](https://github.com/paperpic/paperpic/pull/165) [`fd24e67`](https://github.com/paperpic/paperpic/commit/fd24e67d40be384442d2e9557311f896c9125d41) Thanks [@Unlooper](https://github.com/Unlooper)! - `@paperpic/nuxt` now depends on `@nuxt/kit` and `@nuxt/schema` 4.7.1 or later, the versions it is tested with.
+- Updated dependencies [[`83899d4`](https://github.com/paperpic/paperpic/commit/83899d4fe0be4c27ddcc32f629385fbb8aa29181)]:
+  - @paperpic/vue@0.10.0
+
 ## 0.9.0
 
 ### Minor Changes
