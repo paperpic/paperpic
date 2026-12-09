@@ -40,6 +40,7 @@ Use these words in the Japanese docs, so that each idea has one name on every pa
 | ruler, the slider of Adjust and Clean up         | 目盛り                   |
 | sample image                                     | サンプル画像             |
 | screen reader                                    | スクリーンリーダー       |
+| side handle                                      | 辺のハンドル             |
 | softness, of the cleaned edges                   | 柔らかさ                 |
 | source image                                     | 元画像                   |
 | stand-in, for PaperPic in a unit test            | 代役                     |

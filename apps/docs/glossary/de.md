@@ -40,6 +40,7 @@ Use these words in the German docs, so that each idea has one name on every page
 | ruler, the slider of Adjust and Clean up         | Skala              |
 | sample image                                     | Beispielbild       |
 | screen reader                                    | Screenreader       |
+| side handle                                      | Seitengriff        |
 | softness, of the cleaned edges                   | Weichheit          |
 | source image                                     | Quellbild          |
 | stand-in, for PaperPic in a unit test            | Platzhalter        |

@@ -35,13 +35,13 @@ Cinco rótulos são funções, porque o texto deles inclui um valor. Uma funçã
 | `contrast`          | Contrast                                                         | A escolha do contraste em Ajustar, e o nome da régua dele                                                       |
 | `cornerBottomLeft`  | Bottom left corner                                               | O nome de uma alça de canto                                                                                     |
 | `cornerBottomRight` | Bottom right corner                                              | O nome de uma alça de canto                                                                                     |
-| `cornerKeys`        | Arrow keys move it, 10 times further with Shift. Enter finishes. | A descrição de uma alça de canto: o que as teclas fazem e que Enter conclui                                     |
-| `cornerMoved`       | Top left corner: 120, 80                                         | Função do canto e da posição dele em pixels da imagem, anunciada depois de mover um canto                       |
-| `cornerSelected`    | Top left corner: tap where it goes                               | Função do canto, mostrada e anunciada depois de pressionar uma alça de canto, até que um toque na imagem a mova |
+| `cornerKeys`        | Arrow keys move it, 10 times further with Shift. Enter finishes. | A descrição de uma alça de canto ou de lado: o que as teclas fazem e que Enter conclui                          |
+| `cornerMoved`       | Top left corner: 120, 80                                         | Função da alça e da posição dela em pixels da imagem, anunciada depois de mover um canto ou um lado             |
+| `cornerSelected`    | Top left corner: tap where it goes                               | Função da alça, mostrada e anunciada depois de pressionar uma alça de canto ou de lado, até que um toque a mova |
 | `cornerTopLeft`     | Top left corner                                                  | O nome de uma alça de canto                                                                                     |
 | `cornerTopRight`    | Top right corner                                                 | O nome de uma alça de canto                                                                                     |
 | `crop`              | Crop                                                             | O botão Recortar                                                                                                |
-| `cropHint`          | Drag the corners                                                 | O que fazer em Recortar                                                                                         |
+| `cropHint`          | Drag the corners or the sides                                    | O que fazer em Recortar                                                                                         |
 | `discard`           | Discard                                                          | O botão que confirma a perda das alterações                                                                     |
 | `discardQuestion`   | Discard your changes?                                            | A pergunta antes de perder as alterações                                                                        |
 | `download`          | Download                                                         | O botão de download                                                                                             |
@@ -82,6 +82,10 @@ Cinco rótulos são funções, porque o texto deles inclui um valor. Uma funçã
 | `redo`              | Redo                                                             | O botão Refazer                                                                                                 |
 | `rotateLeft`        | Rotate left                                                      | O botão de girar da barra de edição, e um dos dois de um visualizador somente leitura                           |
 | `rotateRight`       | Rotate right                                                     | O outro botão de girar de um visualizador somente leitura                                                       |
+| `sideBottom`        | Bottom side                                                      | O nome de uma alça de lado de Recortar                                                                          |
+| `sideLeft`          | Left side                                                        | O nome de uma alça de lado de Recortar                                                                          |
+| `sideRight`         | Right side                                                       | O nome de uma alça de lado de Recortar                                                                          |
+| `sideTop`           | Top side                                                         | O nome de uma alça de lado de Recortar                                                                          |
 | `toolbar`           | Image controls                                                   | O nome da barra de ferramentas, para leitores de tela                                                           |
 | `undo`              | Undo                                                             | O botão Desfazer                                                                                                |
 | `viewer`            | Image viewer                                                     | O nome da área que mostra a imagem, para leitores de tela                                                       |

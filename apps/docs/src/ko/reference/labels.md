@@ -35,13 +35,13 @@ const pic = new PaperPic(container, {
 | `contrast`          | Contrast                                                         | ‘조정’에서 대비를 고르는 버튼과 그 눈금자의 이름                                |
 | `cornerBottomLeft`  | Bottom left corner                                               | 모서리 핸들의 이름                                                              |
 | `cornerBottomRight` | Bottom right corner                                              | 모서리 핸들의 이름                                                              |
-| `cornerKeys`        | Arrow keys move it, 10 times further with Shift. Enter finishes. | 모서리 핸들의 설명. 키의 동작과 Enter로 마친다는 것                             |
-| `cornerMoved`       | Top left corner: 120, 80                                         | 모서리와 이미지 픽셀 단위 위치의 함수. 모서리를 옮긴 뒤 읽어 줌                 |
-| `cornerSelected`    | Top left corner: tap where it goes                               | 모서리의 함수. 모서리 핸들을 누른 뒤 이미지를 탭해 옮길 때까지 표시하고 읽어 줌 |
+| `cornerKeys`        | Arrow keys move it, 10 times further with Shift. Enter finishes. | 모서리나 변 핸들의 설명. 키의 동작과 Enter로 마친다는 것                        |
+| `cornerMoved`       | Top left corner: 120, 80                                         | 핸들과 이미지 픽셀 단위 위치의 함수. 모서리나 변을 옮긴 뒤 읽어 줌              |
+| `cornerSelected`    | Top left corner: tap where it goes                               | 핸들의 함수. 모서리나 변의 핸들을 누른 다음 탭해서 옮길 때까지 표시하고 읽어 줌 |
 | `cornerTopLeft`     | Top left corner                                                  | 모서리 핸들의 이름                                                              |
 | `cornerTopRight`    | Top right corner                                                 | 모서리 핸들의 이름                                                              |
 | `crop`              | Crop                                                             | ‘자르기’ 버튼                                                                   |
-| `cropHint`          | Drag the corners                                                 | ‘자르기’에서 할 일                                                              |
+| `cropHint`          | Drag the corners or the sides                                    | ‘자르기’에서 할 일                                                              |
 | `discard`           | Discard                                                          | 변경을 잃는 것을 확정하는 버튼                                                  |
 | `discardQuestion`   | Discard your changes?                                            | 변경을 잃기 전의 질문                                                           |
 | `download`          | Download                                                         | 다운로드 버튼                                                                   |
@@ -82,6 +82,10 @@ const pic = new PaperPic(container, {
 | `redo`              | Redo                                                             | ‘다시 실행’ 버튼                                                                |
 | `rotateLeft`        | Rotate left                                                      | 편집 바의 회전 버튼, 그리고 읽기 전용 뷰어의 회전 버튼 두 개 중 하나            |
 | `rotateRight`       | Rotate right                                                     | 읽기 전용 뷰어의 다른 회전 버튼                                                 |
+| `sideBottom`        | Bottom side                                                      | ‘자르기’의 변 핸들 이름                                                         |
+| `sideLeft`          | Left side                                                        | ‘자르기’의 변 핸들 이름                                                         |
+| `sideRight`         | Right side                                                       | ‘자르기’의 변 핸들 이름                                                         |
+| `sideTop`           | Top side                                                         | ‘자르기’의 변 핸들 이름                                                         |
 | `toolbar`           | Image controls                                                   | 스크린 리더용 도구 모음 이름                                                    |
 | `undo`              | Undo                                                             | ‘실행 취소’ 버튼                                                                |
 | `viewer`            | Image viewer                                                     | 스크린 리더용, 이미지를 보여 주는 영역의 이름                                   |

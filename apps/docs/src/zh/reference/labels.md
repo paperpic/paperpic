@@ -35,13 +35,13 @@ const pic = new PaperPic(container, {
 | `contrast`          | Contrast                                                         | 在“调整”中选择对比度的按钮，以及它的刻度尺的名称           |
 | `cornerBottomLeft`  | Bottom left corner                                               | 角点手柄的名称                                             |
 | `cornerBottomRight` | Bottom right corner                                              | 角点手柄的名称                                             |
-| `cornerKeys`        | Arrow keys move it, 10 times further with Shift. Enter finishes. | 角点手柄的描述：按键的作用，以及按 Enter 完成              |
-| `cornerMoved`       | Top left corner: 120, 80                                         | 角及其图片像素位置的函数，移动角后朗读                     |
-| `cornerSelected`    | Top left corner: tap where it goes                               | 角的函数，按下角点手柄后显示并朗读，直到点按图片把它移过去 |
+| `cornerKeys`        | Arrow keys move it, 10 times further with Shift. Enter finishes. | 角点或边线手柄的描述：按键的作用，以及按 Enter 完成        |
+| `cornerMoved`       | Top left corner: 120, 80                                         | 手柄及其图片像素位置的函数，移动角或边后朗读               |
+| `cornerSelected`    | Top left corner: tap where it goes                               | 手柄的函数，按下角点或边线手柄后显示并朗读，直到点按移动它 |
 | `cornerTopLeft`     | Top left corner                                                  | 角点手柄的名称                                             |
 | `cornerTopRight`    | Top right corner                                                 | 角点手柄的名称                                             |
 | `crop`              | Crop                                                             | “裁剪”按钮                                                 |
-| `cropHint`          | Drag the corners                                                 | 在“裁剪”中要做什么                                         |
+| `cropHint`          | Drag the corners or the sides                                    | 在“裁剪”中要做什么                                         |
 | `discard`           | Discard                                                          | 确认丢弃修改的按钮                                         |
 | `discardQuestion`   | Discard your changes?                                            | 丢弃修改前的提问                                           |
 | `download`          | Download                                                         | 下载按钮                                                   |
@@ -82,6 +82,10 @@ const pic = new PaperPic(container, {
 | `redo`              | Redo                                                             | “重做”按钮                                                 |
 | `rotateLeft`        | Rotate left                                                      | 编辑栏的旋转按钮，以及只读查看器两个旋转按钮之一           |
 | `rotateRight`       | Rotate right                                                     | 只读查看器的另一个旋转按钮                                 |
+| `sideBottom`        | Bottom side                                                      | “裁剪”中边线手柄的名称                                     |
+| `sideLeft`          | Left side                                                        | “裁剪”中边线手柄的名称                                     |
+| `sideRight`         | Right side                                                       | “裁剪”中边线手柄的名称                                     |
+| `sideTop`           | Top side                                                         | “裁剪”中边线手柄的名称                                     |
 | `toolbar`           | Image controls                                                   | 供屏幕阅读器使用的工具栏名称                               |
 | `undo`              | Undo                                                             | “撤销”按钮                                                 |
 | `viewer`            | Image viewer                                                     | 供屏幕阅读器使用的、显示图片区域的名称                     |

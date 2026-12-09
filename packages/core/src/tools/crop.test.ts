@@ -65,4 +65,90 @@ describe('crop tool', () => {
     }
     expect(session.confirm()).toBeNull()
   })
+
+  describe('sides', () => {
+    const pointer = (type: string, clientX: number, clientY: number) => Object.assign(new MouseEvent(type, { bubbles: true, clientX, clientY }), {
+      pointerId: 1,
+      pointerType: 'mouse',
+    })
+    const side = (name: string) => host.layer.querySelector<HTMLButtonElement>(`[data-paperpic-control="${name}"]`)!
+    const rect = (session: ReturnType<NonNullable<typeof cropTool.activate>>) => {
+      const operation = session.confirm()
+      return operation?.type === 'crop'
+        ? operation.rect
+        : null
+    }
+
+    beforeEach(() => {
+      HTMLElement.prototype.setPointerCapture = vi.fn()
+    })
+
+    it('has a handle in the middle of each side, after the corners in the order of the focus', () => {
+      cropTool.activate!(host)
+      expect(handles().map(handle => handle.dataset.paperpicControl)).toEqual([
+        'cornerTopLeft',
+        'cornerTopRight',
+        'cornerBottomRight',
+        'cornerBottomLeft',
+        'sideTop',
+        'sideRight',
+        'sideBottom',
+        'sideLeft',
+      ])
+      expect(handles().slice(4).map(({ style }) => [style.left, style.top])).toEqual([
+        ['500px', '50px'],
+        ['900px', '250px'],
+        ['500px', '450px'],
+        ['100px', '250px'],
+      ])
+    })
+
+    it('moves one side alone, even when the pointer drifts along it', () => {
+      const session = cropTool.activate!(host)
+      side('sideTop').dispatchEvent(pointer('pointerdown', 500, 50))
+      side('sideTop').dispatchEvent(pointer('pointermove', 560, 150))
+      side('sideTop').dispatchEvent(pointer('pointerup', 560, 150))
+      expect(rect(session)).toEqual({
+        x: 0.1,
+        y: 0.3,
+        width: 0.8,
+        height: 0.6,
+      })
+
+      side('sideLeft').dispatchEvent(pointer('pointerdown', 100, 300))
+      side('sideLeft').dispatchEvent(pointer('pointermove', 200, 260))
+      side('sideLeft').dispatchEvent(pointer('pointerup', 200, 260))
+      expect(rect(session)).toEqual({
+        x: 0.2,
+        y: 0.3,
+        width: 0.7,
+        height: 0.6,
+      })
+    })
+
+    it('never passes the opposite side', () => {
+      const session = cropTool.activate!(host)
+      side('sideRight').dispatchEvent(pointer('pointerdown', 900, 250))
+      side('sideRight').dispatchEvent(pointer('pointermove', 0, 250))
+      side('sideRight').dispatchEvent(pointer('pointerup', 0, 250))
+      expect(rect(session)).toEqual({
+        x: 0.1,
+        y: 0.1,
+        width: 16 / frame.width,
+        height: 0.8,
+      })
+    })
+
+    it('moves with the arrow keys across the side, and not along it', () => {
+      const session = cropTool.activate!(host)
+      press(side('sideBottom'), 'ArrowUp')
+      press(side('sideBottom'), 'ArrowLeft')
+      expect(rect(session)).toEqual({
+        x: 0.1,
+        y: 0.1,
+        width: 0.8,
+        height: 0.78,
+      })
+    })
+  })
 })

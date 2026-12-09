@@ -1,6 +1,6 @@
 ---
 title: Recortar
-description: Cómo Recortar de PaperPic conserva la parte de la foto con el documento, con tiradores de esquina, una lupa en pantallas táctiles y el teclado.
+description: Cómo Recortar de PaperPic conserva la parte de la foto con el documento, con tiradores en las esquinas y los lados, una lupa y el teclado.
 ---
 
 # Recortar
@@ -11,18 +11,19 @@ La foto de un documento suele mostrar la mesa, una mano u otros papeles alrededo
 
 ## Cómo se usa
 
-1. Pulsa Editar y luego Recortar. Aparece un rectángulo dentro de la imagen, con un tirador en cada esquina.
-2. Arrastra las esquinas hasta que el rectángulo enmarque el documento. El panel de Recortar tiene botones de zoom, así que puedes acercarte para colocarlas con precisión.
+1. Pulsa Editar y luego Recortar. Aparece un rectángulo dentro de la imagen, con un tirador en cada esquina y otro en el centro de cada lado.
+2. Arrastra las esquinas o los lados hasta que el rectángulo enmarque el documento. El panel de Recortar tiene botones de zoom, así que puedes acercarte para colocarlos con precisión.
 3. Pulsa Aceptar, o `Enter`, para añadir el recorte a los cambios. Cancelar esta herramienta, o `Esc`, cierra Recortar sin cambiar nada.
 
 Mientras Recortar está abierta, la imagen se ve como quedará el resultado, con Ajustar y Limpiar incluidas. El recorte es un cambio como cualquier otro: se quita con Deshacer y se hace permanente al pulsar Aplicar.
 
-## Tiradores de esquina
+## Tiradores
 
+- Una esquina mueve los dos lados que se juntan en ella. El tirador del centro de un lado mueve solo ese lado, aunque el dedo se desvíe a lo largo de él.
 - Los tiradores se quedan dentro de la imagen, y el rectángulo nunca se da la vuelta.
-- Con el dedo o con un lápiz, una lupa muestra la zona que queda debajo mientras arrastras una esquina, para que no tape dónde cae.
-- Sin arrastrar, pulsa un tirador y luego toca donde va su esquina. Hasta entonces el tirador queda resaltado, los botones de zoom acercan hacia su esquina, y `Esc` lo suelta.
-- Con el teclado, Tab pasa de un tirador a otro, y las flechas mueven el que tiene el foco 1 píxel de pantalla, o 10 con Mayús. `+` y `-` acercan y alejan hacia el tirador con el foco. Los lectores de pantalla anuncian cada movimiento.
+- Con el dedo o con un lápiz, una lupa muestra la zona que queda debajo mientras arrastras un tirador, para que no tape dónde cae.
+- Sin arrastrar, pulsa un tirador y luego toca donde va. Hasta entonces el tirador queda resaltado, los botones de zoom acercan hacia él, y `Esc` lo suelta.
+- Con el teclado, Tab pasa por las esquinas y luego por los lados, y las flechas mueven el tirador que tiene el foco 1 píxel de pantalla, o 10 con Mayús. Un lado solo se acerca al lado opuesto o se aleja de él. `+` y `-` acercan y alejan hacia el tirador con el foco. Los lectores de pantalla anuncian cada movimiento.
 
 ## ¿Recortar o Enderezar?
 

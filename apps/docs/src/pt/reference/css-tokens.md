@@ -79,7 +79,7 @@ Estas classes são públicas: os nomes delas, e os elementos que marcam, ficam e
 | `paperpic-button-text`    | Os botões da pergunta antes de descartar as alterações                                                                                |
 | `paperpic-edit-bar`       | A barra de edição, um cartão embaixo durante a edição                                                                                 |
 | `paperpic-editing`        | A raiz, durante a edição                                                                                                              |
-| `paperpic-handle`         | Uma alça de canto de Recortar e Endireitar                                                                                            |
+| `paperpic-handle`         | Uma alça de Recortar, Endireitar ou Ocultar, como a de um canto                                                                       |
 | `paperpic-host`           | O elemento que os componentes Vue e React criam em volta do visualizador                                                              |
 | `paperpic-icon`           | O ícone de um botão                                                                                                                   |
 | `paperpic-status`         | A mensagem que aparece, e que os leitores de tela leem, enquanto a imagem carrega ou as alterações são aplicadas, e quando algo falha |
@@ -114,7 +114,7 @@ A raiz, `.paperpic`, leva o estado do visualizador em atributos data, para que o
 
 ## Controles {#controls}
 
-Cada botão, régua e alça de canto leva `data-paperpic-control`, com a chave do seu [rótulo](./labels). Selecione-o para estilizar um único controle:
+Cada botão, régua e alça leva `data-paperpic-control`, com a chave do seu [rótulo](./labels). Selecione-o para estilizar um único controle:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -129,6 +129,7 @@ Cada botão, régua e alça de canto leva `data-paperpic-control`, com a chave d
 | Ajustar e Limpar               | `brightness` e `contrast`, as escolhas e as réguas delas, `finishOriginal`, `finishGray` e `finishMono`, os acabamentos, e `finishSensitivity`, a régua dele |
 | Cada ferramenta                | `cancelTool`, `confirm`                                                                                                                                      |
 | Recortar, Endireitar e Ocultar | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                              |
+| Recortar                       | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                             |
 | Endireitar                     | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                           |
 | Ocultar                        | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                                     |
 | Pergunta antes de descartar    | `keepEditing`, `discard`                                                                                                                                     |

@@ -79,7 +79,7 @@ Ces classes sont publiques : leurs noms, et les éléments qu’elles marquent, 
 | `paperpic-button-text`    | Les boutons de la question avant d’abandonner les modifications                                                                                         |
 | `paperpic-edit-bar`       | La barre de modification, une carte en bas pendant la modification                                                                                      |
 | `paperpic-editing`        | La racine, pendant la modification                                                                                                                      |
-| `paperpic-handle`         | Une poignée d’angle de Recadrer et Redresser                                                                                                            |
+| `paperpic-handle`         | Une poignée de Recadrer, Redresser ou Masquer, comme celle d’un angle                                                                                   |
 | `paperpic-host`           | L’élément que les composants Vue et React créent autour de la visionneuse                                                                               |
 | `paperpic-icon`           | L’icône d’un bouton                                                                                                                                     |
 | `paperpic-status`         | Le message qui s’affiche, et que les lecteurs d’écran entendent, pendant le chargement de l’image ou l’application des modifications, et en cas d’échec |
@@ -114,7 +114,7 @@ La racine, `.paperpic`, porte l’état de la visionneuse dans des attributs dat
 
 ## Contrôles {#controls}
 
-Chaque bouton, règle et poignée d’angle porte `data-paperpic-control`, avec la clé de son [libellé](./labels). Sélectionnez-le pour styler un seul contrôle :
+Chaque bouton, règle et poignée porte `data-paperpic-control`, avec la clé de son [libellé](./labels). Sélectionnez-le pour styler un seul contrôle :
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -129,6 +129,7 @@ Chaque bouton, règle et poignée d’angle porte `data-paperpic-control`, avec 
 | Ajuster et Nettoyer            | `brightness` et `contrast`, les choix et leurs règles, `finishOriginal`, `finishGray` et `finishMono`, les finitions, et `finishSensitivity`, sa règle |
 | Chaque outil                   | `cancelTool`, `confirm`                                                                                                                                |
 | Recadrer, Redresser et Masquer | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                        |
+| Recadrer                       | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                       |
 | Redresser                      | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                     |
 | Masquer                        | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                               |
 | Question avant d’abandonner    | `keepEditing`, `discard`                                                                                                                               |

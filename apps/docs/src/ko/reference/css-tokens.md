@@ -79,7 +79,7 @@ import '@paperpic/react/style.css'
 | `paperpic-button-text`    | 변경 사항을 버리기 전 질문에 있는 버튼                                                                     |
 | `paperpic-edit-bar`       | 편집하는 동안 아래쪽에 나오는 카드 형태의 편집 바                                                          |
 | `paperpic-editing`        | 편집 중인 루트                                                                                             |
-| `paperpic-handle`         | 자르기와 기울기 보정의 모서리 핸들                                                                         |
+| `paperpic-handle`         | 자르기, 기울기 보정, 가리기의 핸들. 모서리 핸들 등                                                         |
 | `paperpic-host`           | Vue와 React 컴포넌트가 뷰어 바깥에 만드는 요소                                                             |
 | `paperpic-icon`           | 버튼의 아이콘                                                                                              |
 | `paperpic-status`         | 이미지를 불러오거나 변경 사항을 적용하는 동안, 그리고 실패했을 때 보이는 메시지. 스크린 리더도 읽어 줍니다 |
@@ -114,7 +114,7 @@ import '@paperpic/react/style.css'
 
 ## 컨트롤 {#controls}
 
-버튼, 눈금자, 모서리 핸들에는 각각 `data-paperpic-control`이 있으며, 그 [레이블](./labels)의 키가 들어 있습니다. 컨트롤 하나만 꾸밀 때 선택하세요.
+버튼, 눈금자, 핸들에는 각각 `data-paperpic-control`이 있으며, 그 [레이블](./labels)의 키가 들어 있습니다. 컨트롤 하나만 꾸밀 때 선택하세요.
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -129,6 +129,7 @@ import '@paperpic/react/style.css'
 | 조정과 정리                 | `brightness`와 `contrast`(선택지와 그 눈금자), `finishOriginal`, `finishGray`, `finishMono`(마무리), `finishSensitivity`(그 눈금자) |
 | 각 도구                     | `cancelTool`, `confirm`                                                                                                             |
 | 자르기, 기울기 보정, 가리기 | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                     |
+| 자르기                      | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                    |
 | 기울기 보정                 | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                  |
 | 가리기                      | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                            |
 | 버리기 전 질문              | `keepEditing`, `discard`                                                                                                            |

@@ -41,6 +41,7 @@ Use these words in the French docs, so that each idea has one name on every page
 | ruler, the slider of Adjust and Clean up         | règle                  |
 | sample image                                     | image d’exemple        |
 | screen reader                                    | lecteur d’écran        |
+| side handle                                      | poignée de bord        |
 | softness, of the cleaned edges                   | douceur                |
 | source image                                     | image source           |
 | stand-in, for PaperPic in a unit test            | substitut              |
