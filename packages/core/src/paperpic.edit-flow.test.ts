@@ -706,7 +706,7 @@ describe('editing', () => {
       })
     })
 
-    it('ends the history when a running Apply fails after keepHistory turns off', async () => {
+    it('keeps the edit open when a running Apply fails after keepHistory turns off, and ends the history with it', async () => {
       const onError = vi.fn()
       pic.on('error', onError)
       pic.edit()
@@ -722,14 +722,41 @@ describe('editing', () => {
       await applying
       expect(onError).toHaveBeenCalledOnce()
       expect(pic.getState()).toMatchObject({
-        mode: 'view',
+        mode: 'edit',
         busy: false,
-        image: { width: 250, height: 600 },
+        canApply: true,
       })
       expect(container.querySelector('.paperpic-status-visible')?.textContent).toBe('The changes could not be applied')
+
+      // Another option leaves the edit alone, and Cancel ends the history with it
+      pic.setOptions({ alt: 'A receipt' })
+      expect(pic.getState().mode).toBe('edit')
+      pic.cancel()
+      expect(pic.getState()).toMatchObject({
+        mode: 'view',
+        image: { width: 250, height: 600 },
+      })
       pic.edit()
-      expect(container.querySelector('.paperpic-status-visible')).toBeNull()
       expect(pic.getState()).toMatchObject({ canUndo: false, rotation: 0 })
+    })
+
+    it('opens a tool on the frame only once the pixels on display are those of the edits', async () => {
+      pic.edit()
+      pic.setFinish({ mode: 'mono' })
+      await flush()
+      pic.on('error', vi.fn())
+      mocks.renderPreview.mockRejectedValueOnce(new Error('No memory'))
+      pic.setFinish({ mode: 'gray' })
+      await flush()
+
+      // The preview of the earlier edits stays on display, and a tool would place its area on those pixels
+      pic.openTool('redact')
+      expect(pic.getState().activeTool).toBeNull()
+
+      pic.undo()
+      await flush()
+      pic.openTool('redact')
+      expect(pic.getState().activeTool).toBe('redact')
     })
 
     it('renders a preview again after it failed while editing', async () => {
@@ -1499,9 +1526,12 @@ describe('editing', () => {
         error: { message: 'too large' },
       })
       expect(pic.getState()).toMatchObject({ mode: 'edit', canUndo: true })
-      expect(crop().getAttribute('aria-disabled')).toBe('false')
+      // The image on display is not cropped, so another crop would land on the wrong pixels. Undo brings it back
+      expect(crop().getAttribute('aria-disabled')).toBe('true')
       // Its own message, because nothing was applied
       expect(container.querySelector('.paperpic-status-visible')!.textContent).toBe('The changes could not be shown')
+      pic.undo()
+      expect(crop().getAttribute('aria-disabled')).toBe('false')
     })
   })
 

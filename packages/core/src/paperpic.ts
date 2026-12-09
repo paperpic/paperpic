@@ -187,7 +187,9 @@ export class PaperPic {
   private saved: { source: PaperPicSource, url: string | null } | null = null
   /** What the edits look like, while they need other pixels than the image. */
   private preview: Preview | null = null
+  /** The edits of the preview last requested, and those of the pixels on display, `NO_PREVIEW` for the image itself. */
   private previewKey = NO_PREVIEW
+  private shownKey = NO_PREVIEW
   private readonly previewQueue = new PreviewQueue({
     render: (steps, tone, redaction) => renderPreview(this.image!, steps, tone, redaction, this.runner),
     ready: preview => this.showPreview(preview),
@@ -449,8 +451,9 @@ export class PaperPic {
     }
 
     // A read-only viewer has no use for the history, and an app that turns it off wants the source gone. An Apply
-    // that runs ends the history itself when it is done, so its result is not lost
-    if (next.editable !== wasEditable || (this.applied && !next.keepHistory && !this.busy)) {
+    // that runs ends the history itself when it is done, so its result is not lost, and if it fails, the history ends
+    // with the edit it leaves open
+    if (next.editable !== wasEditable || (this.applied && previous.keepHistory && !next.keepHistory && !this.busy)) {
       this.endHistory()
       if (this.view.rotation !== 0) {
         this.resetRotation()
@@ -589,8 +592,6 @@ export class PaperPic {
     }
     const hadFocus = this.hasFocus()
     this.mode = 'edit'
-    // A failed Apply that ended the history left its message while viewing, which a new edit has no use for
-    this.failure = null
     if (this.applied) {
       // The view showed the result, and the edits go on over the source. The preview is usually ready by now
       this.updatePreview()
@@ -652,7 +653,7 @@ export class PaperPic {
         setting: openFinish(this.history.done),
       }
     }
-    else if (tool.activate && !this.previewQueue.pending) {
+    else if (tool.activate && this.canOpenFrameTool()) {
       this.session = {
         tool,
         handle: tool.activate(this.toolHost()),
@@ -851,7 +852,13 @@ export class PaperPic {
   cancel(): void {
     if (this.mode === 'edit' && !this.busy) {
       const hadFocus = this.hasFocus()
-      this.leaveEdit()
+      if (this.applied && !this.options.keepHistory) {
+        // `keepHistory` turned off during an Apply that failed, and the history ends with the edit it left open
+        this.endHistory()
+      }
+      else {
+        this.leaveEdit()
+      }
       this.showStatus()
       this.refresh()
       this.restoreFocus(hadFocus)
@@ -862,9 +869,8 @@ export class PaperPic {
   /**
    * Applies the edits. The result becomes the image on display, and the `apply` event carries it. The history stays,
    * so the next `edit()` goes on with the same edits, unless `keepHistory` is `false`. With every edit undone, the
-   * result is the source. If it fails, the `error` event reports it and the edit stays open, unless `keepHistory` turned
-   * off while it ran after an earlier Apply: then the edit ends, and the result of that Apply becomes the image. The
-   * promise resolves either way.
+   * result is the source. If it fails, the `error` event reports it and the edit stays open. The promise resolves
+   * either way.
    *
    * @example
    * pic.on('apply', ({ blob, type }) => upload(blob, type))
@@ -934,14 +940,6 @@ export class PaperPic {
         return
       }
       this.busy = false
-      // An app that turned the history off while Apply ran gets it ended now, with the edit, as it would have been then
-      const endsHistory = !!this.applied && !this.options.keepHistory
-      if (endsHistory) {
-        const hadFocus = this.hasFocus()
-        this.endHistory()
-        this.restoreFocus(hadFocus)
-      }
-      // Set after the history ends, which clears it, so the built-in status reports the failure either way
       this.failure = 'apply'
       this.showStatus()
       this.refresh()
@@ -949,9 +947,6 @@ export class PaperPic {
         error: asError(cause),
         phase: 'apply',
       })
-      if (endsHistory) {
-        this.emit('change', this.getState())
-      }
     }
   }
 
@@ -1369,23 +1364,39 @@ export class PaperPic {
 
   /** Makes the pixels on display match the edits. A change of tones of the same kind only repaints the preview. */
   private updatePreview(): void {
-    const steps = toPreviewSteps(this.history.done)
-    const tone = this.previewTone()
-    const redaction = previewRedaction(this.history.done)
-    const key = JSON.stringify({ steps, tone: tone?.type ?? null, redaction })
-    if (key === this.previewKey) {
+    const { steps, tone, redaction, key } = this.previewEdits()
+    if (key === NO_PREVIEW) {
+      this.setPreview(null)
+    }
+    else if (key === this.previewKey) {
       this.syncRotation()
       if (tone) {
         this.previewQueue.scheduleTint(tone)
       }
     }
-    else if (steps.length === 0 && !tone && !redaction) {
-      this.setPreview(null)
-    }
     else {
       this.previewKey = key
       this.previewQueue.request(steps, tone, redaction)
     }
+  }
+
+  /** What the preview of the edits needs, and its key, which is `NO_PREVIEW` when the image itself shows them. */
+  private previewEdits() {
+    const steps = toPreviewSteps(this.history.done)
+    const tone = this.previewTone()
+    const redaction = previewRedaction(this.history.done)
+    const key = steps.length === 0 && !tone && !redaction
+      ? NO_PREVIEW
+      : JSON.stringify({ steps, tone: tone?.type ?? null, redaction })
+    return { steps, tone, redaction, key }
+  }
+
+  /**
+   * Whether a tool that works on the frame on display can open: only once the pixels on display are those of the edits.
+   * After a preview fails, or before the one of the edits restored by Cancel arrives, the frame can have another shape.
+   */
+  private canOpenFrameTool(): boolean {
+    return !this.previewQueue.pending && this.shownKey === this.previewEdits().key
   }
 
   /** Shows a preview that arrived, with the tones of the ruler, which may have moved while it was on its way. */
@@ -1431,6 +1442,10 @@ export class PaperPic {
       this.previewQueue.forget()
       this.previewKey = NO_PREVIEW
     }
+    // The queue drops a preview that a later request replaced, so one that arrives is the one last requested
+    this.shownKey = preview
+      ? this.previewKey
+      : NO_PREVIEW
     this.preview?.release()
     this.preview = preview
     if (this.mode === 'view' && this.applied) {
@@ -1541,7 +1556,7 @@ export class PaperPic {
     this.editBar.setVisible(this.mode === 'edit' && this.options.toolbar)
     this.editBar.update({
       ...state,
-      canOpenTool: !this.previewQueue.pending,
+      canOpenTool: this.canOpenFrameTool(),
       ...zoom,
     })
     this.root.classList.toggle('paperpic-editing', this.mode === 'edit')
