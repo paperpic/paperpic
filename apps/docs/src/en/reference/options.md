@@ -42,6 +42,15 @@ Describes the image for screen readers. Without it, screen readers skip the imag
 
 Whether the user can edit the image. With `false`, it is a read-only viewer, and its toolbar adds buttons to rotate the image. That rotation only changes the display. Changing this option while editing discards the edits.
 
+### `keepHistory`
+
+- **Type:** `boolean`
+- **Default:** `true`
+
+Whether Apply keeps the history. By default, a user who presses Edit after Apply goes on with the same edits, and Undo goes back past the Apply, as far as the original. Cancel goes back to the last Apply. With `false`, Apply empties the history, and the next edit starts from the result.
+
+While the history lasts, the viewer keeps the source, so Undo can show again what [Redact](../guide/tools/redact) covered. The result leaves it out only while the area stays in the edits: if the user undoes it and applies again, the new result shows it. Turn this option off when the screen must not show it again, and do not call [`reload()`](./methods#reload), which loads the original `src`. A new `src`, `reload()` and a change of `editable` end the history, and so does turning this option off after an Apply. [Editing](../guide/editing#apply) explains the flow.
+
 ### `toolbar`
 
 - **Type:** `boolean`

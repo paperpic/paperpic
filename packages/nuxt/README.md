@@ -16,7 +16,7 @@ Nuxt module of PaperPic, the document scanner and image viewer. It registers the
 - **Straighten** photos taken at an angle, whose document the viewer finds, to the proportions of A4, Letter or a card, **crop**, **rotate** in 90° steps and **flip**
 - **Clean up** into gray, or into crisp black and white without shadows, and adjust **brightness and contrast**
 - **Redact** what must not be shared with solid black or white, written into the pixels of the result
-- **Undo and redo** every edit until you apply, then get the result as a `Blob`
+- **Undo and redo** every edit, even after you apply, and get the result as a `Blob`
 - **Off the main thread**: image processing runs in a Web Worker
 - **Keyboard and screen readers**, dark mode that follows `color-scheme`, and CSS tokens for your own theme
 - **Server-side rendering**: the server renders an empty element, and the browser creates the viewer

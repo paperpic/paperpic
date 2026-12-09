@@ -127,4 +127,4 @@ export function Invoice() {
 
 - **新的 `src`** 会加载新图片。如果用户正在编辑，会丢弃这些编辑。
 - **相同的 `src`** 不会有任何作用，因此应用的结果会继续显示。
-- **[`reload()`](../reference/methods#reload)** 会重新加载当前的 `src`，在应用之后可以恢复原图。编辑时调用它也会放弃修改。
+- **[`reload()`](../reference/methods#reload)** 会重新加载当前的 `src`，在应用之后可以恢复原图，并清除历史记录。编辑时调用它也会放弃修改。

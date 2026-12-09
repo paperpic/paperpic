@@ -171,7 +171,7 @@ Encaixa no visualizador a imagem inteira, a largura ou a altura dela. `fit` é u
 function edit(): void
 ```
 
-Começa a edição. Não faz nada se a imagem não estiver pronta ou se [`editable`](./options#editable) for `false`.
+Começa a edição. Se alterações já foram aplicadas, continua com elas, a menos que [`keepHistory`](./options#keephistory) seja `false`. Não faz nada se a imagem não estiver pronta ou se [`editable`](./options#editable) for `false`.
 
 ### `rotate()`
 
@@ -261,7 +261,7 @@ Lança um `RangeError` se `color` não for uma [`RedactColor`](./types#redactcol
 function undo(): void
 ```
 
-Desfaz a última alteração. Não faz nada fora do modo de edição, com uma ferramenta aberta ou enquanto as alterações são aplicadas.
+Desfaz a última alteração, mesmo que ela já tenha sido aplicada. Não faz nada fora do modo de edição, com uma ferramenta aberta ou enquanto as alterações são aplicadas.
 
 ### `redo()`
 
@@ -277,7 +277,7 @@ Traz de volta a última alteração desfeita. Não faz nada fora do modo de edi�
 function apply(): Promise<void>
 ```
 
-Aplica as alterações na resolução completa, ou em [`maxOutputSize`](./options#maxoutputsize). O resultado vira a imagem na tela, o histórico se esvazia, o visualizador volta ao modo de visualização, e o evento [`apply`](./events#apply) entrega o resultado. Depois de iniciada, a aplicação não pode ser interrompida, e bloqueia os controles enquanto roda. Não faz nada fora do modo de edição, com uma ferramenta aberta, ou quando não há nada para aplicar.
+Aplica as alterações na resolução completa, ou em [`maxOutputSize`](./options#maxoutputsize). O resultado vira a imagem na tela, o visualizador volta ao modo de visualização, e o evento [`apply`](./events#apply) entrega o resultado. O histórico é mantido para o próximo [`edit()`](#edit), a menos que [`keepHistory`](./options#keephistory) seja `false`. Se, depois de aplicar, o usuário desfizer todas as alterações, o resultado é o original. Depois de iniciada, a aplicação não pode ser interrompida, e bloqueia os controles enquanto roda. Não faz nada fora do modo de edição, com uma ferramenta aberta, ou quando não há nada para aplicar.
 
 Se falhar, o evento [`error`](./events#error) informa, e a edição continua aberta. A promise se resolve quando a aplicação termina, mesmo se falhar: escute `error`, porque um `try/catch` não o detecta.
 
@@ -287,7 +287,7 @@ Se falhar, o evento [`error`](./events#error) informa, e a edição continua abe
 function cancel(): void
 ```
 
-Descarta as alterações e volta ao modo de visualização. Não pergunta antes: quem pergunta são o botão Cancelar integrado e o `Esc`. Não faz nada enquanto as alterações são aplicadas.
+Descarta as alterações ainda não aplicadas e volta ao modo de visualização, com o último resultado editado na tela. Não pergunta antes: quem pergunta são o botão Cancelar integrado e o `Esc`. Não faz nada enquanto as alterações são aplicadas.
 
 ## Imagem
 
@@ -305,4 +305,4 @@ Salva a imagem na tela como arquivo: o último resultado editado, ou então a im
 function reload(): void
 ```
 
-Carrega de novo o [`src`](./options#src) atual, o que traz de volta a original depois de aplicar as alterações. Durante a edição, descarta as alterações. Sem `src`, não faz nada.
+Carrega de novo o [`src`](./options#src) atual, o que traz de volta a original depois de aplicar as alterações e apaga o histórico. Durante a edição, descarta as alterações. Sem `src`, não faz nada.

@@ -171,7 +171,7 @@ function fit(fit: Fit): void
 function edit(): void
 ```
 
-开始编辑。如果图片尚未就绪，或 [`editable`](./options#editable) 为 `false`，则什么也不做。
+开始编辑。应用修改之后，会接着同样的修改继续，除非 [`keepHistory`](./options#keephistory) 为 `false`。如果图片尚未就绪，或 [`editable`](./options#editable) 为 `false`，则什么也不做。
 
 ### `rotate()`
 
@@ -261,7 +261,7 @@ function setRedaction(setting: { color?: RedactColor }): void
 function undo(): void
 ```
 
-撤销上一次修改。在编辑模式之外、有工具打开时或正在应用时，什么也不做。
+撤销上一次修改，即使这项修改已经应用过。在编辑模式之外、有工具打开时或正在应用时，什么也不做。
 
 ### `redo()`
 
@@ -277,7 +277,7 @@ function redo(): void
 function apply(): Promise<void>
 ```
 
-以完整分辨率或 [`maxOutputSize`](./options#maxoutputsize) 应用修改。结果成为显示的图片，历史记录清空，查看器回到查看模式，[`apply`](./events#apply) 事件携带结果。应用无法中断，运行期间会锁定控件。在编辑模式之外、有工具打开时或没有可应用的内容时，什么也不做。
+以完整分辨率或 [`maxOutputSize`](./options#maxoutputsize) 应用修改。结果成为显示的图片，查看器回到查看模式，[`apply`](./events#apply) 事件携带结果。历史记录会保留给下一次 [`edit()`](#edit)，除非 [`keepHistory`](./options#keephistory) 为 `false`。如果应用修改后撤销了所有修改，再次应用的结果就是原图。应用无法中断，运行期间会锁定控件。在编辑模式之外、有工具打开时或没有可应用的内容时，什么也不做。
 
 如果失败，[`error`](./events#error) 事件会报告，编辑保持打开。应用结束时 promise 都会兑现，失败时也一样：请监听 `error`，因为 `try/catch` 捕获不到它。
 
@@ -287,7 +287,7 @@ function apply(): Promise<void>
 function cancel(): void
 ```
 
-放弃修改并回到查看模式。它不会询问：询问的是内置的“取消”按钮和 `Esc`。正在应用时什么也不做。
+放弃尚未应用的修改并回到查看模式，显示上次应用修改的结果。它不会询问：询问的是内置的“取消”按钮和 `Esc`。正在应用时什么也不做。
 
 ## 图片
 
@@ -305,4 +305,4 @@ function download(): void
 function reload(): void
 ```
 
-重新加载当前的 [`src`](./options#src)，可在应用之后恢复原图。编辑时会放弃修改。没有 `src` 时什么也不做。
+重新加载当前的 [`src`](./options#src)，可在应用之后恢复原图，并清除历史记录。编辑时会放弃修改。没有 `src` 时什么也不做。

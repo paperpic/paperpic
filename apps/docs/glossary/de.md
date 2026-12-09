@@ -20,6 +20,7 @@ Use these words in the German docs, so that each idea has one name on every page
 | find, the document in the photo                  | finden             |
 | finish, of Clean up                              | Finish             |
 | guide                                            | Anleitung          |
+| history, the list of edits                       | Verlauf            |
 | keyboard shortcut                                | Tastenkürzel       |
 | label, a text of the interface                   | Beschriftung       |
 | magnifier                                        | Lupe               |

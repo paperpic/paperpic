@@ -20,6 +20,7 @@ Use these words in the Russian docs, so that each idea has one name on every pag
 | find, the document in the photo                  | находить                        |
 | finish, of Clean up                              | обработка                       |
 | guide                                            | Руководство                     |
+| history, the list of edits                       | история                         |
 | keyboard shortcut                                | сочетание клавиш                |
 | label, a text of the interface                   | подпись                         |
 | magnifier                                        | лупа                            |

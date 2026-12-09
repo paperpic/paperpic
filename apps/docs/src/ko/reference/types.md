@@ -44,6 +44,7 @@ interface PaperPicOptions {
   editable?: boolean
   filename?: string
   icons?: Partial<PaperPicIcons>
+  keepHistory?: boolean
   labels?: Partial<PaperPicLabels>
   maxOutputSize?: number
   output?: PaperPicOutput

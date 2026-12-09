@@ -38,7 +38,7 @@ pic.on('apply', ({ blob, type }) => upload(blob, type))
 
 :::
 
-Dopo aver applicato le modifiche, il risultato è l’immagine visualizzata, la cronologia è vuota, e la modifica successiva parte dal risultato. [`reload()`](../reference/methods#reload) riporta il `src` originale.
+Dopo aver applicato le modifiche, il risultato è l’immagine visualizzata. La cronologia resta, quindi la modifica successiva riprende gli stessi cambiamenti, e con Annulla l’ultima azione si può tornare fino all’originale. Con [`keepHistory: false`](../reference/options#keephistory), invece, la cronologia si svuota e la modifica successiva parte dal risultato. [`reload()`](../reference/methods#reload) riporta il `src` originale.
 
 ## Caricarlo
 

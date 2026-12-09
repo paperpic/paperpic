@@ -1,7 +1,7 @@
 {
   "name": "@paperpic/core",
   "type": "module",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Open-source document scanner and image viewer for web apps: users straighten, crop and clean up photos of receipts, invoices and other documents, and reviewers read them with zoom. Use it with plain JavaScript or through a PaperPic wrapper.",
   "author": "Marco Caparrós <hello@paperpic.dev>",
   "license": "MIT",
@@ -55,11 +55,11 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
-    "@tsdown/css": "0.23.7",
+    "@tsdown/css": "0.23.8",
     "axe-core": "4.14.1",
     "happy-dom": "21.0.4",
     "publint": "0.3.25",
-    "tsdown": "0.23.7",
+    "tsdown": "0.23.8",
     "typescript": "6.0.3"
   }
 }

@@ -188,4 +188,4 @@ export function PhotoEditor() {
 - The viewer can live in the dialog while it is closed. It has no size then, and it fits the image as soon as the dialog opens.
 - Opening the dialog starts the edit mode. If the photo is still loading, the `load` event starts it instead.
 - Apply and Cancel end the edit, and the [`change`](../reference/events#change) that follows closes the dialog. If Apply fails, the edit stays open, and so does the dialog.
-- Each opening edits the image on display, which after an Apply is the result. To start from the original every time, call [`reload()`](../reference/methods#reload) before `edit()`.
+- Each opening goes on with the edits of the last Apply, and Undo can go back to the original. To start from the original every time, call [`reload()`](../reference/methods#reload) before `edit()`.

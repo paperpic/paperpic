@@ -171,7 +171,7 @@ Passt das ganze Bild, seine Breite oder seine Höhe in den Viewer ein. `fit` ist
 function edit(): void
 ```
 
-Startet die Bearbeitung. Tut nichts, wenn das Bild nicht bereit ist oder [`editable`](./options#editable) `false` ist.
+Startet die Bearbeitung. Nach einem Übernehmen setzt sie dieselben Änderungen fort, außer [`keepHistory`](./options#keephistory) ist `false`. Tut nichts, wenn das Bild nicht bereit ist oder [`editable`](./options#editable) `false` ist.
 
 ### `rotate()`
 
@@ -261,7 +261,7 @@ Wirft einen `RangeError`, wenn `color` keine [`RedactColor`](./types#redactcolor
 function undo(): void
 ```
 
-Macht die letzte Änderung rückgängig. Tut nichts außerhalb des Bearbeitungsmodus, bei einem offenen Werkzeug oder solange das Übernehmen läuft.
+Macht die letzte Änderung rückgängig, die auch vor dem letzten Übernehmen liegen kann. Tut nichts außerhalb des Bearbeitungsmodus, bei einem offenen Werkzeug oder solange das Übernehmen läuft.
 
 ### `redo()`
 
@@ -277,7 +277,7 @@ Stellt die zuletzt rückgängig gemachte Änderung wieder her. Tut nichts außer
 function apply(): Promise<void>
 ```
 
-Übernimmt die Änderungen in voller Auflösung oder in [`maxOutputSize`](./options#maxoutputsize). Das Ergebnis wird zum angezeigten Bild, der Verlauf leert sich, der Viewer kehrt in den Ansichtsmodus zurück, und das Ereignis [`apply`](./events#apply) liefert das Ergebnis. Das Übernehmen lässt sich nicht unterbrechen und sperrt die Bedienelemente, solange es läuft. Es tut nichts außerhalb des Bearbeitungsmodus, bei einem offenen Werkzeug oder wenn es nichts zu übernehmen gibt.
+Übernimmt die Änderungen in voller Auflösung oder in [`maxOutputSize`](./options#maxoutputsize). Das Ergebnis wird zum angezeigten Bild, der Viewer kehrt in den Ansichtsmodus zurück, und das Ereignis [`apply`](./events#apply) liefert das Ergebnis. Der Verlauf bleibt für das nächste [`edit()`](#edit) erhalten, außer [`keepHistory`](./options#keephistory) ist `false`. Sind nach einem Übernehmen alle Änderungen rückgängig gemacht, ist das Ergebnis das Original. Das Übernehmen lässt sich nicht unterbrechen und sperrt die Bedienelemente, solange es läuft. Es tut nichts außerhalb des Bearbeitungsmodus, bei einem offenen Werkzeug oder wenn es nichts zu übernehmen gibt.
 
 Schlägt es fehl, meldet das Ereignis [`error`](./events#error) den Fehler, und die Bearbeitung bleibt offen. Das Promise wird aufgelöst, wenn das Übernehmen endet, auch bei einem Fehler: Höre also auf `error`, statt ihn mit `try/catch` abzufangen.
 
@@ -287,7 +287,7 @@ Schlägt es fehl, meldet das Ereignis [`error`](./events#error) den Fehler, und 
 function cancel(): void
 ```
 
-Verwirft die Änderungen und kehrt in den Ansichtsmodus zurück. Es fragt nicht nach: Das tun die eingebaute Schaltfläche Abbrechen und `Esc`. Tut nichts, solange das Übernehmen läuft.
+Verwirft die Änderungen seit dem letzten Übernehmen und kehrt mit dessen Ergebnis in den Ansichtsmodus zurück. Es fragt nicht nach: Das tun die eingebaute Schaltfläche Abbrechen und `Esc`. Tut nichts, solange das Übernehmen läuft.
 
 ## Bild
 
@@ -305,4 +305,4 @@ Speichert das angezeigte Bild als Datei: das Ergebnis des letzten Übernehmens, 
 function reload(): void
 ```
 
-Lädt den aktuellen [`src`](./options#src) erneut, was nach einem Übernehmen das Original zurückholt. Während der Bearbeitung verwirft es die Änderungen. Ohne `src` tut es nichts.
+Lädt den aktuellen [`src`](./options#src) erneut, was nach einem Übernehmen das Original zurückholt und den Verlauf beendet. Während der Bearbeitung verwirft es die Änderungen. Ohne `src` tut es nichts.

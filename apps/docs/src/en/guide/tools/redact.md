@@ -27,7 +27,7 @@ Each Done adds one area, so open Redact again to cover another part. Undo remove
 - It covers every pixel that its edges touch, even in part, and it is opaque in a transparent PNG too.
 - Apply writes solid pixels into the result, so the file keeps nothing of what they cover.
 
-Until Apply, the viewer keeps the source, so Undo brings back what an area covers. Share the result of Apply, never the source.
+The viewer keeps the source until the history ends, also after Apply, so Undo brings back what an area covers. Share the result of Apply, never the source. If the screen must not show the covered parts again once the user applies, set [`keepHistory: false`](../../reference/options#keephistory).
 
 ## From code
 

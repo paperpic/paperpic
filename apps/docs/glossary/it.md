@@ -20,6 +20,7 @@ Use these words in the Italian docs, so that each idea has one name on every pag
 | find, the document in the photo                  | trovare                     |
 | finish, of Clean up                              | finitura                    |
 | guide                                            | Guida                       |
+| history, the list of edits                       | cronologia                  |
 | keyboard shortcut                                | scorciatoia da tastiera     |
 | label, a text of the interface                   | etichetta                   |
 | magnifier                                        | lente d’ingrandimento       |

@@ -45,7 +45,7 @@ Con i quattro angoli sugli angoli dell’immagine, Auto non cambia nulla, e un f
 
 Una foto non dice la forma reale della pagina, quindi Raddrizza ne stima le proporzioni da dove stanno gli angoli nella foto. La stima va bene per le foto scattate da una distanza normale, ma non può essere esatta.
 
-La stima usa la foto originale, anche dopo un ritaglio o una rotazione nella stessa modifica. Appena l’utente applica, il risultato conta come la nuova foto, quindi raddrizza prima di applicare.
+La stima usa la foto originale, anche dopo un ritaglio, una rotazione o l’applicazione delle modifiche. Dopo un raddrizzamento precedente, usa il risultato di quello. Quando la cronologia viene cancellata, per esempio applicando le modifiche con [`keepHistory: false`](../../reference/options#keephistory), il risultato conta come la nuova foto, quindi in quel caso raddrizza prima.
 
 Se conosci il documento, imposta [`aspectRatio`](../../reference/options#aspectratio) alla sua larghezza divisa per l’altezza, e il risultato prende quelle proporzioni:
 

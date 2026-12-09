@@ -34,6 +34,9 @@ overrides:
   js-beautify>glob: 14.0.6
   # micromark-extension-math, through @antfu/eslint-config, asks for 0.16 (GHSA-238p-pmpm-9mq7)
   micromark-extension-math>katex: 0.18.10
+  # readdir-glob 3, through nuxt, nitropack and archiver, asks for minimatch 10 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4).
+  # minimatch 11 still loads with require()
+  readdir-glob>minimatch: 11.0.8
   # oxfmt 0.35 pins 2.1.0 (GHSA-5gmw-xhrv-c9v3, GHSA-85c8-ppgw-ccpr)
   tinypool: 2.2.0
   # vitepress 1 asks for vite 5, which does not have the fixes of 6.4.4; drop with VitePress 2

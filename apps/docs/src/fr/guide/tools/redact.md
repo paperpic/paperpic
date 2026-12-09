@@ -27,7 +27,7 @@ Chaque appui sur Terminé ajoute une zone : rouvrez Masquer pour recouvrir une a
 - Elle recouvre chaque pixel que ses bords touchent, même en partie, et reste opaque dans un PNG transparent.
 - L’application des modifications écrit des pixels opaques dans le résultat, donc le fichier ne garde rien de ce qu’ils recouvrent.
 
-Tant que les modifications ne sont pas appliquées, la visionneuse garde l’image source, donc Annuler la dernière action fait revenir ce qu’une zone recouvre. Partagez toujours le résultat appliqué, jamais l’image source.
+La visionneuse garde l’image source jusqu’à la fin de l’historique, même après l’application des modifications, donc un appui sur Annuler la dernière action fait revenir ce qu’une zone recouvre. Partagez toujours le résultat appliqué, jamais l’image source. Si l’écran ne doit plus montrer les parties masquées une fois les modifications appliquées, utilisez [`keepHistory: false`](../../reference/options#keephistory).
 
 ## Depuis le code
 

@@ -171,7 +171,7 @@ Fits the whole image, its width or its height to the viewer. `fit` is a [`Fit`](
 function edit(): void
 ```
 
-Starts editing. It does nothing if the image is not ready or [`editable`](./options#editable) is `false`.
+Starts editing. After an Apply, it goes on with the same edits, unless [`keepHistory`](./options#keephistory) is `false`. It does nothing if the image is not ready or [`editable`](./options#editable) is `false`.
 
 ### `rotate()`
 
@@ -261,7 +261,7 @@ It throws a `RangeError` if `color` is not a [`RedactColor`](./types#redactcolor
 function undo(): void
 ```
 
-Undoes the last edit. It does nothing outside the edit mode, while a tool is open or while Apply runs.
+Undoes the last edit, which can be one from before the last Apply. It does nothing outside the edit mode, while a tool is open or while Apply runs.
 
 ### `redo()`
 
@@ -277,7 +277,7 @@ Brings back the last edit undone. It does nothing outside the edit mode, while a
 function apply(): Promise<void>
 ```
 
-Applies the edits at full resolution, or at [`maxOutputSize`](./options#maxoutputsize). The result becomes the image on display, the history empties, the viewer goes back to the view mode, and the [`apply`](./events#apply) event carries the result. Apply cannot be interrupted, and it blocks the controls while it runs. It does nothing outside the edit mode, while a tool is open, or when there is nothing to apply.
+Applies the edits at full resolution, or at [`maxOutputSize`](./options#maxoutputsize). The result becomes the image on display, the viewer goes back to the view mode, and the [`apply`](./events#apply) event carries the result. The history stays for the next [`edit()`](#edit), unless [`keepHistory`](./options#keephistory) is `false`. With every edit undone after an Apply, the result is the original. Apply cannot be interrupted, and it blocks the controls while it runs. It does nothing outside the edit mode, while a tool is open, or when there is nothing to apply.
 
 If it fails, the [`error`](./events#error) event reports it and the edit stays open. The promise resolves when Apply ends, also when it fails, so listen to `error` instead of catching it.
 
@@ -287,7 +287,7 @@ If it fails, the [`error`](./events#error) event reports it and the edit stays o
 function cancel(): void
 ```
 
-Discards the edits and goes back to the view mode. It does not ask first: the built-in Cancel button and `Esc` do. It does nothing while Apply runs.
+Discards the edits since the last Apply and goes back to the view mode, with the result of that Apply on display. It does not ask first: the built-in Cancel button and `Esc` do. It does nothing while Apply runs.
 
 ## Image
 
@@ -305,4 +305,4 @@ Saves the image on display as a file: the result of the last Apply, or else the 
 function reload(): void
 ```
 
-Loads the current [`src`](./options#src) again, which brings back the original after an Apply. While editing, it discards the edits. Without a `src`, it does nothing.
+Loads the current [`src`](./options#src) again, which brings back the original after an Apply and ends the history. While editing, it discards the edits. Without a `src`, it does nothing.

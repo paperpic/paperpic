@@ -110,10 +110,10 @@ export function Receipt() {
 | `activeTool`  | [`ToolId \| null`](./types#toolid)           | 打开的工具，例如 `'crop'` 或 `'adjust'`，或 `null`                                                                                          |
 | `adjustments` | `{ brightness, contrast }`                   | 亮度和对比度，各自从 -1 到 1。黑白模式下不生效。调整打开时，是它面板上的值                                                                  |
 | `busy`        | `boolean`                                    | 应用是否正在进行                                                                                                                            |
-| `canApply`    | `boolean`                                    | 是否有可应用的修改。相互抵消的旋转和翻转不算修改                                                                                            |
+| `canApply`    | `boolean`                                    | 是否有可应用的修改，仅在编辑时，且修改与上次应用的不同。相互抵消的旋转和翻转不算修改                                                        |
 | `canConfirm`  | `boolean`                                    | [`confirmTool()`](./methods#confirmtool) 能否保留打开的工具所显示的内容。“矫正”会等到找到文档或某个角被移动。没有打开的工具时为 `false`     |
-| `canRedo`     | `boolean`                                    | 是否有可重做的修改                                                                                                                          |
-| `canUndo`     | `boolean`                                    | 是否有可撤销的修改                                                                                                                          |
+| `canRedo`     | `boolean`                                    | 是否有可重做的修改，仅在编辑时                                                                                                              |
+| `canUndo`     | `boolean`                                    | 是否有可撤销的修改，仅在编辑时。它可能是已经应用过的修改                                                                                    |
 | `finish`      | `{ mode, sensitivity }`                      | 清理的效果，即 [`FinishMode`](./types#finishmode)，以及 0 到 1 的黑白灵敏度。清理打开时，是它面板上的值                                     |
 | `fit`         | [`Fit \| null`](./types#fit)                 | 当前的适合方式，用户手动缩放后为 `null`                                                                                                     |
 | `hint`        | `string \| null`                             | 打开的工具要求用户做的事，与内置编辑栏显示的一致，例如“Drag the corners”，否则为 `null`。使用 `toolbar: false` 时，请在你自己的界面中显示它 |

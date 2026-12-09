@@ -27,7 +27,7 @@ Cada toque em Concluído adiciona uma área, por isso abra Ocultar de novo para 
 - Cobre cada pixel que as suas bordas tocam, mesmo em parte, e é opaca também num PNG transparente.
 - Ao aplicar as alterações, as áreas viram pixels sólidos no resultado, por isso o arquivo não guarda nada do que eles cobrem.
 
-Enquanto as alterações não forem aplicadas, o visualizador guarda a imagem original, por isso Desfazer traz de volta o que uma área cobre. Compartilhe sempre o resultado editado, nunca a imagem original.
+O visualizador guarda a imagem original até o histórico ser apagado, mesmo depois de aplicar as alterações, por isso, com Desfazer, volta a aparecer o que uma área cobre. Compartilhe sempre o resultado editado, nunca a imagem original. Se a tela não puder mais mostrar as partes cobertas depois de aplicar as alterações, use [`keepHistory: false`](../../reference/options#keephistory).
 
 ## Pelo código
 

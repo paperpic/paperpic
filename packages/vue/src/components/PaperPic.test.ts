@@ -53,7 +53,12 @@ describe('paperPic', () => {
       props: { src: '/doc.png' },
     })
 
-    expect(core.instances[0]!.options).toMatchObject({ editable: true, toolbar: true, wheelZoom: true })
+    expect(core.instances[0]!.options).toMatchObject({
+      editable: true,
+      keepHistory: true,
+      toolbar: true,
+      wheelZoom: true,
+    })
   })
 
   it('forwards a prop change', async () => {

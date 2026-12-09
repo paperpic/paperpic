@@ -171,7 +171,7 @@ function fit(fit: Fit): void
 function edit(): void
 ```
 
-編集を始めます。画像の準備ができていない場合や [`editable`](./options#editable) が `false` の場合は何もしません。
+編集を始めます。[`keepHistory`](./options#keephistory) が `false` でなければ、適用のあとも同じ変更の続きから始めます。画像の準備ができていない場合や [`editable`](./options#editable) が `false` の場合は何もしません。
 
 ### `rotate()`
 
@@ -261,7 +261,7 @@ function setRedaction(setting: { color?: RedactColor }): void
 function undo(): void
 ```
 
-最後の変更を元に戻します。編集モード以外、ツールが開いている間、適用中は何もしません。
+最後の変更を元に戻します。前回の適用より前の変更のこともあります。編集モード以外、ツールが開いている間、適用中は何もしません。
 
 ### `redo()`
 
@@ -277,7 +277,7 @@ function redo(): void
 function apply(): Promise<void>
 ```
 
-変更をフル解像度、または [`maxOutputSize`](./options#maxoutputsize) で適用します。結果が表示中の画像になり、履歴が空になり、ビューアーは表示モードに戻り、[`apply`](./events#apply) イベントが結果を渡します。適用は中断できず、実行中は操作がロックされます。編集モード以外、ツールが開いている間、適用するものがないときは何もしません。
+変更をフル解像度、または [`maxOutputSize`](./options#maxoutputsize) で適用します。結果が表示中の画像になり、ビューアーは表示モードに戻り、[`apply`](./events#apply) イベントが結果を渡します。[`keepHistory`](./options#keephistory) が `false` でなければ、履歴は次の [`edit()`](#edit) のために残ります。適用のあとにすべての変更を元に戻してから適用すると、結果は元の画像になります。適用は中断できず、実行中は操作がロックされます。編集モード以外、ツールが開いている間、適用するものがないときは何もしません。
 
 失敗した場合は [`error`](./events#error) イベントで通知され、編集は開いたままです。Promise は適用が終わると、失敗した場合も解決されます。`try/catch` では検出できないので、`error` を受け取ってください。
 
@@ -287,7 +287,7 @@ function apply(): Promise<void>
 function cancel(): void
 ```
 
-変更を破棄して表示モードに戻ります。確認はしません。確認するのは組み込みの「キャンセル」ボタンと `Esc` です。適用中は何もしません。
+前回の適用以降の変更を破棄して表示モードに戻り、その適用の結果を表示します。確認はしません。確認するのは組み込みの「キャンセル」ボタンと `Esc` です。適用中は何もしません。
 
 ## 画像
 
@@ -305,4 +305,4 @@ function download(): void
 function reload(): void
 ```
 
-現在の [`src`](./options#src) を読み込み直します。適用のあとに元画像に戻せます。編集中は変更を破棄します。`src` がなければ何もしません。
+現在の [`src`](./options#src) を読み込み直します。適用のあとでも元画像に戻り、履歴は消えます。編集中は変更を破棄します。`src` がなければ何もしません。
