@@ -35,13 +35,13 @@ const pic = new PaperPic(container, {
 | `contrast`          | Contrast                                                         | 「調整」でコントラストを選ぶボタンと、その目盛りの名前                       |
 | `cornerBottomLeft`  | Bottom left corner                                               | 角のハンドルの名前                                                           |
 | `cornerBottomRight` | Bottom right corner                                              | 角のハンドルの名前                                                           |
-| `cornerKeys`        | Arrow keys move it, 10 times further with Shift. Enter finishes. | 角のハンドルの説明。キーの働きと、Enter で完了すること                       |
-| `cornerMoved`       | Top left corner: 120, 80                                         | 角と画像のピクセル単位の位置の関数。角を動かしたあとに読み上げ               |
-| `cornerSelected`    | Top left corner: tap where it goes                               | 角の関数。角のハンドルを押したあと、画像のタップで移動するまで表示し読み上げ |
+| `cornerKeys`        | Arrow keys move it, 10 times further with Shift. Enter finishes. | 角や辺のハンドルの説明。キーの働きと、Enter で完了すること                   |
+| `cornerMoved`       | Top left corner: 120, 80                                         | ハンドルと画像のピクセル単位の位置の関数。角や辺を動かしたあとに読み上げ     |
+| `cornerSelected`    | Top left corner: tap where it goes                               | ハンドルの関数。角か辺のハンドルを押すと、タップで移動するまで表示し読み上げ |
 | `cornerTopLeft`     | Top left corner                                                  | 角のハンドルの名前                                                           |
 | `cornerTopRight`    | Top right corner                                                 | 角のハンドルの名前                                                           |
 | `crop`              | Crop                                                             | 「切り抜き」ボタン                                                           |
-| `cropHint`          | Drag the corners                                                 | 「切り抜き」での操作の説明                                                   |
+| `cropHint`          | Drag the corners or the sides                                    | 「切り抜き」での操作の説明                                                   |
 | `discard`           | Discard                                                          | 変更を失うことを確定するボタン                                               |
 | `discardQuestion`   | Discard your changes?                                            | 変更を失う前の確認                                                           |
 | `download`          | Download                                                         | ダウンロードボタン                                                           |
@@ -82,6 +82,10 @@ const pic = new PaperPic(container, {
 | `redo`              | Redo                                                             | 「やり直す」ボタン                                                           |
 | `rotateLeft`        | Rotate left                                                      | 編集バーの回転ボタン、および読み取り専用ビューアーの 2 つの回転ボタンの一方  |
 | `rotateRight`       | Rotate right                                                     | 読み取り専用ビューアーのもう一方の回転ボタン                                 |
+| `sideBottom`        | Bottom side                                                      | 「切り抜き」の辺のハンドルの名前                                             |
+| `sideLeft`          | Left side                                                        | 「切り抜き」の辺のハンドルの名前                                             |
+| `sideRight`         | Right side                                                       | 「切り抜き」の辺のハンドルの名前                                             |
+| `sideTop`           | Top side                                                         | 「切り抜き」の辺のハンドルの名前                                             |
 | `toolbar`           | Image controls                                                   | スクリーンリーダー向けのツールバーの名前                                     |
 | `undo`              | Undo                                                             | 「元に戻す」ボタン                                                           |
 | `viewer`            | Image viewer                                                     | スクリーンリーダー向けの、画像を表示する領域の名前                           |

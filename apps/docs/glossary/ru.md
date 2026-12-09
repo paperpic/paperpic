@@ -40,6 +40,7 @@ Use these words in the Russian docs, so that each idea has one name on every pag
 | ruler, the slider of Adjust and Clean up         | шкала                           |
 | sample image                                     | пример изображения              |
 | screen reader                                    | программа чтения с экрана       |
+| side handle                                      | маркер стороны                  |
 | softness, of the cleaned edges                   | мягкость                        |
 | source image                                     | исходное изображение            |
 | stand-in, for PaperPic in a unit test            | замена                          |

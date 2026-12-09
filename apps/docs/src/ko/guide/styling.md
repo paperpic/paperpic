@@ -256,7 +256,7 @@ PaperPic의 스타일시트는 JavaScript가 아니라 여기, 여러분의 CSS�
 
 선택자에 쓸 수 있는 클래스는 `paperpic-toolbar`, `paperpic-button` 등 [CSS 레퍼런스](../reference/css-tokens#classes)에 있으며, 이름이 바뀌지 않습니다. 다른 클래스는 배치를 받치는 것이라 어느 릴리스에서든 바뀔 수 있습니다. 토큰으로 충분하다면 토큰을 쓰세요.
 
-버튼, 눈금자, 모서리 핸들에는 각각 `data-paperpic-control`도 있으며, 그 [레이블](../reference/labels)의 키가 들어 있습니다. 컨트롤 하나만 꾸밀 때 선택하세요.
+버튼, 눈금자, 핸들에는 각각 `data-paperpic-control`도 있으며, 그 [레이블](../reference/labels)의 키가 들어 있습니다. 컨트롤 하나만 꾸밀 때 선택하세요.
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -278,7 +278,7 @@ PaperPic의 스타일시트는 JavaScript가 아니라 여기, 여러분의 CSS�
 
 - 도구 모음은 오른쪽에 있으며, 뷰어가 버튼을 담기에 너무 낮으면 스크롤됩니다. 편집하는 동안에는 숨겨집니다.
 - 편집 바는 아래쪽의 카드로, 높이가 고정된 두 줄이며 너비가 38rem 이상인 뷰어에서는 한 줄입니다. 그래서 도구를 열어도 이미지가 움직이지 않습니다.
-- 터치스크린에서는 버튼과 모서리 핸들이 최소 44픽셀입니다.
+- 터치스크린에서는 버튼과 핸들이 최소 44픽셀입니다.
 
 ## 직접 만든 컨트롤
 

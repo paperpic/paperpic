@@ -79,7 +79,7 @@ Queste classi sono pubbliche: i loro nomi, e gli elementi che marcano, restano s
 | `paperpic-button-text`    | I pulsanti della domanda prima di eliminare le modifiche                                                                                   |
 | `paperpic-edit-bar`       | La barra di modifica, una scheda in basso durante la modifica                                                                              |
 | `paperpic-editing`        | La radice, durante la modifica                                                                                                             |
-| `paperpic-handle`         | Una maniglia d’angolo di Ritaglia e Raddrizza                                                                                              |
+| `paperpic-handle`         | Una maniglia di Ritaglia, Raddrizza o Copri, come quella di un angolo                                                                      |
 | `paperpic-host`           | L’elemento che i componenti Vue e React creano attorno al visualizzatore                                                                   |
 | `paperpic-icon`           | L’icona di un pulsante                                                                                                                     |
 | `paperpic-status`         | Il messaggio che si vede, e che i lettori di schermo leggono, mentre l’immagine si carica o le modifiche si applicano, e in caso di errore |
@@ -114,7 +114,7 @@ La radice, `.paperpic`, porta lo stato del visualizzatore in attributi data, cos
 
 ## Controlli {#controls}
 
-Ogni pulsante, righello e maniglia d’angolo porta `data-paperpic-control`, con la chiave della sua [etichetta](./labels). Selezionalo per dare stile a un solo controllo:
+Ogni pulsante, righello e maniglia porta `data-paperpic-control`, con la chiave della sua [etichetta](./labels). Selezionalo per dare stile a un solo controllo:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -129,6 +129,7 @@ Ogni pulsante, righello e maniglia d’angolo porta `data-paperpic-control`, con
 | Regola e Pulisci            | `brightness` e `contrast`, le scelte e i loro righelli, `finishOriginal`, `finishGray` e `finishMono`, le finiture, e `finishSensitivity`, il suo righello |
 | Ogni strumento              | `cancelTool`, `confirm`                                                                                                                                    |
 | Ritaglia, Raddrizza e Copri | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                            |
+| Ritaglia                    | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                           |
 | Raddrizza                   | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                         |
 | Copri                       | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                                   |
 | Domanda prima di eliminare  | `keepEditing`, `discard`                                                                                                                                   |

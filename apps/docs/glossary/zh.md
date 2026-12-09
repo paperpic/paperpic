@@ -40,6 +40,7 @@ Use these words in the Chinese docs, so that each idea has one name on every pag
 | ruler, the slider of Adjust and Clean up         | 刻度尺     |
 | sample image                                     | 示例图片   |
 | screen reader                                    | 屏幕阅读器 |
+| side handle                                      | 边线手柄   |
 | softness, of the cleaned edges                   | 柔和度     |
 | source image                                     | 原图       |
 | stand-in, for PaperPic in a unit test            | 替身       |

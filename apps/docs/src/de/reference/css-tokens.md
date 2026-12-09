@@ -79,7 +79,7 @@ Diese Klassen sind öffentlich: Ihre Namen, und die Elemente, die sie markieren,
 | `paperpic-button-text`    | Die Schaltflächen der Frage vor dem Verwerfen der Änderungen                                                                                |
 | `paperpic-edit-bar`       | Die Bearbeitungsleiste, eine Karte unten beim Bearbeiten                                                                                    |
 | `paperpic-editing`        | Die Wurzel, während der Bearbeitung                                                                                                         |
-| `paperpic-handle`         | Ein Eckgriff von Zuschneiden und Begradigen                                                                                                 |
+| `paperpic-handle`         | Ein Griff von Zuschneiden, Begradigen oder Abdecken, etwa an einer Ecke                                                                     |
 | `paperpic-host`           | Das Element, das die Vue- und React-Komponenten um den Viewer herum erzeugen                                                                |
 | `paperpic-icon`           | Das Icon einer Schaltfläche                                                                                                                 |
 | `paperpic-status`         | Die Meldung, die erscheint und die Screenreader vorlesen, während das Bild lädt oder die Änderungen übernommen werden, und bei einem Fehler |
@@ -114,7 +114,7 @@ Die Wurzel, `.paperpic`, trägt den Zustand des Viewers in Data-Attributen, dami
 
 ## Bedienelemente {#controls}
 
-Jede Schaltfläche, jede Skala und jeder Eckgriff trägt `data-paperpic-control`, mit dem Schlüssel seiner [Beschriftung](./labels). Wähle ihn aus, um ein einzelnes Bedienelement zu gestalten:
+Jede Schaltfläche, jede Skala und jeder Griff trägt `data-paperpic-control`, mit dem Schlüssel seiner [Beschriftung](./labels). Wähle ihn aus, um ein einzelnes Bedienelement zu gestalten:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -129,6 +129,7 @@ Jede Schaltfläche, jede Skala und jeder Eckgriff trägt `data-paperpic-control`
 | Anpassen und Bereinigen              | `brightness` und `contrast`, die Wahlen und ihre Skalen, `finishOriginal`, `finishGray` und `finishMono`, die Finishs, und `finishSensitivity`, seine Skala |
 | Jedes Werkzeug                       | `cancelTool`, `confirm`                                                                                                                                     |
 | Zuschneiden, Begradigen und Abdecken | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                             |
+| Zuschneiden                          | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                            |
 | Begradigen                           | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                          |
 | Abdecken                             | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                                    |
 | Frage vor dem Verwerfen              | `keepEditing`, `discard`                                                                                                                                    |

@@ -26,11 +26,11 @@ export interface PaperPicLabels {
   contrast: string
   cornerBottomLeft: string
   cornerBottomRight: string
-  /** Describes each corner handle to screen readers: what the keys do, and that Enter finishes. */
+  /** Describes each handle of a corner or a side to screen readers: what the keys do, and that Enter finishes. */
   cornerKeys: string
-  /** Announced after moving a corner, with its position in image pixels. */
+  /** Announced after moving a corner or a side, with the name of its handle and its position in image pixels. */
   cornerMoved: (corner: string, x: number, y: number) => string
-  /** Shown and announced after pressing a corner, which the next tap on the image moves, with the name of the corner. */
+  /** Shown and announced after pressing a handle, which the next tap on the image moves, with the name of the handle. */
   cornerSelected: (corner: string) => string
   cornerTopLeft: string
   cornerTopRight: string
@@ -106,6 +106,11 @@ export interface PaperPicLabels {
   redo: string
   rotateLeft: string
   rotateRight: string
+  /** The handles in the middle of each side of Crop, which move that side alone. */
+  sideBottom: string
+  sideLeft: string
+  sideRight: string
+  sideTop: string
   /** Name of the toolbar, for screen readers. */
   toolbar: string
   undo: string
@@ -140,7 +145,7 @@ export const DEFAULT_LABELS: PaperPicLabels = {
   cornerTopLeft: 'Top left corner',
   cornerTopRight: 'Top right corner',
   crop: 'Crop',
-  cropHint: 'Drag the corners',
+  cropHint: 'Drag the corners or the sides',
   discard: 'Discard',
   discardQuestion: 'Discard your changes?',
   download: 'Download',
@@ -181,6 +186,10 @@ export const DEFAULT_LABELS: PaperPicLabels = {
   redo: 'Redo',
   rotateLeft: 'Rotate left',
   rotateRight: 'Rotate right',
+  sideBottom: 'Bottom side',
+  sideLeft: 'Left side',
+  sideRight: 'Right side',
+  sideTop: 'Top side',
   toolbar: 'Image controls',
   undo: 'Undo',
   viewer: 'Image viewer',

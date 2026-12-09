@@ -236,9 +236,10 @@
     block-size: 100%;
   }
 
-  /* Clips handles out of view, without becoming a box that the focus could scroll */
+  /* Clips handles out of view, without becoming a box that the focus could scroll. Isolated, so a handle can lie under the others and still above the image */
   .paperpic-handles {
     overflow: clip;
+    isolation: isolate;
   }
 
   .paperpic-handle {
@@ -313,7 +314,39 @@
     border-radius: 50%;
   }
 
-  /* The corner that the next tap on the image moves */
+  /*
+   * The sides of Crop: a bar along the side, which a finger finds anywhere near its middle. They lie under the corners,
+   * which win where they meet on a small selection
+   */
+  .paperpic-handle:is([data-paperpic-control='sideTop'], [data-paperpic-control='sideBottom']) {
+    z-index: -1;
+    inline-size: 3rem;
+    cursor: ns-resize;
+  }
+
+  .paperpic-handle:is([data-paperpic-control='sideLeft'], [data-paperpic-control='sideRight']) {
+    z-index: -1;
+    block-size: 3rem;
+    cursor: ew-resize;
+  }
+
+  .paperpic-handle:is([data-paperpic-control='sideTop'], [data-paperpic-control='sideBottom'])::before {
+    inline-size: 1.5rem;
+    block-size: 0.625rem;
+    border-radius: 0.3125rem;
+  }
+
+  .paperpic-handle:is([data-paperpic-control='sideLeft'], [data-paperpic-control='sideRight'])::before {
+    inline-size: 0.625rem;
+    block-size: 1.5rem;
+    border-radius: 0.3125rem;
+  }
+
+  .paperpic-handle[data-paperpic-control^='side']:focus-visible {
+    border-radius: 1rem;
+  }
+
+  /* The handle that the next tap on the image moves */
   .paperpic-handle[aria-pressed='true']::before {
     border-color: var(--paperpic-color-line);
     background: var(--paperpic-color-accent);
@@ -681,6 +714,14 @@
     .paperpic-handle {
       inline-size: 2.75rem;
       block-size: 2.75rem;
+    }
+
+    .paperpic-handle:is([data-paperpic-control='sideTop'], [data-paperpic-control='sideBottom']) {
+      inline-size: 4rem;
+    }
+
+    .paperpic-handle:is([data-paperpic-control='sideLeft'], [data-paperpic-control='sideRight']) {
+      block-size: 4rem;
     }
 
     .paperpic-edit-controls,

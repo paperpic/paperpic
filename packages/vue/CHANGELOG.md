@@ -1,5 +1,18 @@
 # @paperpic/vue
 
+## 0.11.0
+
+### Minor Changes
+
+- [#172](https://github.com/paperpic/paperpic/pull/172) [`c697616`](https://github.com/paperpic/paperpic/commit/c697616bfcf21a346ee44a5a2ab0173156b97dc5) Thanks [@Unlooper](https://github.com/Unlooper)! - Crop has a handle in the middle of each side, which moves that side alone, even when the finger drifts along it. A corner still moves the two sides that meet there. The sides work like the corners: drag them, press one and then tap where it goes, or move them with the arrow keys, after the corners in the order of Tab.
+  
+  Their labels are `sideTop`, `sideRight`, `sideBottom` and `sideLeft`, which also name them in `data-paperpic-control`. A translation typed as a whole `PaperPicLabels` needs these four too. The default of `cropHint` is now "Drag the corners or the sides".
+
+### Patch Changes
+
+- Updated dependencies [[`c697616`](https://github.com/paperpic/paperpic/commit/c697616bfcf21a346ee44a5a2ab0173156b97dc5)]:
+  - @paperpic/core@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes

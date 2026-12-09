@@ -79,7 +79,7 @@ These classes are public: their names, and the elements they mark, stay stable b
 | `paperpic-button-text`    | The buttons of the question before discarding the changes                                                        |
 | `paperpic-edit-bar`       | The edit bar, a card at the bottom while editing                                                                 |
 | `paperpic-editing`        | The root, while editing                                                                                          |
-| `paperpic-handle`         | A corner handle of Crop and Straighten                                                                           |
+| `paperpic-handle`         | A handle of Crop, Straighten or Redact, such as a corner                                                         |
 | `paperpic-host`           | The element that the Vue and React components render around the viewer                                           |
 | `paperpic-icon`           | The icon of a button                                                                                             |
 | `paperpic-status`         | The message that shows, and that screen readers hear, while the image loads or the changes apply, and on failure |
@@ -114,7 +114,7 @@ The root, `.paperpic`, carries the state of the viewer in data attributes, so CS
 
 ## Controls {#controls}
 
-Every button, ruler and corner handle carries `data-paperpic-control`, with the key of its [label](./labels). Select it to style one control:
+Every button, ruler and handle carries `data-paperpic-control`, with the key of its [label](./labels). Select it to style one control:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -129,6 +129,7 @@ Every button, ruler and corner handle carries `data-paperpic-control`, with the 
 | Adjust and Clean up         | `brightness` and `contrast`, the choices and their rulers, `finishOriginal`, `finishGray` and `finishMono`, the finishes, and `finishSensitivity`, its ruler |
 | Every tool                  | `cancelTool`, `confirm`                                                                                                                                      |
 | Crop, Straighten and Redact | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                              |
+| Crop                        | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                             |
 | Straighten                  | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                           |
 | Redact                      | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                                     |
 | Question before discarding  | `keepEditing`, `discard`                                                                                                                                     |

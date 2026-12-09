@@ -79,7 +79,7 @@ Estas clases son públicas: sus nombres, y los elementos que marcan, se mantiene
 | `paperpic-button-text`    | Los botones de la pregunta antes de descartar los cambios                                                                 |
 | `paperpic-edit-bar`       | La barra de edición, una tarjeta abajo durante la edición                                                                 |
 | `paperpic-editing`        | La raíz, durante la edición                                                                                               |
-| `paperpic-handle`         | Un tirador de esquina de Recortar y Enderezar                                                                             |
+| `paperpic-handle`         | Un tirador de Recortar, Enderezar o Tapar, como el de una esquina                                                         |
 | `paperpic-host`           | El elemento que los componentes de Vue y React crean alrededor del visor                                                  |
 | `paperpic-icon`           | El icono de un botón                                                                                                      |
 | `paperpic-status`         | El mensaje que se ve, y que oyen los lectores de pantalla, mientras la imagen carga o los cambios se aplican, y al fallar |
@@ -114,7 +114,7 @@ La raíz, `.paperpic`, lleva el estado del visor en atributos data, para que el 
 
 ## Controles {#controls}
 
-Cada botón, regla y tirador de esquina lleva `data-paperpic-control`, con la clave de su [texto de la interfaz](./labels). Selecciónalo para dar estilo a un solo control:
+Cada botón, regla y tirador lleva `data-paperpic-control`, con la clave de su [texto de la interfaz](./labels). Selecciónalo para dar estilo a un solo control:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -129,6 +129,7 @@ Cada botón, regla y tirador de esquina lleva `data-paperpic-control`, con la cl
 | Ajustar y Limpiar           | `brightness` y `contrast`, las opciones y sus reglas, `finishOriginal`, `finishGray` y `finishMono`, los acabados, y `finishSensitivity`, su regla |
 | Cada herramienta            | `cancelTool`, `confirm`                                                                                                                            |
 | Recortar, Enderezar y Tapar | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                    |
+| Recortar                    | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                   |
 | Enderezar                   | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                 |
 | Tapar                       | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                           |
 | Pregunta antes de descartar | `keepEditing`, `discard`                                                                                                                           |

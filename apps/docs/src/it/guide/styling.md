@@ -256,7 +256,7 @@ Importa qui il foglio di stile di PaperPic, nel tuo CSS, e non da JavaScript. In
 
 Il [riferimento CSS](../reference/css-tokens#classes) elenca le classi che puoi usare nei tuoi selettori, come `paperpic-toolbar` e `paperpic-button`, e i loro nomi sono stabili. Le altre classi tengono insieme la disposizione e possono cambiare in qualsiasi versione. Preferisci i token quando coprono ciò che ti serve.
 
-Ogni pulsante, righello e maniglia d’angolo porta anche `data-paperpic-control`, con la chiave della sua [etichetta](../reference/labels). Selezionalo per dare stile a un solo controllo:
+Ogni pulsante, righello e maniglia porta anche `data-paperpic-control`, con la chiave della sua [etichetta](../reference/labels). Selezionalo per dare stile a un solo controllo:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -278,7 +278,7 @@ L’interfaccia si adatta da sola al suo contenitore:
 
 - La barra degli strumenti sta a destra e scorre quando il visualizzatore è troppo basso per i suoi pulsanti. Si nasconde durante la modifica.
 - La barra di modifica è una scheda in basso con due righe di altezza fissa, o una riga in un visualizzatore largo almeno 38rem, così l’immagine resta al suo posto quando si apre uno strumento.
-- Sugli schermi touch, i pulsanti e le maniglie d’angolo misurano almeno 44 pixel.
+- Sugli schermi touch, i pulsanti e le maniglie misurano almeno 44 pixel.
 
 ## I tuoi controlli
 

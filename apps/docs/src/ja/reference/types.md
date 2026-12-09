@@ -149,6 +149,10 @@ interface PaperPicLabels {
   redo: string
   rotateLeft: string
   rotateRight: string
+  sideBottom: string
+  sideLeft: string
+  sideRight: string
+  sideTop: string
   toolbar: string
   undo: string
   viewer: string
