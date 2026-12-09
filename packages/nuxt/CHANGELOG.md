@@ -1,5 +1,12 @@
 # @paperpic/nuxt
 
+## 0.11.0
+
+### Patch Changes
+
+- Updated dependencies [[`c697616`](https://github.com/paperpic/paperpic/commit/c697616bfcf21a346ee44a5a2ab0173156b97dc5)]:
+  - @paperpic/vue@0.11.0
+
 ## 0.10.0
 
 ### Patch Changes
