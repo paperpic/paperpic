@@ -31,7 +31,7 @@ With the focus inside the viewer:
 On macOS, `Cmd` works like `Ctrl`. With the focus on a button, `Enter` presses that button instead. Before cancelling changes, `Esc` asks for confirmation. With `toolbar: false`, `Esc` still closes a tool, but it does not cancel the edit: your interface decides.
 
 - **Toolbar and edit bar.** Tab reaches each bar, and inside it the arrow keys move between the buttons, with `Home` and `End` for the first and the last.
-- **Corner handles.** With Crop or Straighten open, Tab moves between the handles, and the arrow keys move the focused one 1 screen pixel, or 10 with Shift. Screen readers hear these keys, and that Enter finishes, in the description of each handle.
+- **Handles.** With Crop or Straighten open, Tab moves between the handles: first the corners, and then the sides of Crop. The arrow keys move the focused one 1 screen pixel, or 10 with Shift. Screen readers hear these keys, and that Enter finishes, in the description of each handle.
 - **Rulers.** The rulers of Adjust and Clean up are native ranges: the arrow keys, `Page Up`, `Page Down`, `Home` and `End` move them. `Enter` keeps the value, as Done does, and `Esc` closes the tool without it.
 
 ## Screen readers
@@ -43,7 +43,7 @@ On macOS, `Cmd` works like `Ctrl`. With the focus on a button, `Enter` presses t
 
 ## Touch screens
 
-- With `any-pointer: coarse`, buttons and corner handles measure at least 44 pixels. Any touch screen matches it, also on a laptop with a trackpad.
+- With `any-pointer: coarse`, buttons and handles measure at least 44 pixels. Any touch screen matches it, also on a laptop with a trackpad.
 - While a finger drags a corner, a magnifier shows the area under it.
 - A corner also moves without dragging: press its handle, and then tap where it goes. This works with a mouse too.
 - While the image is fitted, one finger scrolls the page, so the viewer does not trap people inside it. Once zoomed, it pans the image.

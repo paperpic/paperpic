@@ -116,7 +116,7 @@ export function Receipt() {
 | `canUndo`     | `boolean`                                    | 是否有可撤销的修改，仅在编辑时。它可能是已经应用过的修改                                                                                    |
 | `finish`      | `{ mode, sensitivity }`                      | 清理的效果，即 [`FinishMode`](./types#finishmode)，以及 0 到 1 的黑白灵敏度。清理打开时，是它面板上的值                                     |
 | `fit`         | [`Fit \| null`](./types#fit)                 | 当前的适合方式，用户手动缩放后为 `null`                                                                                                     |
-| `hint`        | `string \| null`                             | 打开的工具要求用户做的事，与内置编辑栏显示的一致，例如“Drag the corners”，否则为 `null`。使用 `toolbar: false` 时，请在你自己的界面中显示它 |
+| `hint`        | `string \| null`                             | 打开的工具要求用户做的事，与内置编辑栏显示一致，例如“Drag the corners or the sides”，否则为 `null`。`toolbar: false` 时，在自己的界面中显示 |
 | `image`       | [`Size \| null`](./types#size)               | 完整分辨率下、包含已做修改但不含 `rotation` 旋转的图片像素尺寸，没有图片时为 `null`                                                         |
 | `mode`        | `'view' \| 'edit'`                           | 用户是在查看还是在编辑图片                                                                                                                  |
 | `paper`       | `{ size }`                                   | “矫正”打开时面板中的纸张尺寸，一个 [`PaperSize`](./types#papersize)，否则为 `'auto'`                                                        |

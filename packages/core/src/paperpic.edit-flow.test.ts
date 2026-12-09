@@ -973,7 +973,8 @@ describe('editing', () => {
     it('shows the handles and its own controls, and hides the rest', () => {
       crop().click()
       expect(pic.getState().activeTool).toBe('crop')
-      expect(handles()).toHaveLength(4)
+      // Four corners and four sides
+      expect(handles()).toHaveLength(8)
       expect(button('Done').hidden).toBe(false)
       expect(button('Done').parentElement!.hidden).toBe(false)
       expect(button('Apply').parentElement!.hidden).toBe(true)
@@ -1417,19 +1418,19 @@ describe('editing', () => {
         expect(handles()[0]!.getAttribute('style')).not.toBe(before)
         expect(handles()[0]!.getAttribute('aria-pressed')).toBe('false')
         expect(announcement()).toMatch(/^Top left corner: \d+, \d+$/)
-        expect(hint()).toContain('Drag the corners')
+        expect(hint()).toContain('Drag the corners or the sides')
         expect(pic.getState()).toMatchObject({ activeTool: 'crop', fit: 'image' })
       })
 
       it('reports the hint in the state, for an interface of its own, and emits change when it changes', () => {
-        expect(pic.getState().hint).toBe('Drag the corners')
+        expect(pic.getState().hint).toBe('Drag the corners or the sides')
         onChange.mockClear()
 
         ;(handles()[0] as HTMLElement).click()
         expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ hint: 'Top left corner: tap where it goes' }))
 
         tap(40, 40, 0)
-        expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ hint: 'Drag the corners' }))
+        expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ hint: 'Drag the corners or the sides' }))
 
         // The close reports the state once, without the hint
         ;(handles()[1] as HTMLElement).click()
@@ -1450,7 +1451,7 @@ describe('editing', () => {
         press('Escape', {}, handles()[1]!)
         expect(pic.getState().activeTool).toBe('crop')
         expect(handles()[1]!.getAttribute('aria-pressed')).toBe('false')
-        expect(hint()).toContain('Drag the corners')
+        expect(hint()).toContain('Drag the corners or the sides')
 
         press('Escape', {}, handles()[1]!)
         expect(pic.getState().activeTool).toBeNull()

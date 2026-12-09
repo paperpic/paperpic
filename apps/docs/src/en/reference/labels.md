@@ -35,13 +35,13 @@ Five labels are functions, because their text includes a value. A function is ne
 | `contrast`          | Contrast                                                         | The choice of contrast in Adjust, and the name of its ruler                                                   |
 | `cornerBottomLeft`  | Bottom left corner                                               | The name of a corner handle                                                                                   |
 | `cornerBottomRight` | Bottom right corner                                              | The name of a corner handle                                                                                   |
-| `cornerKeys`        | Arrow keys move it, 10 times further with Shift. Enter finishes. | The description of a corner handle: what the keys do, and that Enter finishes                                 |
-| `cornerMoved`       | Top left corner: 120, 80                                         | Function of the corner and its position in pixels of the image, announced after moving a corner               |
-| `cornerSelected`    | Top left corner: tap where it goes                               | Function of the corner, shown and announced after pressing a corner handle, until a tap on the image moves it |
+| `cornerKeys`        | Arrow keys move it, 10 times further with Shift. Enter finishes. | The description of a corner or side handle: what the keys do, and that Enter finishes                         |
+| `cornerMoved`       | Top left corner: 120, 80                                         | Function of the handle and its position in pixels of the image, announced after moving a corner or a side     |
+| `cornerSelected`    | Top left corner: tap where it goes                               | Function of the handle, shown and announced on pressing a corner or a side, until a tap on the image moves it |
 | `cornerTopLeft`     | Top left corner                                                  | The name of a corner handle                                                                                   |
 | `cornerTopRight`    | Top right corner                                                 | The name of a corner handle                                                                                   |
 | `crop`              | Crop                                                             | The Crop button                                                                                               |
-| `cropHint`          | Drag the corners                                                 | What to do in Crop                                                                                            |
+| `cropHint`          | Drag the corners or the sides                                    | What to do in Crop                                                                                            |
 | `discard`           | Discard                                                          | The button that confirms losing the changes                                                                   |
 | `discardQuestion`   | Discard your changes?                                            | The question before losing the changes                                                                        |
 | `download`          | Download                                                         | The download button                                                                                           |
@@ -82,6 +82,10 @@ Five labels are functions, because their text includes a value. A function is ne
 | `redo`              | Redo                                                             | The Redo button                                                                                               |
 | `rotateLeft`        | Rotate left                                                      | The rotate button of the edit bar, and one of the two of a read-only viewer                                   |
 | `rotateRight`       | Rotate right                                                     | The other rotate button of a read-only viewer                                                                 |
+| `sideBottom`        | Bottom side                                                      | The name of a side handle of Crop                                                                             |
+| `sideLeft`          | Left side                                                        | The name of a side handle of Crop                                                                             |
+| `sideRight`         | Right side                                                       | The name of a side handle of Crop                                                                             |
+| `sideTop`           | Top side                                                         | The name of a side handle of Crop                                                                             |
 | `toolbar`           | Image controls                                                   | The name of the toolbar, for screen readers                                                                   |
 | `undo`              | Undo                                                             | The Undo button                                                                                               |
 | `viewer`            | Image viewer                                                     | The name of the area that shows the image, for screen readers                                                 |

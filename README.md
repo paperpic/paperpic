@@ -25,7 +25,7 @@ Users straighten, crop and clean up photos of receipts, invoices and other docum
 
 - 🔒 **Nothing leaves the browser**: no server and no requests of its own, so the image stays on the device until your code sends it
 - 🔍 **Viewer**: zoom with the buttons, the mouse wheel or a trackpad, pan, and fit to width or height
-- ✂️ **Crop** with draggable corners and a magnifier for touch screens
+- ✂️ **Crop** with draggable corners and sides, and a magnifier for touch screens
 - 📐 **Straighten** photos taken at an angle: the viewer finds the document, you correct its corners if they are off, and get a flat page, with its proportions estimated or those of A4, Letter or a card
 - 🔄 **Rotate** in 90° steps, and **flip**
 - ☀️ **Brightness and contrast** with a live ruler

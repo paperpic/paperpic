@@ -79,7 +79,7 @@ import '@paperpic/react/style.css'
 | `paperpic-button-text`    | 放弃更改前的提问中的按钮                                     |
 | `paperpic-edit-bar`       | 编辑时位于底部的卡片式编辑栏                                 |
 | `paperpic-editing`        | 编辑时的根元素                                               |
-| `paperpic-handle`         | 裁剪和矫正中的角点手柄                                       |
+| `paperpic-handle`         | 裁剪、矫正和遮盖中的手柄，例如角点手柄                       |
 | `paperpic-host`           | Vue 和 React 组件在查看器外面创建的元素                      |
 | `paperpic-icon`           | 按钮的图标                                                   |
 | `paperpic-status`         | 在图片加载、应用更改以及失败时显示的消息，屏幕阅读器也会读出 |
@@ -114,7 +114,7 @@ import '@paperpic/react/style.css'
 
 ## 控件 {#controls}
 
-每个按钮、刻度尺和角点手柄都带有 `data-paperpic-control`，值是它的[标签](./labels)的键。要只为一个控件设置样式，就选择它：
+每个按钮、刻度尺和手柄都带有 `data-paperpic-control`，值是它的[标签](./labels)的键。要只为一个控件设置样式，就选择它：
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -129,6 +129,7 @@ import '@paperpic/react/style.css'
 | 调整和清理       | `brightness` 和 `contrast`（选项及其刻度尺）、`finishOriginal`、`finishGray` 和 `finishMono`（效果）、`finishSensitivity`（它的刻度尺） |
 | 每个工具         | `cancelTool`、`confirm`                                                                                                                 |
 | 裁剪、矫正和遮盖 | `zoomIn`、`zoomOut`、`cornerTopLeft`、`cornerTopRight`、`cornerBottomRight`、`cornerBottomLeft`                                         |
+| 裁剪             | `sideTop`、`sideRight`、`sideBottom`、`sideLeft`                                                                                        |
 | 矫正             | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                      |
 | 遮盖             | `redactArea`、`redactTurn`、`redactBlack`、`redactWhite`                                                                                |
 | 放弃前的提问     | `keepEditing`、`discard`                                                                                                                |

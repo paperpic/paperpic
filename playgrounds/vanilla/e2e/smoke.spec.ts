@@ -131,6 +131,30 @@ test('keeps the history after Apply, so Undo goes back to the source and Cancel 
   await expect(result).toContainText(`${source.width}×${source.height}`, { timeout: 30_000 })
 })
 
+test('moves one side of Crop alone, even when the pointer drifts along it', async ({ page }) => {
+  await page.goto('/')
+  const edit = control(page, 'edit')
+  await expect(edit).toBeEnabled()
+  await edit.click()
+  await control(page, 'crop').click()
+
+  const center = async (name: string) => {
+    const box = (await control(page, name).boundingBox())!
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  }
+  const before = { left: await center('cornerTopLeft'), right: await center('cornerBottomRight') }
+  const start = await center('sideTop')
+  await page.mouse.move(start.x, start.y)
+  await page.mouse.down()
+  await page.mouse.move(start.x + 40, start.y + 60, { steps: 8 })
+  await page.mouse.up()
+
+  const after = { left: await center('cornerTopLeft'), right: await center('cornerBottomRight') }
+  expect(after.left.y - before.left.y).toBeCloseTo(60, 0)
+  expect(after.left.x).toBeCloseTo(before.left.x, 0)
+  expect(after.right).toEqual(before.right)
+})
+
 test('finds the corners of a document that the photo cuts off', async ({ page }) => {
   await page.goto('/')
   await page.locator('[name="sample"]').selectOption(CUT_SAMPLE)

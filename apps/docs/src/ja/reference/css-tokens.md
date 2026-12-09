@@ -79,7 +79,7 @@ import '@paperpic/react/style.css'
 | `paperpic-button-text`    | 変更を破棄する前の確認にあるボタン                                                                   |
 | `paperpic-edit-bar`       | 編集中に下部に表示されるカード型の編集バー                                                           |
 | `paperpic-editing`        | 編集中のルート                                                                                       |
-| `paperpic-handle`         | 切り抜きと傾き補正の角のハンドル                                                                     |
+| `paperpic-handle`         | 切り抜き、傾き補正、塗りつぶしのハンドル。角のハンドルなど                                           |
 | `paperpic-host`           | Vue と React のコンポーネントがビューアーの周りに作る要素                                            |
 | `paperpic-icon`           | ボタンのアイコン                                                                                     |
 | `paperpic-status`         | 画像の読み込み中や変更の適用中、失敗したときに表示されるメッセージ。スクリーンリーダーも読み上げます |
@@ -114,7 +114,7 @@ import '@paperpic/react/style.css'
 
 ## コントロール {#controls}
 
-ボタン、目盛り、角のハンドルにはそれぞれ `data-paperpic-control` があり、その[ラベル](./labels)のキーが入っています。1 つのコントロールだけにスタイルを当てるときに選択してください。
+ボタン、目盛り、ハンドルにはそれぞれ `data-paperpic-control` があり、その[ラベル](./labels)のキーが入っています。1 つのコントロールだけにスタイルを当てるときに選択してください。
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -129,6 +129,7 @@ import '@paperpic/react/style.css'
 | 調整とクリーンアップ           | `brightness` と `contrast`（選択肢とその目盛り）、`finishOriginal`、`finishGray`、`finishMono`（仕上げ）、`finishSensitivity`（その目盛り） |
 | 各ツール                       | `cancelTool`、`confirm`                                                                                                                     |
 | 切り抜き、傾き補正、塗りつぶし | `zoomIn`、`zoomOut`、`cornerTopLeft`、`cornerTopRight`、`cornerBottomRight`、`cornerBottomLeft`                                             |
+| 切り抜き                       | `sideTop`、`sideRight`、`sideBottom`、`sideLeft`                                                                                            |
 | 傾き補正                       | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                          |
 | 塗りつぶし                     | `redactArea`、`redactTurn`、`redactBlack`、`redactWhite`                                                                                    |
 | 破棄する前の確認               | `keepEditing`、`discard`                                                                                                                    |

@@ -94,7 +94,7 @@ export interface PaperPicState {
   /** The fit in effect, or `null` once the user has zoomed by hand. */
   fit: Fit | null
   /**
-   * What the open tool asks of the user, as the built-in edit bar shows it, such as "Drag the corners", or `null`.
+   * What the open tool asks of the user, as the built-in edit bar shows it, such as "Drag the corners or the sides", or `null`.
    * An interface of your own shows it, because with `toolbar: false` nothing else does.
    */
   hint: string | null

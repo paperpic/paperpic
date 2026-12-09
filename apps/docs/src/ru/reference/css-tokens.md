@@ -79,7 +79,7 @@ import '@paperpic/react/style.css'
 | `paperpic-button-text`    | Кнопки вопроса перед отменой изменений                                                                                                    |
 | `paperpic-edit-bar`       | Панель редактирования, карточка внизу во время редактирования                                                                             |
 | `paperpic-editing`        | Корень во время редактирования                                                                                                            |
-| `paperpic-handle`         | Угловой маркер инструментов Обрезать и Выровнять                                                                                          |
+| `paperpic-handle`         | Маркер инструментов Обрезать, Выровнять или Закрасить, например угловой                                                                   |
 | `paperpic-host`           | Элемент, который компоненты Vue и React создают вокруг просмотрщика                                                                       |
 | `paperpic-icon`           | Иконка кнопки                                                                                                                             |
 | `paperpic-status`         | Сообщение, которое видно и которое читают программы чтения с экрана, пока изображение загружается или изменения применяются, и при ошибке |
@@ -114,7 +114,7 @@ import '@paperpic/react/style.css'
 
 ## Элементы управления {#controls}
 
-Каждая кнопка, шкала и угловой маркер несёт `data-paperpic-control` с ключом своей [подписи](./labels). Выберите его, чтобы оформить один элемент управления:
+Каждая кнопка, шкала и маркер несёт `data-paperpic-control` с ключом своей [подписи](./labels). Выберите его, чтобы оформить один элемент управления:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -129,6 +129,7 @@ import '@paperpic/react/style.css'
 | Настроить и Очистить            | `brightness` и `contrast` — варианты и их шкалы, `finishOriginal`, `finishGray` и `finishMono` — варианты обработки, `finishSensitivity` — его шкала |
 | Каждый инструмент               | `cancelTool`, `confirm`                                                                                                                              |
 | Обрезать, Выровнять и Закрасить | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                      |
+| Обрезать                        | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                     |
 | «Выровнять»                     | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                   |
 | Закрасить                       | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                             |
 | Вопрос перед отменой изменений  | `keepEditing`, `discard`                                                                                                                             |

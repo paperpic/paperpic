@@ -40,6 +40,7 @@ Use these words in the Korean docs, so that each idea has one name on every page
 | ruler, the slider of Adjust and Clean up         | 눈금자         |
 | sample image                                     | 샘플 이미지    |
 | screen reader                                    | 스크린 리더    |
+| side handle                                      | 변 핸들        |
 | softness, of the cleaned edges                   | 부드러움       |
 | source image                                     | 원본 이미지    |
 | stand-in, for PaperPic in a unit test            | 대역           |

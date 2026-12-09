@@ -256,7 +256,7 @@ Tailwind CSS 4 也把规则放在层叠层中。在导入 Tailwind 和 PaperPic 
 
 可以在选择器中使用的类列在 [CSS 参考](../reference/css-tokens#classes)中，例如 `paperpic-toolbar` 和 `paperpic-button`，它们的名称保持稳定。其他类用于支撑布局，可能在任何版本中改变。如果令牌能满足需要，请优先使用令牌。
 
-每个按钮、刻度尺和角点手柄还带有 `data-paperpic-control`，值是它的[标签](../reference/labels)的键。要只为一个控件设置样式，就选择它：
+每个按钮、刻度尺和手柄还带有 `data-paperpic-control`，值是它的[标签](../reference/labels)的键。要只为一个控件设置样式，就选择它：
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -278,7 +278,7 @@ Tailwind CSS 4 也把规则放在层叠层中。在导入 Tailwind 和 PaperPic 
 
 - 工具栏位于右侧，当查看器太矮放不下所有按钮时可以滚动。编辑时它会隐藏。
 - 编辑栏是底部的一张卡片，有两行固定高度的内容；查看器宽度至少为 38rem 时只有一行。因此打开工具时图片不会移动。
-- 在触摸屏上，按钮和角点手柄至少为 44 像素。
+- 在触摸屏上，按钮和手柄至少为 44 像素。
 
 ## 你自己的控件
 

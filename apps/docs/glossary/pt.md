@@ -41,6 +41,7 @@ Use these words in the Portuguese docs, so that each idea has one name on every 
 | ruler, the slider of Adjust and Clean up         | régua                 |
 | sample image                                     | imagem de exemplo     |
 | screen reader                                    | leitor de tela        |
+| side handle                                      | alça de lado          |
 | softness, of the cleaned edges                   | suavidade             |
 | source image                                     | imagem original       |
 | stand-in, for PaperPic in a unit test            | substituto            |

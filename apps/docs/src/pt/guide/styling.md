@@ -256,7 +256,7 @@ Importe a folha de estilo do PaperPic aqui, no seu CSS, e não pelo JavaScript. 
 
 A [referência de CSS](../reference/css-tokens#classes) lista as classes que você pode usar nos seus seletores, como `paperpic-toolbar` e `paperpic-button`, e os nomes delas são estáveis. As outras classes sustentam a disposição e podem mudar em qualquer versão. Prefira os tokens quando eles cobrirem o que você precisa.
 
-Cada botão, régua e alça de canto também leva `data-paperpic-control`, com a chave do seu [rótulo](../reference/labels). Selecione-o para estilizar um único controle:
+Cada botão, régua e alça também leva `data-paperpic-control`, com a chave do seu [rótulo](../reference/labels). Selecione-o para estilizar um único controle:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -278,7 +278,7 @@ A interface se adapta sozinha ao contêiner:
 
 - A barra de ferramentas fica à direita e rola quando o visualizador é baixo demais para os botões dela. Ela se esconde durante a edição.
 - A barra de edição é um cartão embaixo com duas linhas de altura fixa, ou uma linha num visualizador com pelo menos 38rem de largura, então a imagem fica no lugar quando uma ferramenta abre.
-- Em telas sensíveis ao toque, botões e alças de canto medem pelo menos 44 pixels.
+- Em telas sensíveis ao toque, botões e alças medem pelo menos 44 pixels.
 
 ## Os seus próprios controles
 

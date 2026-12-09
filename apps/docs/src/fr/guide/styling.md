@@ -256,7 +256,7 @@ Importez ici la feuille de style de PaperPic, dans votre CSS, et non depuis Java
 
 La [référence CSS](../reference/css-tokens#classes) liste les classes que vous pouvez cibler, comme `paperpic-toolbar` et `paperpic-button`, et leurs noms sont stables. Les autres classes tiennent la disposition et peuvent changer dans n’importe quelle version. Préférez les jetons quand ils couvrent votre besoin.
 
-Chaque bouton, règle et poignée d’angle porte aussi `data-paperpic-control`, avec la clé de son [libellé](../reference/labels). Sélectionnez-le pour styler un seul contrôle :
+Chaque bouton, règle et poignée porte aussi `data-paperpic-control`, avec la clé de son [libellé](../reference/labels). Sélectionnez-le pour styler un seul contrôle :
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -278,7 +278,7 @@ L’interface s’adapte seule à son conteneur :
 
 - La barre d’outils se trouve à droite et défile quand la visionneuse est trop basse pour ses boutons. Elle se masque pendant la modification.
 - La barre de modification est une carte en bas avec deux lignes de hauteur fixe, ou une ligne dans une visionneuse d’au moins 38rem de large, donc l’image garde sa place quand un outil s’ouvre.
-- Sur les écrans tactiles, les boutons et les poignées d’angle mesurent au moins 44 pixels.
+- Sur les écrans tactiles, les boutons et les poignées mesurent au moins 44 pixels.
 
 ## Vos propres contrôles
 

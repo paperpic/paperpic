@@ -256,7 +256,7 @@ Import the stylesheet of PaperPic here, in your CSS, and not from JavaScript. In
 
 The [CSS reference](../reference/css-tokens#classes) lists the classes you can target, such as `paperpic-toolbar` and `paperpic-button`, and their names stay stable. Other classes hold the layout together and can change in any release. Prefer the tokens when they cover what you need.
 
-Every button, ruler and corner handle also carries `data-paperpic-control`, with the key of its [label](../reference/labels). Select it to style one control:
+Every button, ruler and handle also carries `data-paperpic-control`, with the key of its [label](../reference/labels). Select it to style one control:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -278,7 +278,7 @@ The interface adapts to its container on its own:
 
 - The toolbar sits at the right and scrolls when the viewer is too short for its buttons. It hides while editing.
 - The edit bar is a card at the bottom with two rows of fixed height, or one row in a viewer at least 38rem wide, so the image keeps its place when a tool opens.
-- On touch screens, buttons and corner handles grow to at least 44 pixels.
+- On touch screens, buttons and handles grow to at least 44 pixels.
 
 ## Your own controls
 

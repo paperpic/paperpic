@@ -72,11 +72,12 @@ export const constrainToRectangle: ConstrainCorner = (corners, index, point, fra
   const isTop = index === 0 || index === 1
   const minWidth = Math.min(MIN_SIDE, frame.width)
   const minHeight = Math.min(MIN_SIDE, frame.height)
+  // On a very small image, the selection starts smaller than the minimum, and the corner must still stay in the frame
   const x = isLeft
-    ? clamp(point.x, 0, opposite.x - minWidth)
+    ? clamp(point.x, 0, Math.max(0, opposite.x - minWidth))
     : clamp(point.x, opposite.x + minWidth, frame.width)
   const y = isTop
-    ? clamp(point.y, 0, opposite.y - minHeight)
+    ? clamp(point.y, 0, Math.max(0, opposite.y - minHeight))
     : clamp(point.y, opposite.y + minHeight, frame.height)
   return rectangleCorners(
     isLeft ? x : opposite.x,
@@ -330,7 +331,10 @@ export class CornerEditor {
      * hides nothing, so elsewhere the magnifier would only cover the image.
      */
     magnifyMouse?: boolean
-    /** Grips above the corners, such as a handle outside the area. */
+    /**
+     * Grips after the corners in the order of the focus, such as a handle outside the area. They lie above the corners,
+     * unless their style puts them under, as it does with the sides of Crop.
+     */
     over?: readonly Grip[]
     /** Grips below the corners, such as an area that the corners must stay on top of. */
     under?: readonly Grip[]
