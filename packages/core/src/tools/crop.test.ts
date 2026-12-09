@@ -150,5 +150,29 @@ describe('crop tool', () => {
         height: 0.78,
       })
     })
+
+    // On these images the selection starts smaller than the minimum of 16 pixels across the side that stays
+    it.each([
+      { width: 1000, height: 18 },
+      { width: 1000, height: 10 },
+    ])('keeps the other axis on an image $width by $height', (small) => {
+      host = toolHost(small)
+      document.body.replaceChildren(host.layer)
+      const session = cropTool.activate!(host)
+      const before = rect(session)!
+      press(side('sideRight'), 'ArrowLeft')
+      const after = rect(session)!
+      expect(after.y).toBe(before.y)
+      expect(after.height).toBe(before.height)
+      expect(after.width).toBeCloseTo(before.width - 10 / small.width)
+    })
+
+    it('stays inside an image narrower than the minimum', () => {
+      host = toolHost({ width: 10, height: 500 })
+      document.body.replaceChildren(host.layer)
+      const session = cropTool.activate!(host)
+      press(side('sideLeft'), 'ArrowRight')
+      expect(rect(session)!.x).toBe(0)
+    })
   })
 })

@@ -72,11 +72,12 @@ export const constrainToRectangle: ConstrainCorner = (corners, index, point, fra
   const isTop = index === 0 || index === 1
   const minWidth = Math.min(MIN_SIDE, frame.width)
   const minHeight = Math.min(MIN_SIDE, frame.height)
+  // On a very small image, the selection starts smaller than the minimum, and the corner must still stay in the frame
   const x = isLeft
-    ? clamp(point.x, 0, opposite.x - minWidth)
+    ? clamp(point.x, 0, Math.max(0, opposite.x - minWidth))
     : clamp(point.x, opposite.x + minWidth, frame.width)
   const y = isTop
-    ? clamp(point.y, 0, opposite.y - minHeight)
+    ? clamp(point.y, 0, Math.max(0, opposite.y - minHeight))
     : clamp(point.y, opposite.y + minHeight, frame.height)
   return rectangleCorners(
     isLeft ? x : opposite.x,

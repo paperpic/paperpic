@@ -1,4 +1,4 @@
-import type { Point } from '../processing/types'
+import type { Point, Quad } from '../processing/types'
 import type { Grip } from './corners'
 import type { Tool } from './types'
 import { constrainToRectangle, CornerEditor, cornerSession, initialCorners } from './corners'
@@ -19,9 +19,14 @@ function sideGrip(label: Grip['label'], index: number, vertical: boolean): Grip 
     position: corners => middle(corners[index]!, corners[(index + 1) % 4]!),
     move: (corners, point, frame) => {
       const corner = corners[index]!
-      return constrainToRectangle(corners, index, vertical
+      const moved = constrainToRectangle(corners, index, vertical
         ? { x: point.x, y: corner.y }
         : { x: corner.x, y: point.y }, frame)
+      // The other axis stays as it was, even when the selection is smaller than the constraint allows, as it starts
+      // on a very small image
+      return moved.map((position, at) => vertical
+        ? { x: position.x, y: corners[at]!.y }
+        : { x: corners[at]!.x, y: position.y }) as unknown as Quad
     },
   }
 }
