@@ -188,4 +188,4 @@ export function PhotoEditor() {
 - O visualizador pode ficar no diálogo enquanto ele está fechado. Nesse momento ele não tem tamanho, e encaixa a imagem assim que o diálogo abre.
 - Abrir o diálogo inicia o modo de edição. Se a foto ainda estiver carregando, quem o inicia é o evento `load`.
 - Os botões Aplicar e Cancelar terminam a edição, e o [`change`](../reference/events#change) seguinte fecha o diálogo. Se não for possível aplicar as alterações, a edição continua aberta, e o diálogo também.
-- Cada abertura edita a imagem na tela, que é o resultado se alterações já foram aplicadas. Para começar sempre do original, chame [`reload()`](../reference/methods#reload) antes de `edit()`.
+- Cada abertura retoma as alterações já aplicadas, e com Desfazer dá para voltar até o original. Para começar sempre do original, chame [`reload()`](../reference/methods#reload) antes de `edit()`.

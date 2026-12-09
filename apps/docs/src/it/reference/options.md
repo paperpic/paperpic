@@ -42,6 +42,15 @@ Descrive l’immagine per i lettori di schermo. Senza `alt`, i lettori di scherm
 
 Se l’utente può modificare l’immagine. Con `false` è un visualizzatore di sola lettura, e la sua barra degli strumenti aggiunge pulsanti per ruotare l’immagine. Quella rotazione cambia solo la visualizzazione. Cambiare questa opzione durante la modifica scarta i cambiamenti.
 
+### `keepHistory`
+
+- **Tipo:** `boolean`
+- **Valore predefinito:** `true`
+
+Se l’applicazione delle modifiche conserva la cronologia. Per impostazione predefinita, un utente che preme Modifica dopo aver applicato le modifiche riprende gli stessi cambiamenti, e con Annulla l’ultima azione può tornare oltre le modifiche applicate, fino all’originale. Premendo Annulla si torna alle ultime modifiche applicate. Con `false`, l’applicazione delle modifiche svuota la cronologia e la modifica successiva parte dal risultato.
+
+Finché dura la cronologia, il visualizzatore conserva l’immagine originale, quindi con Annulla l’ultima azione si può rivedere ciò che [Copri](../guide/tools/redact) ha coperto. Il risultato lo esclude solo finché l’area resta tra i cambiamenti: se l’utente la annulla e applica di nuovo, il nuovo risultato lo mostra. Disattiva questa opzione quando lo schermo non deve più mostrarlo, e non chiamare [`reload()`](./methods#reload), che carica il `src` originale. Un nuovo `src`, `reload()` e un cambio di `editable` cancellano la cronologia, e così pure la disattivazione di questa opzione dopo aver applicato le modifiche. [Modifica](../guide/editing#apply) spiega come funziona.
+
 ### `toolbar`
 
 - **Tipo:** `boolean`

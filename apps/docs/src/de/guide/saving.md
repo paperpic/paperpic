@@ -38,7 +38,7 @@ pic.on('apply', ({ blob, type }) => upload(blob, type))
 
 :::
 
-Nach dem Übernehmen ist das Ergebnis das angezeigte Bild, der Verlauf ist leer, und die nächste Bearbeitung beginnt beim Ergebnis. [`reload()`](../reference/methods#reload) holt den ursprünglichen `src` zurück.
+Nach dem Übernehmen ist das Ergebnis das angezeigte Bild. Der Verlauf bleibt erhalten, die nächste Bearbeitung setzt also dieselben Änderungen fort, und Rückgängig kann bis zum Original zurückgehen. Mit [`keepHistory: false`](../reference/options#keephistory) leert sich der Verlauf dagegen, und die nächste Bearbeitung beginnt beim Ergebnis. [`reload()`](../reference/methods#reload) holt den ursprünglichen `src` zurück.
 
 ## Hochladen
 

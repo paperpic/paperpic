@@ -127,4 +127,4 @@ Le `status` de [`getState()`](../reference/state) donne la même réponse à tou
 
 - **Un nouveau `src`** charge la nouvelle image. Pendant que l’utilisateur modifie, il abandonne les modifications.
 - **Le même `src`** ne fait rien, si bien que le résultat appliqué reste affiché.
-- **[`reload()`](../reference/methods#reload)** recharge le `src` actuel, ce qui ramène l’original après l’application des modifications. Pendant la modification, il abandonne aussi les changements.
+- **[`reload()`](../reference/methods#reload)** recharge le `src` actuel, ce qui ramène l’original après l’application des modifications et met fin à l’historique. Pendant la modification, il abandonne aussi les changements.

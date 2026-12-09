@@ -171,7 +171,7 @@ Adatta al visualizzatore l’immagine intera, la sua larghezza o la sua altezza.
 function edit(): void
 ```
 
-Avvia la modifica. Non fa nulla se l’immagine non è pronta o se [`editable`](./options#editable) è `false`.
+Avvia la modifica. Dopo l’applicazione delle modifiche, riprende gli stessi cambiamenti, a meno che [`keepHistory`](./options#keephistory) non sia `false`. Non fa nulla se l’immagine non è pronta o se [`editable`](./options#editable) è `false`.
 
 ### `rotate()`
 
@@ -261,7 +261,7 @@ Lancia un `RangeError` se `color` non è un [`RedactColor`](./types#redactcolor)
 function undo(): void
 ```
 
-Annulla l’ultimo cambiamento. Non fa nulla fuori dalla modalità di modifica, con uno strumento aperto o mentre si applicano le modifiche.
+Annulla l’ultimo cambiamento, che può risalire a prima dell’ultima applicazione delle modifiche. Non fa nulla fuori dalla modalità di modifica, con uno strumento aperto o mentre si applicano le modifiche.
 
 ### `redo()`
 
@@ -277,7 +277,7 @@ Ripristina l’ultimo cambiamento annullato. Non fa nulla fuori dalla modalità 
 function apply(): Promise<void>
 ```
 
-Applica i cambiamenti alla risoluzione piena, o a [`maxOutputSize`](./options#maxoutputsize). Il risultato diventa l’immagine visualizzata, la cronologia si svuota, il visualizzatore torna alla modalità di visualizzazione e l’evento [`apply`](./events#apply) invia il risultato. Una volta avviata, l’applicazione non si può interrompere, e blocca i controlli mentre è in corso. Non fa nulla fuori dalla modalità di modifica, con uno strumento aperto, o quando non c’è nulla da applicare.
+Applica i cambiamenti alla risoluzione piena, o a [`maxOutputSize`](./options#maxoutputsize). Il risultato diventa l’immagine visualizzata, il visualizzatore torna alla modalità di visualizzazione e l’evento [`apply`](./events#apply) invia il risultato. La cronologia resta per il prossimo [`edit()`](#edit), a meno che [`keepHistory`](./options#keephistory) non sia `false`. Se dopo un’applicazione si annullano tutti i cambiamenti, il risultato è l’originale. Una volta avviata, l’applicazione non si può interrompere, e blocca i controlli mentre è in corso. Non fa nulla fuori dalla modalità di modifica, con uno strumento aperto, o quando non c’è nulla da applicare.
 
 Se fallisce, l’evento [`error`](./events#error) lo segnala e la modifica resta aperta. La promessa si risolve quando l’applicazione finisce, anche se fallisce: ascolta quindi `error`, perché un `try/catch` non lo vede.
 
@@ -287,7 +287,7 @@ Se fallisce, l’evento [`error`](./events#error) lo segnala e la modifica resta
 function cancel(): void
 ```
 
-Scarta i cambiamenti e torna alla modalità di visualizzazione. Non chiede conferma: lo fanno il pulsante Annulla integrato e `Esc`. Non fa nulla mentre si applicano le modifiche.
+Scarta i cambiamenti non ancora applicati e torna alla modalità di visualizzazione, con il risultato delle ultime modifiche applicate. Non chiede conferma: lo fanno il pulsante Annulla integrato e `Esc`. Non fa nulla mentre si applicano le modifiche.
 
 ## Immagine
 
@@ -305,4 +305,4 @@ Salva come file l’immagine visualizzata: l’ultimo risultato modificato, altr
 function reload(): void
 ```
 
-Ricarica il [`src`](./options#src) attuale, il che riporta l’originale dopo l’applicazione delle modifiche. Durante la modifica, scarta i cambiamenti. Senza `src`, non fa nulla.
+Ricarica il [`src`](./options#src) attuale, il che riporta l’originale dopo l’applicazione delle modifiche e cancella la cronologia. Durante la modifica, scarta i cambiamenti. Senza `src`, non fa nulla.

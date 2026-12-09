@@ -98,6 +98,39 @@ test('loads an image, finds the document and straightens it in the worker, crops
   expect(errors).toEqual([])
 })
 
+test('keeps the history after Apply, so Undo goes back to the source and Cancel to the last Apply', async ({ page }) => {
+  await page.goto('/')
+  const source = await imageSize(page, SAMPLE)
+  const edit = control(page, 'edit')
+  const undo = control(page, 'undo')
+  const apply = control(page, 'apply')
+  const result = page.locator('.result')
+  await expect(edit).toBeEnabled()
+  await edit.click()
+  // The toolbar has a hidden Rotate left of its own, for a read-only viewer
+  await page.locator('.paperpic-edit-bar').locator('[data-paperpic-control="rotateLeft"]').click()
+  await apply.click()
+  await expect(result).toContainText(`${source.height}×${source.width}`, { timeout: 30_000 })
+
+  // Edit goes on with the rotation, which has nothing new to apply
+  await edit.click()
+  await expect(undo).toHaveAttribute('aria-disabled', 'false')
+  await expect(apply).toHaveAttribute('aria-disabled', 'true')
+
+  // Undo goes back past the Apply, and Cancel, once the user confirms, back to the Apply
+  await undo.click()
+  await control(page, 'cancel').click()
+  await control(page, 'discard').click()
+  await expect(edit).toBeEnabled()
+  await edit.click()
+  await expect(undo).toHaveAttribute('aria-disabled', 'false')
+
+  // With the rotation undone, the result is the source again
+  await undo.click()
+  await apply.click()
+  await expect(result).toContainText(`${source.width}×${source.height}`, { timeout: 30_000 })
+})
+
 test('finds the corners of a document that the photo cuts off', async ({ page }) => {
   await page.goto('/')
   await page.locator('[name="sample"]').selectOption(CUT_SAMPLE)

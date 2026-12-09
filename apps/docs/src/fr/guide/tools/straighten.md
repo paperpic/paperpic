@@ -45,7 +45,7 @@ Avec les quatre coins sur les coins de l’image, Auto ne change rien, et un for
 
 Une photo ne dit pas la forme réelle de la page, donc Redresser estime ses proportions d’après la place des coins dans la photo. L’estimation convient aux photos prises à une distance normale, mais elle ne peut pas être exacte.
 
-L’estimation utilise la photo d’origine, même après un recadrage ou une rotation dans la même modification. Dès que l’utilisateur applique, le résultat compte comme la nouvelle photo, donc redressez avant d’appliquer.
+L’estimation utilise la photo d’origine, même après un recadrage, une rotation ou l’application des modifications. Après un redressement précédent, elle utilise le résultat de celui-ci. Dès que l’historique prend fin, par exemple après une application des modifications avec [`keepHistory: false`](../../reference/options#keephistory), le résultat compte comme la nouvelle photo, donc dans ce cas, redressez d’abord.
 
 Si vous connaissez le document, donnez à [`aspectRatio`](../../reference/options#aspectratio) sa largeur divisée par sa hauteur, et le résultat prend ces proportions :
 

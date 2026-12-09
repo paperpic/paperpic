@@ -11,7 +11,7 @@ Das Foto eines Dokuments braucht meist ein paar Korrekturen, bevor es sich lohnt
 
 1. Der Nutzer drückt Bearbeiten, den Stift in der Werkzeugleiste. Die Werkzeugleiste blendet sich aus, damit nichts das Bild verdeckt, und die Bearbeitungsleiste erscheint unten im Viewer.
 2. Nach links drehen und Spiegeln fügen sofort eine Änderung hinzu. Die übrigen Werkzeuge öffnen ein Bedienfeld in der Bearbeitungsleiste, und ein Druck auf Fertig fügt das, was der Nutzer dort gewählt hat, als eine Änderung hinzu. Mit Rückgängig und Wiederholen geht man durch die Änderungen.
-3. Bei einem Druck auf Übernehmen berechnet der Viewer das Ergebnis und kehrt zur Ansicht zurück. Abbrechen verwirft die Änderungen und fragt vorher nach, wenn es welche gibt.
+3. Bei einem Druck auf Übernehmen berechnet der Viewer das Ergebnis und kehrt zur Ansicht zurück. Abbrechen verwirft die Änderungen seit dem letzten Übernehmen und fragt vorher nach, wenn es welche gibt.
 
 Nichts verändert das Bild vor dem Übernehmen. Bis dahin sind die Änderungen eine Liste, die der Viewer als Vorschau zeigt.
 
@@ -75,11 +75,13 @@ Zuschneiden, Begradigen, Abdecken, Anpassen und Bereinigen öffnen ein Bedienfel
 
 In einem Bedienfeld sieht das Bild so aus, wie das Ergebnis wird, mit Bereinigen. Begradigen ist die Ausnahme: Es zeigt das Foto ohne Schwarzweiß, damit die Ränder des Papiers sichtbar bleiben.
 
-## Vorschau und Übernehmen
+## Vorschau und Übernehmen {#apply}
 
 Während der Bearbeitung zeigt der Viewer die Änderungen als Vorschau auf einer Kopie des Bildes mit etwa 2 Megapixeln, damit er auch bei großen Fotos schnell bleibt. Stark vergrößert wirkt die Vorschau weicher als das Ergebnis. Beim Übernehmen wird jede Änderung in voller Auflösung oder in [`maxOutputSize`](../reference/options#maxoutputsize) berechnet, in einem Web Worker.
 
-Das Übernehmen lässt sich nicht unterbrechen. Es sperrt die Bedienelemente und zeigt eine Meldung, solange es läuft. Danach ersetzt das Ergebnis das angezeigte Bild, der Verlauf leert sich, und der Viewer kehrt in den Ansichtsmodus zurück. Schlägt es fehl, bleibt die Bearbeitung offen, damit der Nutzer es erneut versuchen kann.
+Das Übernehmen lässt sich nicht unterbrechen. Es sperrt die Bedienelemente und zeigt eine Meldung, solange es läuft. Danach ersetzt das Ergebnis das angezeigte Bild, und der Viewer kehrt in den Ansichtsmodus zurück. Schlägt es fehl, bleibt die Bearbeitung offen, damit der Nutzer es erneut versuchen kann.
+
+Der Verlauf bleibt nach dem Übernehmen erhalten. Drückt der Nutzer erneut auf Bearbeiten, kommen dieselben Änderungen zurück, und Rückgängig geht über das Übernehmen hinaus bis zum Original zurück. Übernehmen ist wieder verfügbar, sobald sich etwas ändert, und Abbrechen kehrt zum letzten Übernehmen zurück. Jedes Ergebnis wird aus dem Original berechnet, dein Code braucht also nur das letzte. Soll jede Bearbeitung beim Ergebnis beginnen, setze [`keepHistory: false`](../reference/options#keephistory).
 
 ## Was dein Code erhält
 
@@ -124,8 +126,9 @@ pic.on('error', ({ error }) => console.error(error))
 - Abbrechen, nachdem der Nutzer bestätigt hat, oder [`cancel()`](../reference/methods#cancel), das nicht nachfragt.
 - Ein neuer `src`, oder [`reload()`](../reference/methods#reload), während der Bearbeitung.
 - Eine Änderung von `editable` während der Bearbeitung.
+- Das Ausschalten von [`keepHistory`](../reference/options#keephistory) während der Bearbeitung, nach einem Übernehmen.
 
-Nach dem Übernehmen bewirkt derselbe `src` ein zweites Mal nichts, das Ergebnis bleibt also sichtbar. [`reload()`](../reference/methods#reload) holt das Original zurück.
+Nach dem Übernehmen bewirkt derselbe `src` ein zweites Mal nichts, das Ergebnis bleibt also sichtbar. [`reload()`](../reference/methods#reload) holt das Original zurück und beendet den Verlauf.
 
 ## Tastatur
 

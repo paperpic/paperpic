@@ -23,6 +23,7 @@ const props = defineProps<{
 // The options start at the defaults of the component
 const editable = shallowRef(true)
 const download = shallowRef(false)
+const keepHistory = shallowRef(true)
 const softness = shallowRef(0.25)
 // The slider shows its value while it moves, and changes the option when it stops
 const softnessPreview = shallowRef(softness.value)
@@ -153,6 +154,10 @@ onBeforeUnmount(() => setResult(null))
           <code>download</code>
           <input v-model="download" class="checkbox" type="checkbox">
         </label>
+        <label class="field">
+          <code>keepHistory</code>
+          <input v-model="keepHistory" class="checkbox" type="checkbox">
+        </label>
         <div class="field field-block">
           <code>tools</code>
           <span class="chips">
@@ -192,7 +197,7 @@ onBeforeUnmount(() => setResult(null))
 
     <div class="stage">
       <PaperPic
-        :src :alt :labels :editable :download :softness :tools :output
+        :src :alt :labels :editable :download :keep-history :softness :tools :output
         @change="onChange" @apply="showResult"
       />
     </div>

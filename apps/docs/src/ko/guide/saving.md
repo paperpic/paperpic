@@ -38,7 +38,7 @@ pic.on('apply', ({ blob, type }) => upload(blob, type))
 
 :::
 
-적용한 뒤에는 결과가 화면의 이미지가 되고, 기록이 비워지며, 다음 편집은 결과에서 시작합니다. [`reload()`](../reference/methods#reload)는 원래 `src`를 되돌립니다.
+적용한 뒤에는 결과가 화면의 이미지가 됩니다. 기록은 남으므로 다음 편집은 같은 변경에 이어서 하게 되고, ‘실행 취소’를 누르면 원본까지 되돌릴 수 있습니다. 반면 [`keepHistory: false`](../reference/options#keephistory)이면 기록이 비워지고, 다음 편집은 결과에서 시작합니다. [`reload()`](../reference/methods#reload)는 원래 `src`를 되돌립니다.
 
 ## 업로드하기
 

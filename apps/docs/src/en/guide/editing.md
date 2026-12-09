@@ -11,7 +11,7 @@ A photo of a document usually needs a few fixes before it is worth keeping. The 
 
 1. The user presses Edit, the pencil in the toolbar. The toolbar hides, so nothing covers the image, and the edit bar appears at the bottom of the viewer.
 2. Rotate left and Flip add an edit at once. The other tools open a panel in the edit bar, and Done adds what the user chose there as one edit. Undo and Redo move through the edits.
-3. Apply computes the result and goes back to viewing. Cancel discards the edits, and asks first when there are some.
+3. Apply computes the result and goes back to viewing. Cancel discards the edits since the last Apply, and asks first when there are some.
 
 Nothing changes the image until Apply. Before that, the edits are a list that the viewer previews.
 
@@ -75,11 +75,13 @@ Crop, Straighten, Redact, Adjust and Clean up open a panel in place of the tools
 
 Inside a panel, the image looks as the result will, Clean up included. Straighten is the exception: it shows the photo without black and white, so the edges of the paper stay visible.
 
-## Preview and Apply
+## Preview and Apply {#apply}
 
 While editing, the viewer previews the edits on a copy of the image of about 2 megapixels, so it stays fast with large photos. Zoomed in, the preview looks softer than the result. Apply computes every edit at full resolution, or at [`maxOutputSize`](../reference/options#maxoutputsize), in a Web Worker.
 
-Apply cannot be interrupted. It blocks the controls and shows a message while it runs. Then the result replaces the image on display, the history empties, and the viewer goes back to the view mode. If Apply fails, the edit stays open, so the user can try again.
+Apply cannot be interrupted. It blocks the controls and shows a message while it runs. Then the result takes the place of the image on display, and the viewer goes back to the view mode. If Apply fails, the edit stays open, so the user can try again.
+
+The history outlives Apply. When the user presses Edit again, the same edits come back, and Undo goes back past the Apply, as far as the original. Apply is available again once something changes, and Cancel goes back to the last Apply. Each Apply computes its result from the original, so your code only needs the last one. To start each edit from the result instead, set [`keepHistory: false`](../reference/options#keephistory).
 
 ## What your code receives
 
@@ -124,8 +126,9 @@ pic.on('error', ({ error }) => console.error(error))
 - Cancel, after the user confirms, or [`cancel()`](../reference/methods#cancel), which does not ask.
 - A new `src`, or [`reload()`](../reference/methods#reload), while editing.
 - A change of `editable` while editing.
+- Turning [`keepHistory`](../reference/options#keephistory) off while editing after an Apply.
 
-After Apply, passing the same `src` again does nothing, so the result stays on display. [`reload()`](../reference/methods#reload) brings back the original.
+After Apply, passing the same `src` again does nothing, so the result stays on display. [`reload()`](../reference/methods#reload) brings back the original and ends the history.
 
 ## Keyboard
 

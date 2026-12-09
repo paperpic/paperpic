@@ -127,4 +127,4 @@ El `status` de [`getState()`](../reference/state) da la misma respuesta en cualq
 
 - **Un `src` nuevo** carga la imagen nueva. Si el usuario está editando, descarta los cambios.
 - **El mismo `src`** no hace nada, así que el resultado editado sigue en pantalla.
-- **[`reload()`](../reference/methods#reload)** vuelve a cargar el `src` actual, lo que recupera el original después de aplicar los cambios. Si el usuario está editando, también descarta los cambios.
+- **[`reload()`](../reference/methods#reload)** vuelve a cargar el `src` actual, lo que recupera el original después de aplicar los cambios y borra el historial. Si el usuario está editando, también descarta los cambios.

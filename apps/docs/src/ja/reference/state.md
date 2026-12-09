@@ -110,10 +110,10 @@ Vue と React では、ビューアーはコンポーネントがマウントさ
 | `activeTool`  | [`ToolId \| null`](./types#toolid)           | 開いているツール（`'crop'` や `'adjust'` など）、または `null`                                                                                                               |
 | `adjustments` | `{ brightness, contrast }`                   | 明るさとコントラスト（それぞれ -1 から 1）。白黒の間は使われません。調整が開いている間は、そのパネルの値                                                                     |
 | `busy`        | `boolean`                                    | 適用の実行中か                                                                                                                                                               |
-| `canApply`    | `boolean`                                    | 適用できる変更があるか。打ち消し合う回転と反転は変更に数えません                                                                                                             |
+| `canApply`    | `boolean`                                    | 適用できる変更があるか。編集中だけで、前回適用した変更と異なる場合です。打ち消し合う回転と反転は変更に数えません                                                             |
 | `canConfirm`  | `boolean`                                    | 開いているツールの内容を [`confirmTool()`](./methods#confirmtool) が残せるか。「傾き補正」は、文書を見つけるか、角が動くまで待ちます。ツールが開いていなければ `false` です  |
-| `canRedo`     | `boolean`                                    | やり直せる変更があるか                                                                                                                                                       |
-| `canUndo`     | `boolean`                                    | 元に戻せる変更があるか                                                                                                                                                       |
+| `canRedo`     | `boolean`                                    | やり直せる変更があるか。編集中だけです                                                                                                                                       |
+| `canUndo`     | `boolean`                                    | 元に戻せる変更があるか。編集中だけです。適用のあとは、適用より前の変更のこともあります                                                                                       |
 | `finish`      | `{ mode, sensitivity }`                      | クリーンアップの仕上げ（[`FinishMode`](./types#finishmode)）と、0 から 1 の白黒の感度。クリーンアップが開いている間は、そのパネルの値                                        |
 | `fit`         | [`Fit \| null`](./types#fit)                 | 現在のフィット。ユーザーが手動でズームすると `null`                                                                                                                          |
 | `hint`        | `string \| null`                             | 開いているツールがユーザーに求めること。内蔵の編集バーの表示と同じで、たとえば「Drag the corners」。なければ `null`。`toolbar: false` では独自のインターフェースに表示します |

@@ -35,6 +35,12 @@ export interface PaperPicProps {
    * pass only markup you trust. An empty string leaves the buttons of that icon without one.
    */
   icons?: Partial<PaperPicIcons>
+  /**
+   * Whether Apply keeps the history, so Edit goes on with the same edits and Undo goes back past the Apply. The viewer
+   * then keeps the source until a new `src` or `reload()`, and Undo can show again what Redact covered, though the
+   * result never contains it. With `false`, the result of each Apply becomes the image to edit. By default, `true`.
+   */
+  keepHistory?: boolean
   /** Replaces any of the texts, which are in English by default. */
   labels?: Partial<PaperPicLabels>
   /** The longest side of the edited image, in pixels. By default, it keeps the full resolution. */

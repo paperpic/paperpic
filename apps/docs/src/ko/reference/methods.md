@@ -171,7 +171,7 @@ function fit(fit: Fit): void
 function edit(): void
 ```
 
-편집을 시작합니다. 이미지가 준비되지 않았거나 [`editable`](./options#editable)이 `false`이면 아무것도 하지 않습니다.
+편집을 시작합니다. [`keepHistory`](./options#keephistory)가 `false`가 아니면, 적용한 뒤에도 같은 변경에 이어서 편집합니다. 이미지가 준비되지 않았거나 [`editable`](./options#editable)이 `false`이면 아무것도 하지 않습니다.
 
 ### `rotate()`
 
@@ -261,7 +261,7 @@ function setRedaction(setting: { color?: RedactColor }): void
 function undo(): void
 ```
 
-마지막 변경을 실행 취소합니다. 편집 모드가 아니거나, 도구가 열려 있거나, 적용 중이면 아무것도 하지 않습니다.
+마지막 변경을 실행 취소합니다. 마지막 적용 이전의 변경일 수도 있습니다. 편집 모드가 아니거나, 도구가 열려 있거나, 적용 중이면 아무것도 하지 않습니다.
 
 ### `redo()`
 
@@ -277,7 +277,7 @@ function redo(): void
 function apply(): Promise<void>
 ```
 
-변경을 원본 해상도나 [`maxOutputSize`](./options#maxoutputsize)로 적용합니다. 결과가 화면의 이미지가 되고, 기록이 비워지고, 뷰어는 보기 모드로 돌아가며, [`apply`](./events#apply) 이벤트가 결과를 전달합니다. 적용은 중단할 수 없고, 진행 중에는 컨트롤이 잠깁니다. 편집 모드가 아니거나, 도구가 열려 있거나, 적용할 것이 없으면 아무것도 하지 않습니다.
+변경을 원본 해상도나 [`maxOutputSize`](./options#maxoutputsize)로 적용합니다. 결과가 화면의 이미지가 되고, 뷰어는 보기 모드로 돌아가며, [`apply`](./events#apply) 이벤트가 결과를 전달합니다. [`keepHistory`](./options#keephistory)가 `false`가 아니면 기록은 다음 [`edit()`](#edit)를 위해 남습니다. 적용한 뒤 모든 변경을 실행 취소하고 적용하면 결과는 원본입니다. 적용은 중단할 수 없고, 진행 중에는 컨트롤이 잠깁니다. 편집 모드가 아니거나, 도구가 열려 있거나, 적용할 것이 없으면 아무것도 하지 않습니다.
 
 실패하면 [`error`](./events#error) 이벤트가 알리고, 편집은 열린 채로 남습니다. Promise는 적용이 끝나면 실패한 경우에도 이행됩니다. `try/catch`로는 잡히지 않으니 `error`를 수신하세요.
 
@@ -287,7 +287,7 @@ function apply(): Promise<void>
 function cancel(): void
 ```
 
-변경 사항을 버리고 보기 모드로 돌아갑니다. 묻지 않습니다. 묻는 것은 기본 제공 ‘취소’ 버튼과 `Esc`입니다. 적용 중에는 아무것도 하지 않습니다.
+마지막 적용 이후의 변경 사항을 버리고, 그 적용의 결과를 보여 주는 보기 모드로 돌아갑니다. 묻지 않습니다. 묻는 것은 기본 제공 ‘취소’ 버튼과 `Esc`입니다. 적용 중에는 아무것도 하지 않습니다.
 
 ## 이미지
 
@@ -305,4 +305,4 @@ function download(): void
 function reload(): void
 ```
 
-현재 [`src`](./options#src)를 다시 불러옵니다. 적용한 뒤 원본으로 돌아갈 때 씁니다. 편집 중에는 변경을 버립니다. `src`가 없으면 아무것도 하지 않습니다.
+현재 [`src`](./options#src)를 다시 불러옵니다. 적용한 뒤 원본으로 돌아가고 기록을 지울 때 씁니다. 편집 중에는 변경을 버립니다. `src`가 없으면 아무것도 하지 않습니다.

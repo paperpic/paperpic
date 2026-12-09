@@ -6,6 +6,7 @@ import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'v
 
 const props = withDefaults(defineProps<PaperPicProps>(), {
   editable: true,
+  keepHistory: true,
   toolbar: true,
   wheelZoom: true,
 })

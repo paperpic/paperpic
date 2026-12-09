@@ -127,4 +127,4 @@ Der `status` von [`getState()`](../reference/state) gibt jederzeit dieselbe Antw
 
 - **Ein neues `src`** lädt das neue Bild. Während der Nutzer bearbeitet, verwirft es die Bearbeitungen.
 - **Dasselbe `src`** tut nichts, sodass das übernommene Ergebnis angezeigt bleibt.
-- **[`reload()`](../reference/methods#reload)** lädt das aktuelle `src` erneut, was nach dem Übernehmen das Original zurückbringt. Während der Nutzer bearbeitet, verwirft es auch die Änderungen.
+- **[`reload()`](../reference/methods#reload)** lädt das aktuelle `src` erneut, was nach dem Übernehmen das Original zurückbringt und den Verlauf beendet. Während der Nutzer bearbeitet, verwirft es auch die Änderungen.

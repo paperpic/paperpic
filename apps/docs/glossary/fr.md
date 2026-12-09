@@ -21,6 +21,7 @@ Use these words in the French docs, so that each idea has one name on every page
 | finish, of Clean up                              | finition               |
 | fit, of the image in the viewer                  | adapter, adaptation    |
 | guide                                            | Guide                  |
+| history, the list of edits                       | historique             |
 | keyboard shortcut                                | raccourci clavier      |
 | label, a text of the interface                   | libellé                |
 | magnifier                                        | loupe                  |

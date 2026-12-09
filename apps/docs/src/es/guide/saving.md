@@ -38,7 +38,7 @@ pic.on('apply', ({ blob, type }) => upload(blob, type))
 
 :::
 
-Después de aplicar los cambios, el resultado es la imagen en pantalla, el historial está vacío y el siguiente cambio parte del resultado. [`reload()`](../reference/methods#reload) recupera el `src` original.
+Después de aplicar los cambios, el resultado es la imagen en pantalla. El historial se conserva, así que la siguiente edición sigue con los mismos cambios, y con Deshacer se puede volver hasta la imagen original. Con [`keepHistory: false`](../reference/options#keephistory), en cambio, el historial se vacía y la siguiente edición parte del resultado. [`reload()`](../reference/methods#reload) recupera el `src` original.
 
 ## Subirlo
 

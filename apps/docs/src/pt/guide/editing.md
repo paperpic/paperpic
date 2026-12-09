@@ -11,7 +11,7 @@ A foto de um documento costuma precisar de alguns retoques antes de valer a pena
 
 1. O usuário toca em Editar, o lápis na barra de ferramentas. A barra de ferramentas se esconde, para que nada cubra a imagem, e a barra de edição aparece na parte de baixo do visualizador.
 2. Girar para a esquerda e Espelhar adicionam uma alteração na hora. As outras ferramentas abrem um painel na barra de edição, e ao tocar em Concluído o que o usuário escolheu nele entra como uma única alteração. Com Desfazer e Refazer, o usuário volta e avança pelas alterações.
-3. Ao tocar em Aplicar, o visualizador calcula o resultado e volta ao modo de visualização. Cancelar descarta as alterações, e pede confirmação antes se houver alguma.
+3. Ao tocar em Aplicar, o visualizador calcula o resultado e volta ao modo de visualização. O botão Cancelar descarta as alterações ainda não aplicadas e, se houver alguma, pede confirmação antes.
 
 A imagem não muda até o usuário tocar em Aplicar. Até lá, as alterações são uma lista que o visualizador mostra em pré-visualização.
 
@@ -75,11 +75,13 @@ Recortar, Endireitar, Ocultar, Ajustar e Limpar abrem um painel no lugar das fer
 
 Dentro de um painel, a imagem aparece como o resultado vai ficar, com Limpar incluído. Endireitar é a exceção: mostra a foto sem o preto e branco, para que as bordas do papel continuem visíveis.
 
-## Pré-visualização e resultado
+## Pré-visualização e resultado {#apply}
 
 Durante a edição, o visualizador mostra as alterações numa cópia da imagem de cerca de 2 megapixels, para continuar rápido com fotos grandes. Com muito zoom, a pré-visualização parece mais suave que o resultado. Ao aplicar, todas as alterações são calculadas na resolução completa, ou em [`maxOutputSize`](../reference/options#maxoutputsize), num Web Worker.
 
-Depois de iniciada, a aplicação não pode ser interrompida. Ela bloqueia os controles e mostra uma mensagem enquanto roda. Depois, o resultado substitui a imagem na tela, o histórico se esvazia e o visualizador volta ao modo de visualização. Se falhar, a edição continua aberta para o usuário tentar de novo.
+Depois de iniciada, a aplicação não pode ser interrompida. Ela bloqueia os controles e mostra uma mensagem enquanto roda. Depois, o resultado substitui a imagem na tela e o visualizador volta ao modo de visualização. Se falhar, a edição continua aberta para o usuário tentar de novo.
+
+O histórico é mantido depois de aplicar as alterações. Quando o usuário toca em Editar de novo, as mesmas alterações voltam, e com Desfazer ele pode voltar além do que foi aplicado, até o original. O botão Aplicar volta a ficar disponível assim que algo muda, e tocar em Cancelar volta às últimas alterações aplicadas. Cada resultado é calculado a partir do original, então seu código só precisa do último. Para que cada edição parta do resultado, use [`keepHistory: false`](../reference/options#keephistory).
 
 ## O que o seu código recebe
 
@@ -124,8 +126,9 @@ pic.on('error', ({ error }) => console.error(error))
 - Cancelar, depois que o usuário confirma, ou [`cancel()`](../reference/methods#cancel), que não pergunta.
 - Um `src` novo, ou [`reload()`](../reference/methods#reload), durante a edição.
 - Uma mudança de `editable` durante a edição.
+- Desativar [`keepHistory`](../reference/options#keephistory) durante a edição, se alterações já foram aplicadas.
 
-Depois de aplicar as alterações, passar o mesmo `src` de novo não faz nada, então o resultado continua na tela. [`reload()`](../reference/methods#reload) traz de volta a original.
+Depois de aplicar as alterações, passar o mesmo `src` de novo não faz nada, então o resultado continua na tela. [`reload()`](../reference/methods#reload) traz de volta a original e apaga o histórico.
 
 ## Teclado
 

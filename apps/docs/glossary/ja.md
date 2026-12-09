@@ -20,6 +20,7 @@ Use these words in the Japanese docs, so that each idea has one name on every pa
 | find, the document in the photo                  | 見つける                 |
 | finish, of Clean up                              | 仕上げ                   |
 | guide                                            | ガイド                   |
+| history, the list of edits                       | 履歴                     |
 | keyboard shortcut                                | キーボードショートカット |
 | label, a text of the interface                   | ラベル                   |
 | magnifier                                        | ルーペ                   |

@@ -38,7 +38,7 @@ pic.on('apply', ({ blob, type }) => upload(blob, type))
 
 :::
 
-Après l’application des modifications, le résultat est l’image affichée, l’historique est vide, et la modification suivante part du résultat. [`reload()`](../reference/methods#reload) ramène le `src` d’origine.
+Après l’application des modifications, le résultat est l’image affichée. L’historique est conservé, donc la modification suivante reprend les mêmes changements, et le bouton Annuler la dernière action peut revenir jusqu’à l’original. Avec [`keepHistory: false`](../reference/options#keephistory), en revanche, l’historique se vide, et la modification suivante part du résultat. [`reload()`](../reference/methods#reload) ramène le `src` d’origine.
 
 ## L’envoyer
 

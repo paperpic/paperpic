@@ -127,4 +127,4 @@ Lo `status` di [`getState()`](../reference/state) dà la stessa risposta in ogni
 
 - **Un nuovo `src`** carica la nuova immagine. Mentre l’utente sta modificando, scarta le modifiche.
 - **Lo stesso `src`** non fa nulla, così il risultato modificato resta sullo schermo.
-- **[`reload()`](../reference/methods#reload)** ricarica lo `src` attuale, il che riporta l’originale dopo l’applicazione delle modifiche. Durante la modifica, scarta anche i cambiamenti.
+- **[`reload()`](../reference/methods#reload)** ricarica lo `src` attuale, il che riporta l’originale dopo l’applicazione delle modifiche e cancella la cronologia. Durante la modifica, scarta anche i cambiamenti.
