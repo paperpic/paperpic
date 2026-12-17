@@ -52,6 +52,7 @@ interface PaperPicOptions {
   src?: PaperPicSource
   toolbar?: boolean
   tools?: readonly ToolId[]
+  watermark?: string
   wheelZoom?: boolean
 }
 ```
@@ -80,7 +81,7 @@ interface PaperPicOutput {
 ### `ToolId`
 
 ```ts
-type ToolId = 'adjust' | 'crop' | 'finish' | 'flip' | 'perspective' | 'redact' | 'rotate'
+type ToolId = 'adjust' | 'crop' | 'finish' | 'flip' | 'perspective' | 'redact' | 'rotate' | 'watermark'
 ```
 
 编辑栏中的一个工具，用于 [`tools`](./options#tools)、[`openTool()`](./methods#opentool) 和[状态](./state)的 `activeTool`。[`tools`](./options#tools) 列出了每个工具对应的按钮。
@@ -156,6 +157,9 @@ interface PaperPicLabels {
   toolbar: string
   undo: string
   viewer: string
+  watermark: string
+  watermarkHint: string
+  watermarkText: string
   zoomIn: string
   zoomLevel: (percent: number) => string
   zoomOut: string
@@ -187,6 +191,7 @@ interface PaperPicIcons {
   rotateLeft: string
   rotateRight: string
   undo: string
+  watermark: string
   zoomIn: string
   zoomOut: string
 }
@@ -216,6 +221,7 @@ interface PaperPicState {
   redaction: { color: RedactColor }
   rotation: Rotation
   status: 'empty' | 'loading' | 'ready' | 'error'
+  watermark: { text: string }
   zoom: number
 }
 ```

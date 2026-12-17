@@ -15,7 +15,7 @@ A foto de um documento costuma precisar de alguns retoques antes de valer a pena
 
 A imagem não muda até o usuário tocar em Aplicar. Até lá, as alterações são uma lista que o visualizador mostra em pré-visualização.
 
-Num visualizador estreito, a barra de edição tem duas linhas: em cima, as ferramentas ou o painel da ferramenta aberta, e embaixo, Cancelar à esquerda e Aplicar, ou Concluído, à direita. A partir de 38rem de largura, tudo cabe numa linha. Nos dois casos, a barra mantém a altura quando uma ferramenta abre, então a imagem fica no lugar. Um ponto marca Ajustar e Limpar enquanto o valor deles está em uso.
+Num visualizador estreito, a barra de edição tem duas linhas: em cima, as ferramentas ou o painel da ferramenta aberta, e embaixo, Cancelar à esquerda e Aplicar, ou Concluído, à direita. A partir de 38rem de largura, tudo cabe numa linha. Nos dois casos, a barra mantém a altura quando uma ferramenta abre, então a imagem fica no lugar. Um ponto marca Ajustar, Limpar e Marca d’água enquanto o valor deles está em uso.
 
 ## Ferramentas
 
@@ -28,6 +28,7 @@ Num visualizador estreito, a barra de edição tem duas linhas: em cima, as ferr
 | [Ajustar](./tools/adjust)                        | Muda o brilho e o contraste                                               | `adjust`      |
 | [Limpar](./tools/clean-up)                       | Transforma o documento em cinza, ou num preto e branco nítido sem sombras | `finish`      |
 | [Ocultar](./tools/redact)                        | Cobre uma área com preto ou branco sólidos                                | `redact`      |
+| [Marca d’água](./tools/watermark)                | Repete uma linha de texto sobre toda a imagem                             | `watermark`   |
 
 A opção [`tools`](../reference/options#tools) escolhe quais a barra de edição oferece:
 
@@ -71,9 +72,9 @@ export function Receipt() {
 
 :::
 
-Recortar, Endireitar, Ocultar, Ajustar e Limpar abrem um painel no lugar das ferramentas. Enquanto uma delas está aberta, as outras ferramentas, Desfazer, Refazer e Aplicar ficam desativados. Concluído, ou `Enter`, adiciona às alterações o que foi escolhido na ferramenta, e Cancelar esta ferramenta, ou `Esc`, o descarta.
+Recortar, Endireitar, Ocultar, Ajustar, Limpar e Marca d’água abrem um painel no lugar das ferramentas. Enquanto uma delas está aberta, as outras ferramentas, Desfazer, Refazer e Aplicar ficam desativados. Concluído, ou `Enter`, adiciona às alterações o que foi escolhido na ferramenta, e Cancelar esta ferramenta, ou `Esc`, o descarta.
 
-Dentro de um painel, a imagem aparece como o resultado vai ficar, com Limpar incluído. Endireitar é a exceção: mostra a foto sem o preto e branco, para que as bordas do papel continuem visíveis.
+Dentro de um painel, a imagem aparece como o resultado vai ficar, com Limpar e a marca d’água incluídos. Recortar e Endireitar a mostram sem a marca d’água, que é disposta de novo sobre a imagem que eles deixam, e Endireitar mostra também a foto sem o preto e branco, para que as bordas do papel continuem visíveis.
 
 ## Pré-visualização e resultado {#apply}
 

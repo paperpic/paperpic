@@ -33,6 +33,7 @@ Su macOS, `Cmd` funziona come `Ctrl`. Con il focus su un pulsante, `Invio` preme
 - **Barra degli strumenti e barra di modifica.** Tab raggiunge ogni barra, e al suo interno le frecce passano da un pulsante all’altro, con `Home` e `Fine` per il primo e l’ultimo.
 - **Maniglie.** Con Ritaglia o Raddrizza aperto, Tab passa da una maniglia all’altra: prima gli angoli, poi i lati di Ritaglia. Le frecce spostano quella con il focus di 1 pixel dello schermo, o di 10 con Maiusc. I lettori di schermo sentono questi tasti, e che Invio termina, nella descrizione di ogni maniglia.
 - **Righelli.** I righelli di Regola e di Pulisci sono cursori nativi: le frecce, `Pag su`, `Pag giù`, `Home` e `Fine` li spostano. `Invio` conserva il valore, come il pulsante Fatto, e `Esc` chiude lo strumento senza di esso.
+- **Campo.** Il campo di Filigrana tiene per il suo testo gli altri tasti, quindi le scorciatoie del visualizzatore aspettano finché ha il focus. `Invio` conserva il testo, come il pulsante Fatto, e `Esc` chiude lo strumento senza di esso.
 
 ## Lettori di schermo
 

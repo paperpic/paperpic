@@ -78,6 +78,7 @@ Estas classes são públicas: os nomes delas, e os elementos que marcam, ficam e
 | `paperpic-button-primary` | Aplicar, e Concluído em cada ferramenta                                                                                               |
 | `paperpic-button-text`    | Os botões da pergunta antes de descartar as alterações                                                                                |
 | `paperpic-edit-bar`       | A barra de edição, um cartão embaixo durante a edição                                                                                 |
+| `paperpic-edit-field`     | O campo de texto de Marca d’água                                                                                                      |
 | `paperpic-editing`        | A raiz, durante a edição                                                                                                              |
 | `paperpic-handle`         | Uma alça de Recortar, Endireitar ou Ocultar, como a de um canto                                                                       |
 | `paperpic-host`           | O elemento que os componentes Vue e React criam em volta do visualizador                                                              |
@@ -114,7 +115,7 @@ A raiz, `.paperpic`, leva o estado do visualizador em atributos data, para que o
 
 ## Controles {#controls}
 
-Cada botão, régua e alça leva `data-paperpic-control`, com a chave do seu [rótulo](./labels). Selecione-o para estilizar um único controle:
+Cada botão, régua, campo e alça leva `data-paperpic-control`, com a chave do seu [rótulo](./labels). Selecione-o para estilizar um único controle:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -125,13 +126,14 @@ Cada botão, régua e alça leva `data-paperpic-control`, com a chave do seu [r�
 | Lugar                          | Valores                                                                                                                                                      |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Barra de ferramentas           | `edit`, `zoomIn`, `zoomOut`, `fitWidth`, `fitHeight`, `rotateLeft`, `rotateRight`, `download`                                                                |
-| Barra de edição                | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `undo`, `redo`, `apply`                                                 |
+| Barra de edição                | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `watermark`, `undo`, `redo`, `apply`                                    |
 | Ajustar e Limpar               | `brightness` e `contrast`, as escolhas e as réguas delas, `finishOriginal`, `finishGray` e `finishMono`, os acabamentos, e `finishSensitivity`, a régua dele |
 | Cada ferramenta                | `cancelTool`, `confirm`                                                                                                                                      |
 | Recortar, Endireitar e Ocultar | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                              |
 | Recortar                       | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                             |
 | Endireitar                     | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                           |
 | Ocultar                        | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                                     |
+| Marca d’água                   | `watermarkText`, o seu campo                                                                                                                                 |
 | Pergunta antes de descartar    | `keepEditing`, `discard`                                                                                                                                     |
 
 `rotateLeft` nomeia dois botões que nunca aparecem ao mesmo tempo: o de um visualizador somente leitura, que gira a exibição, e o da barra de edição, que gira a imagem. O mesmo vale para `zoomIn` e `zoomOut`, na barra de ferramentas e num painel. `brightness` e `contrast` nomeiam uma escolha e a régua dela, que aparecem juntas: adicione `button` ou `input` ao seletor para distingui-las.
