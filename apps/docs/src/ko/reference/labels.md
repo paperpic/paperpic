@@ -89,6 +89,9 @@ const pic = new PaperPic(container, {
 | `toolbar`           | Image controls                                                   | 스크린 리더용 도구 모음 이름                                                    |
 | `undo`              | Undo                                                             | ‘실행 취소’ 버튼                                                                |
 | `viewer`            | Image viewer                                                     | 스크린 리더용, 이미지를 보여 주는 영역의 이름                                   |
+| `watermark`         | Watermark                                                        | ‘워터마크’ 버튼                                                                 |
+| `watermarkHint`     | What is this copy for?                                           | ‘워터마크’의 빈 입력란에 무엇을 쓸지 예로 보여 줌                               |
+| `watermarkText`     | Watermark text                                                   | 스크린 리더용 ‘워터마크’ 입력란의 이름                                          |
 | `zoomIn`            | Zoom in                                                          | ‘확대’ 버튼. 도구 모음과 ‘자르기’, ‘기울기 보정’ 패널에 있음                    |
 | `zoomLevel`         | Zoom 150%                                                        | 백분율의 함수. 도구 모음이나 키보드로 확대/축소한 뒤 읽어 줌                    |
 | `zoomOut`           | Zoom out                                                         | ‘축소’ 버튼. 도구 모음과 ‘자르기’, ‘기울기 보정’ 패널에 있음                    |

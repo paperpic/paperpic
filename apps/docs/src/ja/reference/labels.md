@@ -89,6 +89,9 @@ const pic = new PaperPic(container, {
 | `toolbar`           | Image controls                                                   | スクリーンリーダー向けのツールバーの名前                                     |
 | `undo`              | Undo                                                             | 「元に戻す」ボタン                                                           |
 | `viewer`            | Image viewer                                                     | スクリーンリーダー向けの、画像を表示する領域の名前                           |
+| `watermark`         | Watermark                                                        | 「透かし」ボタン                                                             |
+| `watermarkHint`     | What is this copy for?                                           | 「透かし」の空の入力欄に、何を書くかの例として表示されます                   |
+| `watermarkText`     | Watermark text                                                   | スクリーンリーダー向けの「透かし」の入力欄の名前                             |
 | `zoomIn`            | Zoom in                                                          | 「拡大」ボタン。ツールバーと、「切り抜き」と「傾き補正」のパネルにあります   |
 | `zoomLevel`         | Zoom 150%                                                        | パーセントの関数。ツールバーかキーボードでズームしたあとに読み上げ           |
 | `zoomOut`           | Zoom out                                                         | 「縮小」ボタン。ツールバーと、「切り抜き」と「傾き補正」のパネルにあります   |

@@ -78,6 +78,7 @@ import '@paperpic/react/style.css'
 | `paperpic-button-primary` | Применить, а также Готово в каждом инструменте                                                                                            |
 | `paperpic-button-text`    | Кнопки вопроса перед отменой изменений                                                                                                    |
 | `paperpic-edit-bar`       | Панель редактирования, карточка внизу во время редактирования                                                                             |
+| `paperpic-edit-field`     | Текстовое поле «Водяной знак»                                                                                                             |
 | `paperpic-editing`        | Корень во время редактирования                                                                                                            |
 | `paperpic-handle`         | Маркер инструментов Обрезать, Выровнять или Закрасить, например угловой                                                                   |
 | `paperpic-host`           | Элемент, который компоненты Vue и React создают вокруг просмотрщика                                                                       |
@@ -114,7 +115,7 @@ import '@paperpic/react/style.css'
 
 ## Элементы управления {#controls}
 
-Каждая кнопка, шкала и маркер несёт `data-paperpic-control` с ключом своей [подписи](./labels). Выберите его, чтобы оформить один элемент управления:
+Каждая кнопка, шкала, поле и маркер несёт `data-paperpic-control` с ключом своей [подписи](./labels). Выберите его, чтобы оформить один элемент управления:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -125,13 +126,14 @@ import '@paperpic/react/style.css'
 | Место                           | Значения                                                                                                                                             |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Панель инструментов             | `edit`, `zoomIn`, `zoomOut`, `fitWidth`, `fitHeight`, `rotateLeft`, `rotateRight`, `download`                                                        |
-| Панель редактирования           | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `undo`, `redo`, `apply`                                         |
+| Панель редактирования           | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `watermark`, `undo`, `redo`, `apply`                            |
 | Настроить и Очистить            | `brightness` и `contrast` — варианты и их шкалы, `finishOriginal`, `finishGray` и `finishMono` — варианты обработки, `finishSensitivity` — его шкала |
 | Каждый инструмент               | `cancelTool`, `confirm`                                                                                                                              |
 | Обрезать, Выровнять и Закрасить | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                      |
 | Обрезать                        | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                     |
 | «Выровнять»                     | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                   |
 | Закрасить                       | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                             |
+| Водяной знак                    | `watermarkText`, его поле                                                                                                                            |
 | Вопрос перед отменой изменений  | `keepEditing`, `discard`                                                                                                                             |
 
 `rotateLeft` называет две кнопки, которые никогда не видны одновременно: кнопку просмотрщика только для чтения, которая поворачивает отображение, и кнопку панели редактирования, которая поворачивает само изображение. То же верно для `zoomIn` и `zoomOut` — на панели инструментов и в элементах управления инструмента. `brightness` и `contrast` называют вариант и его шкалу, которые видны одновременно: добавьте в селектор `button` или `input`, чтобы их различить.
