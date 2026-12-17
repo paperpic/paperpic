@@ -171,3 +171,21 @@ test('finds the corners of a document that the photo cuts off', async ({ page })
     expect(Math.abs(found.y / height - real.y), `${name}, down`).toBeLessThan(0.03)
   }
 })
+
+test('scrolls the tools of a narrow edit bar sideways, so every tool stays in reach', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/')
+  const edit = control(page, 'edit')
+  await expect(edit).toBeEnabled()
+  await edit.click()
+
+  // The first tool starts inside the row, and the others go on beyond it
+  const tools = page.locator('.paperpic-edit-tools')
+  const row = (await tools.boundingBox())!
+  expect((await control(page, 'crop').boundingBox())!.x).toBeGreaterThanOrEqual(row.x)
+  expect(await tools.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true)
+
+  // The click scrolls the last tool into view, which a bar that overflowed the viewer could not do
+  await control(page, 'watermark').click()
+  await expect(control(page, 'watermarkText')).toBeVisible()
+})

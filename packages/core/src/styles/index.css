@@ -4,6 +4,23 @@
  * The classes that the CSS reference of the docs lists are public: renaming or removing one is a breaking change.
  * The others hold the layout together and can change in any release.
  */
+
+/*
+ * How far each end of the tools fades, which a scroll-driven animation changes, so it needs a type.
+ * These are internal, not tokens: the animation overrides any value a page sets.
+ */
+@property --paperpic-tools-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --paperpic-tools-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
 @layer paperpic {
   .paperpic-host {
     display: block;
@@ -130,11 +147,63 @@
     grid-area: end;
   }
 
+  /* Scrolls sideways when the tools do not fit, such as on a narrow phone, once the buttons of a touch screen shrink */
   .paperpic-edit-tools {
     display: flex;
     grid-area: tools;
     gap: 0.125rem;
-    justify-content: space-around;
+    min-inline-size: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  /* Auto margins spread the tools like space-around, and drop to 0 when they overflow, so the first tool stays in reach */
+  .paperpic-edit-tools > * {
+    margin-inline: auto;
+  }
+
+  /* A fade at each end that hides more tools shows that the row scrolls. Without scroll-driven animations, it just scrolls */
+  @supports (animation-timeline: scroll()) {
+    .paperpic-edit-tools {
+      animation: paperpic-tools-fade linear both;
+      animation-timeline: scroll(self inline);
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--paperpic-tools-fade-start),
+        #000 calc(100% - var(--paperpic-tools-fade-end)),
+        transparent
+      );
+    }
+
+    .paperpic-edit-tools:dir(rtl) {
+      mask-image: linear-gradient(
+        to left,
+        transparent,
+        #000 var(--paperpic-tools-fade-start),
+        #000 calc(100% - var(--paperpic-tools-fade-end)),
+        transparent
+      );
+    }
+  }
+
+  /* A row that does not scroll has no timeline, so the animation does nothing and both ends stay at 0 */
+  @keyframes paperpic-tools-fade {
+    0% {
+      --paperpic-tools-fade-end: 1.5rem;
+    }
+
+    10% {
+      --paperpic-tools-fade-start: 1.5rem;
+    }
+
+    90% {
+      --paperpic-tools-fade-end: 1.5rem;
+    }
+
+    100% {
+      --paperpic-tools-fade-start: 1.5rem;
+    }
   }
 
   .paperpic-edit-history,
@@ -209,8 +278,15 @@
       text-align: start;
     }
 
-    .paperpic-edit-tools {
-      justify-content: center;
+    /* Centers the tools, and starts them at the edge when they overflow. Hidden tools rule out :first-child */
+    .paperpic-edit-tools > * {
+      margin-inline: 0;
+    }
+
+    .paperpic-edit-tools::before,
+    .paperpic-edit-tools::after {
+      margin-inline: auto;
+      content: '';
     }
 
     /* The hint, or the field of Watermark, already says which tool is open */
@@ -769,6 +845,19 @@
     .paperpic-edit-tool,
     .paperpic-edit-confirmation {
       grid-auto-rows: minmax(2.75rem, auto);
+    }
+
+    /* The tools shrink to the size they have with a mouse before their row scrolls, so a phone shows every one */
+    .paperpic-edit-tools > .paperpic-button {
+      flex: 0 1 2.75rem;
+      min-inline-size: 2.25rem;
+    }
+
+    /* Every tool fits on one row with the larger buttons too */
+    @container (width >= 38rem) {
+      .paperpic-edit-bar {
+        inline-size: min(100% - 1rem, 40rem);
+      }
     }
 
     .paperpic-ruler {
