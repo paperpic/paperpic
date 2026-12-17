@@ -713,15 +713,16 @@ export class PaperPic {
     const operation = this.session
       ? this.session.handle.confirm()
       : this.draftEdit()
-    this.closeTool()
-    if (operation) {
-      this.addOperation(operation)
-    }
-    else {
-      this.updatePreview()
-      this.refresh()
-      this.emit('change', this.getState())
-    }
+    this.closeTool(() => {
+      if (operation) {
+        this.addOperation(operation)
+      }
+      else {
+        this.updatePreview()
+        this.refresh()
+        this.emit('change', this.getState())
+      }
+    })
   }
 
   /** Closes the open tool without adding anything to the edits. */
@@ -1216,7 +1217,11 @@ export class PaperPic {
     return null
   }
 
-  private closeTool(): void {
+  /**
+   * Closes the open tool, and runs `settle` before the focus goes back to its button. A page that reacts to the focus,
+   * such as by applying, then finds the edit already in place.
+   */
+  private closeTool(settle?: () => void): void {
     const id = this.openToolId()
     if (!id) {
       return
@@ -1230,6 +1235,7 @@ export class PaperPic {
     this.draft = null
     this.paperSize = 'auto'
     this.editBar.setActiveTool(null)
+    settle?.()
     if (hadFocus && this.options.toolbar) {
       this.editBar.focus(id)
     }

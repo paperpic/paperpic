@@ -2451,6 +2451,18 @@ describe('editing', () => {
       expect(pic.getState().watermark.text).toBe('')
     })
 
+    it('keeps the text before the focus leaves the field, so a page that applies on focus gets it', async () => {
+      pic.rotate()
+      watermark().click()
+      field().focus()
+      type('Copy')
+      container.addEventListener('focusin', () => pic.apply(), { once: true })
+      press('Enter', {}, field())
+      await flush()
+      await finishLoading()
+      expect(mocks.exportImage).toHaveBeenCalledWith(expect.objectContaining({ watermark: 'Copy' }))
+    })
+
     it('does nothing from code while Apply runs', async () => {
       pic.rotate()
       const applying = pic.apply()
