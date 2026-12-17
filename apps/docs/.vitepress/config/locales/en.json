@@ -36,6 +36,7 @@
     "guide/tools/adjust": "Adjust",
     "guide/tools/clean-up": "Clean up",
     "guide/tools/redact": "Redact",
+    "guide/tools/watermark": "Watermark",
     "guide/styling": "Styling",
     "guide/labels": "Translating the interface",
     "guide/accessibility": "Accessibility",

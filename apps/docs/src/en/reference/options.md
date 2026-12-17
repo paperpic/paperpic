@@ -74,6 +74,7 @@ The tools the edit bar offers. They keep the order of this table, whatever the o
 | `'adjust'`      | Adjust, for brightness and contrast |
 | `'finish'`      | Clean up                            |
 | `'redact'`      | Redact                              |
+| `'watermark'`   | Watermark                           |
 
 ### `wheelZoom`
 
@@ -126,6 +127,7 @@ Each key names an icon, and some icons appear on two buttons:
 | `rotateLeft`     | Rotate left, in the toolbar of a read-only viewer  |
 | `rotateRight`    | Rotate right, in the toolbar of a read-only viewer |
 | `undo`           | Undo                                               |
+| `watermark`      | Watermark                                          |
 | `zoomIn`         | Zoom in                                            |
 | `zoomOut`        | Zoom out                                           |
 
@@ -169,3 +171,10 @@ The real proportions of the document, as width divided by height, such as `210 /
 - **Default:** `0.25`
 
 How much gray black and white keeps at the edges of the letters, which makes them easier to read. Use `0` for strict black and white, which gives smaller files but breaks thin strokes.
+
+### `watermark`
+
+- **Type:** `string`, up to 100 characters
+- **Default:** none
+
+The text that [Watermark](../guide/tools/watermark#propose) proposes, such as what a copy is for. Watermark opens with it while the image has no watermark, and the user can keep it, change it or remove it. It adds no watermark by itself: [`setWatermark()`](./methods#setwatermark) adds one from code.

@@ -123,6 +123,7 @@ Vue と React では、ビューアーはコンポーネントがマウントさ
 | `redaction`   | `{ color }`                                  | 「塗りつぶし」の色。[`RedactColor`](./types#redactcolor) で、開いている間はパネルの色、それ以外は次の領域の色です                                                                         |
 | `rotation`    | [`Rotation`](./types#rotation)               | `image` に対する表示中の画像の回転角度（時計回り、度単位）                                                                                                                                |
 | `status`      | `'empty' \| 'loading' \| 'ready' \| 'error'` | `src` がなければ `'empty'`、読み込み中は `'loading'`、表示されると `'ready'`、読み込めなければ `'error'`                                                                                  |
+| `watermark`   | `{ text }`                                   | 透かしが画像に繰り返す文字。透かしがなければ空文字列です。「透かし」が開いている間は入力欄の文字です                                                                                      |
 | `zoom`        | `number`                                     | 画像の 1 ピクセルあたりの画面のピクセル数                                                                                                                                                 |
 
 `rotation` が 90 か 270 のとき、表示中の画像と適用の結果は、`image` の幅と高さが入れ替わります。[`maxOutputSize`](./options#maxoutputsize) で結果が小さくなることもあります。

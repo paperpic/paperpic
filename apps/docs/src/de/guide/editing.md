@@ -15,7 +15,7 @@ Das Foto eines Dokuments braucht meist ein paar Korrekturen, bevor es sich lohnt
 
 Nichts verändert das Bild vor dem Übernehmen. Bis dahin sind die Änderungen eine Liste, die der Viewer als Vorschau zeigt.
 
-In einem schmalen Viewer hat die Bearbeitungsleiste zwei Zeilen: oben die Werkzeuge oder das Bedienfeld des offenen Werkzeugs, unten links Abbrechen und rechts Übernehmen oder Fertig. Ab 38rem Breite passt alles in eine Zeile. In beiden Fällen behält die Leiste ihre Höhe, wenn sich ein Werkzeug öffnet, sodass das Bild an seinem Platz bleibt. Ein Punkt markiert Anpassen und Bereinigen, solange ihre Einstellung gilt.
+In einem schmalen Viewer hat die Bearbeitungsleiste zwei Zeilen: oben die Werkzeuge oder das Bedienfeld des offenen Werkzeugs, unten links Abbrechen und rechts Übernehmen oder Fertig. Ab 38rem Breite passt alles in eine Zeile. In beiden Fällen behält die Leiste ihre Höhe, wenn sich ein Werkzeug öffnet, sodass das Bild an seinem Platz bleibt. Ein Punkt markiert Anpassen, Bereinigen und Wasserzeichen, solange ihre Einstellung gilt.
 
 ## Werkzeuge
 
@@ -28,6 +28,7 @@ In einem schmalen Viewer hat die Bearbeitungsleiste zwei Zeilen: oben die Werkze
 | [Anpassen](./tools/adjust)                   | Ändert Helligkeit und Kontrast                                   | `adjust`      |
 | [Bereinigen](./tools/clean-up)               | Macht das Dokument grau oder zu klarem Schwarzweiß ohne Schatten | `finish`      |
 | [Abdecken](./tools/redact)                   | Überdeckt einen Bereich mit deckendem Schwarz oder Weiß          | `redact`      |
+| [Wasserzeichen](./tools/watermark)           | Wiederholt eine Textzeile über das ganze Bild                    | `watermark`   |
 
 Die Option [`tools`](../reference/options#tools) wählt aus, welche die Bearbeitungsleiste anbietet:
 
@@ -71,9 +72,9 @@ export function Receipt() {
 
 :::
 
-Zuschneiden, Begradigen, Abdecken, Anpassen und Bereinigen öffnen ein Bedienfeld anstelle der Werkzeuge. Solange eines davon offen ist, sind die anderen Werkzeuge, Rückgängig, Wiederholen und Übernehmen gesperrt. Mit Fertig oder `Enter` kommt das, was im Werkzeug gewählt ist, zu den Änderungen hinzu, mit Dieses Werkzeug abbrechen oder `Esc` wird es verworfen.
+Zuschneiden, Begradigen, Abdecken, Anpassen, Bereinigen und Wasserzeichen öffnen ein Bedienfeld anstelle der Werkzeuge. Solange eines davon offen ist, sind die anderen Werkzeuge, Rückgängig, Wiederholen und Übernehmen gesperrt. Mit Fertig oder `Enter` kommt das, was im Werkzeug gewählt ist, zu den Änderungen hinzu, mit Dieses Werkzeug abbrechen oder `Esc` wird es verworfen.
 
-In einem Bedienfeld sieht das Bild so aus, wie das Ergebnis wird, mit Bereinigen. Begradigen ist die Ausnahme: Es zeigt das Foto ohne Schwarzweiß, damit die Ränder des Papiers sichtbar bleiben.
+In einem Bedienfeld sieht das Bild so aus, wie das Ergebnis wird, mit Bereinigen und Wasserzeichen. Zuschneiden und Begradigen zeigen es ohne das Wasserzeichen, das über dem Bild, das sie hinterlassen, neu angeordnet wird, und Begradigen zeigt das Foto außerdem ohne Schwarzweiß, damit die Ränder des Papiers sichtbar bleiben.
 
 ## Vorschau und Übernehmen {#apply}
 

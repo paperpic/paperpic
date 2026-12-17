@@ -15,7 +15,7 @@ A photo of a document usually needs a few fixes before it is worth keeping. The 
 
 Nothing changes the image until Apply. Before that, the edits are a list that the viewer previews.
 
-In a narrow viewer, the edit bar has two rows: the tools, or the panel of the open tool, above, and below, Cancel at the left and Apply, or Done, at the right. From 38rem wide, everything fits on one row. Either way, the bar keeps its height when a tool opens, so the image keeps its place. A dot marks Adjust and Clean up while their setting is in effect.
+In a narrow viewer, the edit bar has two rows: the tools, or the panel of the open tool, above, and below, Cancel at the left and Apply, or Done, at the right. From 38rem wide, everything fits on one row. Either way, the bar keeps its height when a tool opens, so the image keeps its place. A dot marks Adjust, Clean up and Watermark while their setting is in effect.
 
 ## Tools
 
@@ -28,6 +28,7 @@ In a narrow viewer, the edit bar has two rows: the tools, or the panel of the op
 | [Adjust](./tools/adjust)               | Changes the brightness and the contrast                                | `adjust`      |
 | [Clean up](./tools/clean-up)           | Turns the document gray, or into crisp black and white without shadows | `finish`      |
 | [Redact](./tools/redact)               | Covers an area with solid black or white                               | `redact`      |
+| [Watermark](./tools/watermark)         | Repeats a line of text over the whole image                            | `watermark`   |
 
 The [`tools`](../reference/options#tools) option chooses which ones the edit bar offers:
 
@@ -71,9 +72,9 @@ export function Receipt() {
 
 :::
 
-Crop, Straighten, Redact, Adjust and Clean up open a panel in place of the tools. While one of them is open, the other tools, Undo, Redo and Apply wait. Done, or `Enter`, adds what the tool chose to the edits, and Cancel this tool, or `Esc`, discards it.
+Crop, Straighten, Redact, Adjust, Clean up and Watermark open a panel in place of the tools. While one of them is open, the other tools, Undo, Redo and Apply wait. Done, or `Enter`, adds what the tool chose to the edits, and Cancel this tool, or `Esc`, discards it.
 
-Inside a panel, the image looks as the result will, Clean up included. Straighten is the exception: it shows the photo without black and white, so the edges of the paper stay visible.
+Inside a panel, the image looks as the result will, Clean up and the watermark included. Crop and Straighten show it without the watermark, which is laid out again over the image they leave, and Straighten also shows the photo without black and white, so the edges of the paper stay visible.
 
 ## Preview and Apply {#apply}
 

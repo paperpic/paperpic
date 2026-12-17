@@ -277,8 +277,8 @@ La raíz, `.paperpic`, también lleva su estado en [`data-paperpic-status`, `dat
 La interfaz se adapta sola a su contenedor:
 
 - La barra de herramientas está a la derecha y tiene scroll cuando el visor es demasiado bajo para sus botones. Se oculta durante la edición.
-- La barra de edición es una tarjeta abajo con dos filas de altura fija, o una fila en un visor de al menos 38rem de ancho, así que la imagen no se mueve al abrir una herramienta.
-- En pantallas táctiles, los botones y los tiradores miden al menos 44 píxeles.
+- La barra de edición es una tarjeta abajo con dos filas de altura fija, o una fila en un visor de al menos 38rem de ancho, así que la imagen no se mueve al abrir una herramienta. Si las herramientas no caben, como en un móvil estrecho, su fila tiene scroll horizontal, y un difuminado en el borde indica que hay más.
+- En pantallas táctiles, los botones y los tiradores miden al menos 44 píxeles. En una pantalla estrecha, las herramientas de la barra de edición se estrechan hasta 36 píxeles de ancho antes de que su fila tenga scroll.
 
 ## Tus propios controles
 

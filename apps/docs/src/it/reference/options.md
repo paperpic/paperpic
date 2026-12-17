@@ -74,6 +74,7 @@ Gli strumenti che offre la barra di modifica. Mantengono l’ordine di questa ta
 | `'adjust'`      | Regola, per la luminosità e il contrasto |
 | `'finish'`      | Pulisci                                  |
 | `'redact'`      | Copri                                    |
+| `'watermark'`   | Filigrana                                |
 
 ### `wheelZoom`
 
@@ -126,6 +127,7 @@ Ogni chiave indica un’icona, e alcune icone compaiono su due pulsanti:
 | `rotateLeft`     | Ruota a sinistra, nella barra degli strumenti di un visualizzatore di sola lettura |
 | `rotateRight`    | Ruota a destra, nella barra degli strumenti di un visualizzatore di sola lettura   |
 | `undo`           | Annulla l’ultima azione                                                            |
+| `watermark`      | Filigrana                                                                          |
 | `zoomIn`         | Ingrandisci                                                                        |
 | `zoomOut`        | Riduci                                                                             |
 
@@ -169,3 +171,10 @@ Le proporzioni reali del documento, come larghezza divisa per altezza, ad esempi
 - **Valore predefinito:** `0.25`
 
 Quanto grigio conserva il bianco e nero ai bordi delle lettere, il che le rende più facili da leggere. Usa `0` per un bianco e nero rigoroso, che dà file più piccoli ma spezza i tratti sottili.
+
+### `watermark`
+
+- **Tipo:** `string`, fino a 100 caratteri
+- **Valore predefinito:** nessuno
+
+Il testo che propone [Filigrana](../guide/tools/watermark#propose), come lo scopo di una copia. Filigrana si apre con esso finché l’immagine non ha una filigrana, e l’utente può conservarlo, cambiarlo o toglierlo. Da sola non aggiunge nessuna filigrana: [`setWatermark()`](./methods#setwatermark) ne aggiunge una dal codice.

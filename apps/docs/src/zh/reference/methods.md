@@ -195,7 +195,7 @@ function flip(): void
 function openTool(id: ToolId): void
 ```
 
-打开带面板的工具：裁剪（`'crop'`）、矫正（`'perspective'`）、调整（`'adjust'`）或清理（`'finish'`）。当效果为原图时，清理在打开时会选择黑白。工具会一直打开，直到 [`confirmTool()`](#confirmtool) 或 [`cancelTool()`](#canceltool)。在此期间，不能开始其他修改，撤销、重做和应用也都不起作用。在编辑模式之外、有其他工具打开时、黑白模式下的调整，以及预览准备期间的裁剪和矫正，什么也不做。矫正在打开时会寻找文档，[找到后](../guide/tools/straighten#finding-the-document)把四个角放到文档上。
+打开带面板的工具：裁剪（`'crop'`）、矫正（`'perspective'`）、调整（`'adjust'`）、清理（`'finish'`）或水印（`'watermark'`）。当效果为原图时，清理在打开时会选择黑白。图片还没有水印时，水印会预设 [`watermark`](./options#watermark) 选项的文字。工具会一直打开，直到 [`confirmTool()`](#confirmtool) 或 [`cancelTool()`](#canceltool)。在此期间，不能开始其他修改，撤销、重做和应用也都不起作用。在编辑模式之外、有其他工具打开时、黑白模式下的调整，以及预览准备期间的裁剪和矫正，什么也不做。矫正在打开时会寻找文档，[找到后](../guide/tools/straighten#finding-the-document)把四个角放到文档上。
 
 “遮盖”（`'redact'`）也像“裁剪”一样带着角点打开。
 
@@ -205,7 +205,7 @@ function openTool(id: ToolId): void
 function confirmTool(): void
 ```
 
-关闭打开的工具，并把其中的选择加入修改，与 `Enter` 相同：裁剪或矫正的选区，或者调整或清理的设置，作为一项修改。在“矫正”中，查看器找到文档或某个角被移动之前，它不做任何事，[状态](./state)的 `canConfirm` 会说明何时可以。
+关闭打开的工具，并把其中的选择加入修改，与 `Enter` 相同：裁剪或矫正的选区，或者调整、清理或水印的设置，作为一项修改。在“矫正”中，查看器找到文档或某个角被移动之前，它不做任何事，[状态](./state)的 `canConfirm` 会说明何时可以。
 
 ### `cancelTool()`
 
@@ -254,6 +254,16 @@ function setRedaction(setting: { color?: RedactColor }): void
 选择[遮盖](../guide/tools/redact)使用的颜色：默认的 `'black'` 或 `'white'`。“遮盖”打开时，它会改变显示中的区域，[`confirmTool()`](#confirmtool) 会保留它。否则它是下一个区域的颜色。在任何模式下都有效。
 
 如果 `color` 不是 [`RedactColor`](./types#redactcolor)，会抛出 `RangeError`。
+
+### `setWatermark()`
+
+```ts
+function setWatermark(setting: { text?: string }): void
+```
+
+设置[水印](../guide/tools/watermark)在整张图片上重复的文字，传入空文字则去掉水印。文字两端的空格不计，换行会变成空格。水印总是盖在其他修改的结果之上。“水印”打开时，它会改变输入框中的文字，[`confirmTool()`](#confirmtool) 会把它保留为一项修改。否则它会添加一项修改，除非这段文字已经生效。在编辑模式之外、有其他工具打开时或正在应用时，它什么也不做。使用 [`keepHistory: false`](./options#keephistory) 应用之后，水印已成为图片的一部分，空文字不能再去掉它。
+
+如果 `text` 不是字符串，或超过 100 个字符，会抛出 `RangeError`。
 
 ### `undo()`
 

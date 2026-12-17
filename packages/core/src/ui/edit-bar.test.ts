@@ -20,6 +20,7 @@ const state: EditBarState = {
   hint: null,
   paper: { size: 'auto' },
   redaction: { color: 'black' },
+  watermark: { text: '' },
 }
 
 const tool = (id: string) => TOOLS.find(candidate => candidate.id === id)!
@@ -51,6 +52,7 @@ describe('editBar', () => {
       setFinish: vi.fn(),
       setPaper: vi.fn(),
       setRedaction: vi.fn(),
+      setWatermark: vi.fn(),
       undo: vi.fn(),
       zoomIn: vi.fn(),
       zoomOut: vi.fn(),
@@ -171,8 +173,15 @@ describe('editBar', () => {
     })
     expect(dot('finish').hidden).toBe(false)
 
+    bar.update({
+      ...state,
+      watermark: { text: 'Only for the lease' },
+    })
+    expect(dot('watermark').hidden).toBe(false)
+
     bar.update(state)
     expect(button('adjust').hasAttribute('aria-describedby')).toBe(false)
+    expect(dot('watermark').hidden).toBe(true)
     expect(button('crop').querySelector('.paperpic-edit-dot')).toBeNull()
   })
 
@@ -359,8 +368,92 @@ describe('editBar', () => {
 
     it('moves the focus to the ruler of the open tool', () => {
       bar.setActiveTool(tool('adjust'))
-      bar.focusRuler()
+      bar.focusPanel()
       expect(document.activeElement).toBe(shownRuler())
+    })
+
+    describe('of Watermark', () => {
+      const field = () => control('watermarkText') as HTMLInputElement
+
+      beforeEach(() => {
+        bar.setActiveTool(tool('watermark'))
+        bar.update({
+          ...state,
+          watermark: { text: 'Only for the lease' },
+        })
+      })
+
+      it('shows a named field with the text, and the name of the tool', () => {
+        expect(field().hidden).toBe(false)
+        expect(field().type).toBe('text')
+        expect(field().value).toBe('Only for the lease')
+        expect(field().getAttribute('aria-label')).toBe(DEFAULT_LABELS.watermarkText)
+        expect(field().placeholder).toBe(DEFAULT_LABELS.watermarkHint)
+        // The text sets its own direction, as the watermark does
+        expect(field().dir).toBe('auto')
+        expect(field().maxLength).toBe(100)
+        expect(part('paperpic-edit-title').hidden).toBe(false)
+        expect(part('paperpic-edit-title').textContent).toBe(DEFAULT_LABELS.watermark)
+        expect(part('paperpic-edit-corners').hidden).toBe(true)
+        expect(ruler('brightness').hidden).toBe(true)
+
+        bar.setActiveTool(tool('adjust'))
+        expect(field().hidden).toBe(true)
+      })
+
+      it('reports each change of the text', () => {
+        field().value = 'Only for the bank'
+        field().dispatchEvent(new Event('input'))
+        expect(commands.setWatermark).toHaveBeenCalledWith('Only for the bank')
+      })
+
+      it('keeps what the user types, and only takes a text from elsewhere', () => {
+        field().value = 'Only for '
+        field().setSelectionRange(4, 4)
+        bar.update({
+          ...state,
+          watermark: { text: 'Only for ' },
+        })
+        expect(field().selectionStart).toBe(4)
+
+        bar.update({
+          ...state,
+          watermark: { text: 'Copy' },
+        })
+        expect(field().value).toBe('Copy')
+      })
+
+      it('takes the focus with its text selected, so typing replaces it', () => {
+        bar.focusPanel()
+        expect(document.activeElement).toBe(field())
+        expect([field().selectionStart, field().selectionEnd]).toEqual([0, 'Only for the lease'.length])
+      })
+
+      it('keeps the keys of the viewer for the text, except Enter and Esc', () => {
+        const viewer = vi.fn()
+        bar.element.addEventListener('keydown', viewer)
+        const press = (init: KeyboardEventInit) => field().dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, ...init }))
+        for (const key of ['+', '0', 'ArrowLeft', 'z']) {
+          press({ key, ctrlKey: key === 'z' })
+        }
+        expect(viewer).not.toHaveBeenCalled()
+
+        // Enter that ends a composition, such as of Japanese text, is part of the typing
+        press({ key: 'Enter', isComposing: true })
+        expect(viewer).not.toHaveBeenCalled()
+        // Safari reports that Enter as not composing, with the key code of a composition
+        press({ key: 'Enter', keyCode: 229 })
+        expect(viewer).not.toHaveBeenCalled()
+
+        press({ key: 'Enter' })
+        press({ key: 'Escape' })
+        expect(viewer).toHaveBeenCalledTimes(2)
+      })
+
+      it('is disabled while busy', () => {
+        bar.update({ ...state, busy: true })
+        expect(field().disabled).toBe(true)
+      })
     })
 
     it('moves the focus to the chosen finish while the ruler of Clean up is still', () => {
@@ -369,7 +462,7 @@ describe('editBar', () => {
         ...state,
         finish: { mode: 'gray', sensitivity: 0.5 },
       })
-      bar.focusRuler()
+      bar.focusPanel()
       expect(document.activeElement).toBe(option('finishGray'))
     })
   })

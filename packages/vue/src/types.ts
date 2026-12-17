@@ -59,6 +59,11 @@ export interface PaperPicProps {
   toolbar?: boolean
   /** Which tools the edit bar offers. By default, all of them. It only chooses the buttons: the methods work with every tool. */
   tools?: readonly ToolId[]
+  /**
+   * The text that Watermark proposes, such as what a copy is for, up to 100 characters. Watermark opens with it when
+   * the image has no watermark yet, and the user can keep it, change it or remove it. It adds no watermark by itself.
+   */
+  watermark?: string
   /** Whether the wheel zooms. Turn it off when the viewer sits in a long page. */
   wheelZoom?: boolean
 }

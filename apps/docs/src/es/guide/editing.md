@@ -15,7 +15,7 @@ La foto de un documento suele necesitar unos cuantos arreglos antes de merecer l
 
 La imagen no cambia hasta que el usuario pulsa Aplicar. Hasta entonces, los cambios son solo una lista, y el visor muestra una vista previa de ellos.
 
-En un visor estrecho, la barra de edición tiene dos filas: arriba, las herramientas o el panel de la herramienta abierta, y abajo, Cancelar a la izquierda y Aplicar, o Aceptar, a la derecha. Desde 38rem de ancho, todo cabe en una fila. En los dos casos, la barra mantiene su altura al abrir una herramienta, así que la imagen no se mueve. Un punto marca Ajustar y Limpiar mientras su valor está en uso.
+En un visor estrecho, la barra de edición tiene dos filas: arriba, las herramientas o el panel de la herramienta abierta, y abajo, Cancelar a la izquierda y Aplicar, o Aceptar, a la derecha. Desde 38rem de ancho, todo cabe en una fila. En los dos casos, la barra mantiene su altura al abrir una herramienta, así que la imagen no se mueve. Un punto marca Ajustar, Limpiar y Marca de agua mientras su valor está en uso.
 
 ## Herramientas
 
@@ -28,6 +28,7 @@ En un visor estrecho, la barra de edición tiene dos filas: arriba, las herramie
 | [Ajustar](./tools/adjust)                       | Cambia el brillo y el contraste                                           | `adjust`      |
 | [Limpiar](./tools/clean-up)                     | Convierte el documento en gris, o en un blanco y negro nítido sin sombras | `finish`      |
 | [Tapar](./tools/redact)                         | Cubre una zona con negro o blanco sólidos                                 | `redact`      |
+| [Marca de agua](./tools/watermark)              | Repite una línea de texto sobre toda la imagen                            | `watermark`   |
 
 La opción [`tools`](../reference/options#tools) elige cuáles ofrece la barra de edición:
 
@@ -71,9 +72,9 @@ export function Receipt() {
 
 :::
 
-Recortar, Enderezar, Tapar, Ajustar y Limpiar abren un panel en lugar de las herramientas. Mientras una de ellas está abierta, las demás herramientas, Deshacer, Rehacer y Aplicar quedan desactivados. Aceptar, o `Enter`, añade a los cambios lo elegido en la herramienta, y Cancelar esta herramienta, o `Esc`, lo descarta.
+Recortar, Enderezar, Tapar, Ajustar, Limpiar y Marca de agua abren un panel en lugar de las herramientas. Mientras una de ellas está abierta, las demás herramientas, Deshacer, Rehacer y Aplicar quedan desactivados. Aceptar, o `Enter`, añade a los cambios lo elegido en la herramienta, y Cancelar esta herramienta, o `Esc`, lo descarta.
 
-Dentro de un panel, la imagen se ve como quedará el resultado, con Limpiar incluida. Enderezar es la excepción: muestra la foto sin blanco y negro, para que los bordes del papel se sigan viendo.
+Dentro de un panel, la imagen se ve como quedará el resultado, con Limpiar y la marca de agua incluidas. Recortar y Enderezar la muestran sin la marca de agua, que se vuelve a colocar sobre la imagen que dejan, y Enderezar muestra además la foto sin blanco y negro, para que los bordes del papel se sigan viendo.
 
 ## Vista previa y resultado {#apply}
 

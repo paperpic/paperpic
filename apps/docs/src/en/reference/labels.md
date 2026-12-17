@@ -89,6 +89,9 @@ Five labels are functions, because their text includes a value. A function is ne
 | `toolbar`           | Image controls                                                   | The name of the toolbar, for screen readers                                                                   |
 | `undo`              | Undo                                                             | The Undo button                                                                                               |
 | `viewer`            | Image viewer                                                     | The name of the area that shows the image, for screen readers                                                 |
+| `watermark`         | Watermark                                                        | The Watermark button                                                                                          |
+| `watermarkHint`     | What is this copy for?                                           | Shown in the empty field of Watermark, as an example of what to write                                         |
+| `watermarkText`     | Watermark text                                                   | The name of the field of Watermark, for screen readers                                                        |
 | `zoomIn`            | Zoom in                                                          | The zoom in button, in the toolbar and in the panels of Crop and Straighten                                   |
 | `zoomLevel`         | Zoom 150%                                                        | Function of the percent, announced after zooming from the toolbar or the keyboard                             |
 | `zoomOut`           | Zoom out                                                         | The zoom out button, in the toolbar and in the panels of Crop and Straighten                                  |

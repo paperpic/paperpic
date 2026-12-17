@@ -74,6 +74,7 @@ As ferramentas que a barra de edição oferece. Elas mantêm a ordem desta tabel
 | `'adjust'`      | Ajustar, para o brilho e o contraste |
 | `'finish'`      | Limpar                               |
 | `'redact'`      | Ocultar                              |
+| `'watermark'`   | Marca d’água                         |
 
 ### `wheelZoom`
 
@@ -126,6 +127,7 @@ Cada chave nomeia um ícone, e alguns ícones aparecem em dois botões:
 | `rotateLeft`     | Girar para a esquerda, na barra de ferramentas de um visualizador somente leitura |
 | `rotateRight`    | Girar para a direita, na barra de ferramentas de um visualizador somente leitura  |
 | `undo`           | Desfazer                                                                          |
+| `watermark`      | Marca d’água                                                                      |
 | `zoomIn`         | Ampliar                                                                           |
 | `zoomOut`        | Reduzir                                                                           |
 
@@ -169,3 +171,10 @@ As proporções reais do documento, como largura dividida pela altura, por exemp
 - **Padrão:** `0.25`
 
 Quanto cinza o preto e branco mantém nas bordas das letras, o que as deixa mais fáceis de ler. Use `0` para um preto e branco estrito, que gera arquivos menores mas quebra traços finos.
+
+### `watermark`
+
+- **Tipo:** `string`, de até 100 caracteres
+- **Padrão:** nenhum
+
+O texto que [Marca d’água](../guide/tools/watermark#propose) propõe, como a finalidade de uma cópia. Marca d’água abre com ele enquanto a imagem não tem marca d’água, e o usuário pode mantê-lo, mudá-lo ou removê-lo. Por si só, não adiciona nenhuma marca d’água: [`setWatermark()`](./methods#setwatermark) adiciona uma pelo código.

@@ -28,6 +28,7 @@ export const sidebar = [
       'guide/tools/adjust',
       'guide/tools/clean-up',
       'guide/tools/redact',
+      'guide/tools/watermark',
     ],
   },
   {

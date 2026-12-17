@@ -74,6 +74,7 @@ pic.setOptions({ editable: false })
 | `'adjust'`      | 調整（明るさとコントラスト） |
 | `'finish'`      | クリーンアップ               |
 | `'redact'`      | 塗りつぶし                   |
+| `'watermark'`   | 透かし                       |
 
 ### `wheelZoom`
 
@@ -126,6 +127,7 @@ pic.setOptions({ editable: false })
 | `rotateLeft`     | 読み取り専用のビューアーのツールバーにある左に回転 |
 | `rotateRight`    | 読み取り専用のビューアーのツールバーにある右に回転 |
 | `undo`           | 元に戻す                                           |
+| `watermark`      | 透かし                                             |
 | `zoomIn`         | 拡大                                               |
 | `zoomOut`        | 縮小                                               |
 
@@ -169,3 +171,10 @@ pic.setOptions({ editable: false })
 - **デフォルト:** `0.25`
 
 白黒が文字の輪郭に残すグレーの量です。グレーが残ると文字が読みやすくなります。`0` にすると厳密な白黒になり、ファイルは小さくなりますが細い線が途切れます。
+
+### `watermark`
+
+- **型:** `string`（100 文字以内）
+- **デフォルト:** なし
+
+[透かし](../guide/tools/watermark#propose)が提案する文字です。コピーの用途などを指定します。画像に透かしがない間、「透かし」はこの文字で開き、ユーザーはそのまま使うことも、変えることも、消すこともできます。このオプションだけでは透かしは入りません。コードから入れるには [`setWatermark()`](./methods#setwatermark) を使います。

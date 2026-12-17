@@ -66,13 +66,13 @@ AI tools can draft this file. The maintainer's Claude Code setup, for instance, 
 
 ### Choosing the bump
 
-| Bump    | When                                            | Example       |
-| ------- | ----------------------------------------------- | ------------- |
-| `patch` | Bug fixes and internal changes users cannot see | 0.1.0 → 0.1.1 |
-| `minor` | New features that do not break existing code    | 0.1.0 → 0.2.0 |
-| `major` | Changes that force users to change their code   | 0.1.0 → 1.0.0 |
+| Bump    | When                                                                                 | Example       |
+| ------- | ------------------------------------------------------------------------------------ | ------------- |
+| `patch` | Bug fixes and internal changes users cannot see                                      | 0.1.0 → 0.1.1 |
+| `minor` | New features, and during the beta also changes that force users to change their code | 0.1.0 → 0.2.0 |
+| `major` | Changes that force users to change their code, from 1.0.0 on                         | 1.0.0 → 2.0.0 |
 
-The packages share one version: `.changeset/config.json` puts them in a `fixed` group, so a bump to any of them bumps them all. A `major` bump on a 0.x version releases 1.0.0, so use it deliberately.
+The packages share one version: `.changeset/config.json` puts them in a `fixed` group, so a bump to any of them bumps them all. They are in beta, at 0.x, until the maintainer decides to release 1.0.0. A `major` bump on a 0.x version would release it, so until then a change that breaks existing code takes `minor`, as semantic versioning allows before 1.0.0, and still needs its migration steps.
 
 ### Writing a good entry
 

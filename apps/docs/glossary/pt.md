@@ -52,6 +52,7 @@ Use these words in the Portuguese docs, so that each idea has one name on every 
 | type, of TypeScript                              | tipo                  |
 | view mode                                        | modo de visualização  |
 | viewer                                           | visualizador          |
+| watermark, the text over the image               | marca d’água          |
 | wrapper, such as `@paperpic/vue`                 | wrapper               |
 | zoom                                             | dar zoom              |
 

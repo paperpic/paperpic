@@ -78,6 +78,7 @@ import '@paperpic/react/style.css'
 | `paperpic-button-primary` | 적용, 그리고 각 도구의 완료                                                                                |
 | `paperpic-button-text`    | 변경 사항을 버리기 전 질문에 있는 버튼                                                                     |
 | `paperpic-edit-bar`       | 편집하는 동안 아래쪽에 나오는 카드 형태의 편집 바                                                          |
+| `paperpic-edit-field`     | ‘워터마크’의 문구 입력란                                                                                   |
 | `paperpic-editing`        | 편집 중인 루트                                                                                             |
 | `paperpic-handle`         | 자르기, 기울기 보정, 가리기의 핸들. 모서리 핸들 등                                                         |
 | `paperpic-host`           | Vue와 React 컴포넌트가 뷰어 바깥에 만드는 요소                                                             |
@@ -114,7 +115,7 @@ import '@paperpic/react/style.css'
 
 ## 컨트롤 {#controls}
 
-버튼, 눈금자, 핸들에는 각각 `data-paperpic-control`이 있으며, 그 [레이블](./labels)의 키가 들어 있습니다. 컨트롤 하나만 꾸밀 때 선택하세요.
+버튼, 눈금자, 입력란, 핸들에는 각각 `data-paperpic-control`이 있으며, 그 [레이블](./labels)의 키가 들어 있습니다. 컨트롤 하나만 꾸밀 때 선택하세요.
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -125,13 +126,14 @@ import '@paperpic/react/style.css'
 | 위치                        | 값                                                                                                                                  |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | 도구 모음                   | `edit`, `zoomIn`, `zoomOut`, `fitWidth`, `fitHeight`, `rotateLeft`, `rotateRight`, `download`                                       |
-| 편집 바                     | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `undo`, `redo`, `apply`                        |
+| 편집 바                     | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `watermark`, `undo`, `redo`, `apply`           |
 | 조정과 정리                 | `brightness`와 `contrast`(선택지와 그 눈금자), `finishOriginal`, `finishGray`, `finishMono`(마무리), `finishSensitivity`(그 눈금자) |
 | 각 도구                     | `cancelTool`, `confirm`                                                                                                             |
 | 자르기, 기울기 보정, 가리기 | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                     |
 | 자르기                      | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                    |
 | 기울기 보정                 | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                  |
 | 가리기                      | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                            |
+| 워터마크                    | `watermarkText`, 입력란                                                                                                             |
 | 버리기 전 질문              | `keepEditing`, `discard`                                                                                                            |
 
 `rotateLeft`는 동시에 보이지 않는 두 버튼을 가리킵니다. 화면 표시만 돌리는 읽기 전용 뷰어의 버튼과, 이미지 자체를 돌리는 편집 바의 버튼입니다. `zoomIn`과 `zoomOut`(도구 모음과 패널)도 마찬가지입니다. `brightness`와 `contrast`는 선택지와 그 눈금자를 가리키며, 둘이 함께 보입니다. 구분하려면 선택자에 `button`이나 `input`을 더하세요.

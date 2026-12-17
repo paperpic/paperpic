@@ -74,6 +74,7 @@ pic.setOptions({ editable: false })
 | `'adjust'`      | 조정 (밝기와 대비) |
 | `'finish'`      | 정리               |
 | `'redact'`      | 가리기             |
+| `'watermark'`   | 워터마크           |
 
 ### `wheelZoom`
 
@@ -126,6 +127,7 @@ pic.setOptions({ editable: false })
 | `rotateLeft`     | 읽기 전용 뷰어의 도구 모음에 있는 왼쪽으로 회전   |
 | `rotateRight`    | 읽기 전용 뷰어의 도구 모음에 있는 오른쪽으로 회전 |
 | `undo`           | 실행 취소                                         |
+| `watermark`      | 워터마크                                          |
 | `zoomIn`         | 확대                                              |
 | `zoomOut`        | 축소                                              |
 
@@ -169,3 +171,10 @@ pic.setOptions({ editable: false })
 - **기본값:** `0.25`
 
 흑백이 글자 가장자리에 남기는 회색의 양입니다. 회색이 남으면 글자를 읽기 쉬워집니다. `0`은 엄격한 흑백으로, 파일은 작아지지만 가는 획이 끊깁니다.
+
+### `watermark`
+
+- **타입:** `string`, 100자 이내
+- **기본값:** 없음
+
+[워터마크](../guide/tools/watermark#propose)가 제안하는 문구로, 사본의 용도 같은 것입니다. 이미지에 워터마크가 없는 동안 ‘워터마크’는 이 문구로 열리고, 사용자는 그대로 두거나, 고치거나, 지울 수 있습니다. 이 옵션만으로는 워터마크가 들어가지 않습니다. 코드에서 넣으려면 [`setWatermark()`](./methods#setwatermark)를 쓰세요.

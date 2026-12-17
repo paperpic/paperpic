@@ -89,6 +89,9 @@ Cinco rótulos são funções, porque o texto deles inclui um valor. Uma funçã
 | `toolbar`           | Image controls                                                   | O nome da barra de ferramentas, para leitores de tela                                                           |
 | `undo`              | Undo                                                             | O botão Desfazer                                                                                                |
 | `viewer`            | Image viewer                                                     | O nome da área que mostra a imagem, para leitores de tela                                                       |
+| `watermark`         | Watermark                                                        | O botão Marca d’água                                                                                            |
+| `watermarkHint`     | What is this copy for?                                           | Aparece no campo vazio de Marca d’água, como exemplo do que escrever                                            |
+| `watermarkText`     | Watermark text                                                   | O nome do campo de Marca d’água, para leitores de tela                                                          |
 | `zoomIn`            | Zoom in                                                          | O botão Ampliar, na barra de ferramentas e nos painéis de Recortar e Endireitar                                 |
 | `zoomLevel`         | Zoom 150%                                                        | Função da porcentagem, anunciada depois de um zoom pela barra de ferramentas ou pelo teclado                    |
 | `zoomOut`           | Zoom out                                                         | O botão Reduzir, na barra de ferramentas e nos painéis de Recortar e Endireitar                                 |

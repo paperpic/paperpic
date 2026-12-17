@@ -15,7 +15,7 @@ La photo d’un document a souvent besoin de quelques corrections avant de valoi
 
 Rien ne modifie l’image tant que l’utilisateur n’a pas appuyé sur Appliquer. Jusque-là, les changements sont une liste dont la visionneuse montre un aperçu.
 
-Dans une visionneuse étroite, la barre de modification a deux lignes : en haut, les outils ou le panneau de l’outil ouvert, et en bas, Annuler à gauche et Appliquer, ou Terminé, à droite. À partir de 38rem de large, tout tient sur une ligne. Dans les deux cas, la barre garde sa hauteur quand un outil s’ouvre, donc l’image garde sa place. Un point marque Ajuster et Nettoyer tant que leur réglage s’applique.
+Dans une visionneuse étroite, la barre de modification a deux lignes : en haut, les outils ou le panneau de l’outil ouvert, et en bas, Annuler à gauche et Appliquer, ou Terminé, à droite. À partir de 38rem de large, tout tient sur une ligne. Dans les deux cas, la barre garde sa hauteur quand un outil s’ouvre, donc l’image garde sa place. Un point marque Ajuster, Nettoyer et Filigrane tant que leur réglage s’applique.
 
 ## Outils
 
@@ -28,6 +28,7 @@ Dans une visionneuse étroite, la barre de modification a deux lignes : en haut,
 | [Ajuster](./tools/adjust)                   | Change la luminosité et le contraste                                | `adjust`      |
 | [Nettoyer](./tools/clean-up)                | Transforme le document en gris, ou en noir et blanc net sans ombres | `finish`      |
 | [Masquer](./tools/redact)                   | Recouvre une zone de noir ou de blanc opaque                        | `redact`      |
+| [Filigrane](./tools/watermark)              | Répète une ligne de texte sur toute l’image                         | `watermark`   |
 
 L’option [`tools`](../reference/options#tools) choisit ceux que propose la barre de modification :
 
@@ -71,9 +72,9 @@ export function Receipt() {
 
 :::
 
-Recadrer, Redresser, Masquer, Ajuster et Nettoyer ouvrent un panneau à la place des outils. Tant que l’un d’eux est ouvert, les autres outils, Annuler la dernière action, Rétablir et Appliquer sont désactivés. Terminé, ou `Entrée`, ajoute aux changements ce qui est choisi dans l’outil, et Annuler cet outil, ou `Échap`, l’abandonne.
+Recadrer, Redresser, Masquer, Ajuster, Nettoyer et Filigrane ouvrent un panneau à la place des outils. Tant que l’un d’eux est ouvert, les autres outils, Annuler la dernière action, Rétablir et Appliquer sont désactivés. Terminé, ou `Entrée`, ajoute aux changements ce qui est choisi dans l’outil, et Annuler cet outil, ou `Échap`, l’abandonne.
 
-Dans un panneau, l’image apparaît telle que sera le résultat, Nettoyer compris. Redresser fait exception : il montre la photo sans le noir et blanc, pour que les bords du papier restent visibles.
+Dans un panneau, l’image apparaît telle que sera le résultat, Nettoyer et le filigrane compris. Recadrer et Redresser la montrent sans le filigrane, qui est disposé de nouveau sur l’image qu’ils laissent, et Redresser montre en plus la photo sans le noir et blanc, pour que les bords du papier restent visibles.
 
 ## Aperçu et résultat {#apply}
 

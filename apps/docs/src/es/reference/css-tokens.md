@@ -78,6 +78,7 @@ Estas clases son públicas: sus nombres, y los elementos que marcan, se mantiene
 | `paperpic-button-primary` | Aplicar, y Aceptar en cada herramienta                                                                                    |
 | `paperpic-button-text`    | Los botones de la pregunta antes de descartar los cambios                                                                 |
 | `paperpic-edit-bar`       | La barra de edición, una tarjeta abajo durante la edición                                                                 |
+| `paperpic-edit-field`     | El campo de texto de Marca de agua                                                                                        |
 | `paperpic-editing`        | La raíz, durante la edición                                                                                               |
 | `paperpic-handle`         | Un tirador de Recortar, Enderezar o Tapar, como el de una esquina                                                         |
 | `paperpic-host`           | El elemento que los componentes de Vue y React crean alrededor del visor                                                  |
@@ -114,7 +115,7 @@ La raíz, `.paperpic`, lleva el estado del visor en atributos data, para que el 
 
 ## Controles {#controls}
 
-Cada botón, regla y tirador lleva `data-paperpic-control`, con la clave de su [texto de la interfaz](./labels). Selecciónalo para dar estilo a un solo control:
+Cada botón, regla, campo y tirador lleva `data-paperpic-control`, con la clave de su [texto de la interfaz](./labels). Selecciónalo para dar estilo a un solo control:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -125,13 +126,14 @@ Cada botón, regla y tirador lleva `data-paperpic-control`, con la clave de su [
 | Lugar                       | Valores                                                                                                                                            |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Barra de herramientas       | `edit`, `zoomIn`, `zoomOut`, `fitWidth`, `fitHeight`, `rotateLeft`, `rotateRight`, `download`                                                      |
-| Barra de edición            | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `undo`, `redo`, `apply`                                       |
+| Barra de edición            | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `watermark`, `undo`, `redo`, `apply`                          |
 | Ajustar y Limpiar           | `brightness` y `contrast`, las opciones y sus reglas, `finishOriginal`, `finishGray` y `finishMono`, los acabados, y `finishSensitivity`, su regla |
 | Cada herramienta            | `cancelTool`, `confirm`                                                                                                                            |
 | Recortar, Enderezar y Tapar | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                    |
 | Recortar                    | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                   |
 | Enderezar                   | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                 |
 | Tapar                       | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                           |
+| Marca de agua               | `watermarkText`, su campo                                                                                                                          |
 | Pregunta antes de descartar | `keepEditing`, `discard`                                                                                                                           |
 
 `rotateLeft` nombra dos botones que nunca se ven a la vez: el de un visor de solo lectura, que gira la vista, y el de la barra de edición, que gira la imagen. Lo mismo ocurre con `zoomIn` y `zoomOut`, en la barra de herramientas y en un panel. `brightness` y `contrast` nombran una opción y su regla, que se ven a la vez: añade `button` o `input` al selector para distinguirlas.

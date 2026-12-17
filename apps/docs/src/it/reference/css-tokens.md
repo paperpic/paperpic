@@ -78,6 +78,7 @@ Queste classi sono pubbliche: i loro nomi, e gli elementi che marcano, restano s
 | `paperpic-button-primary` | Applica, e Fatto in ogni strumento                                                                                                         |
 | `paperpic-button-text`    | I pulsanti della domanda prima di eliminare le modifiche                                                                                   |
 | `paperpic-edit-bar`       | La barra di modifica, una scheda in basso durante la modifica                                                                              |
+| `paperpic-edit-field`     | Il campo di testo di Filigrana                                                                                                             |
 | `paperpic-editing`        | La radice, durante la modifica                                                                                                             |
 | `paperpic-handle`         | Una maniglia di Ritaglia, Raddrizza o Copri, come quella di un angolo                                                                      |
 | `paperpic-host`           | L’elemento che i componenti Vue e React creano attorno al visualizzatore                                                                   |
@@ -114,7 +115,7 @@ La radice, `.paperpic`, porta lo stato del visualizzatore in attributi data, cos
 
 ## Controlli {#controls}
 
-Ogni pulsante, righello e maniglia porta `data-paperpic-control`, con la chiave della sua [etichetta](./labels). Selezionalo per dare stile a un solo controllo:
+Ogni pulsante, righello, campo e maniglia porta `data-paperpic-control`, con la chiave della sua [etichetta](./labels). Selezionalo per dare stile a un solo controllo:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -125,13 +126,14 @@ Ogni pulsante, righello e maniglia porta `data-paperpic-control`, con la chiave 
 | Posizione                   | Valori                                                                                                                                                     |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Barra degli strumenti       | `edit`, `zoomIn`, `zoomOut`, `fitWidth`, `fitHeight`, `rotateLeft`, `rotateRight`, `download`                                                              |
-| Barra di modifica           | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `undo`, `redo`, `apply`                                               |
+| Barra di modifica           | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `watermark`, `undo`, `redo`, `apply`                                  |
 | Regola e Pulisci            | `brightness` e `contrast`, le scelte e i loro righelli, `finishOriginal`, `finishGray` e `finishMono`, le finiture, e `finishSensitivity`, il suo righello |
 | Ogni strumento              | `cancelTool`, `confirm`                                                                                                                                    |
 | Ritaglia, Raddrizza e Copri | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                            |
 | Ritaglia                    | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                           |
 | Raddrizza                   | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                         |
 | Copri                       | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                                   |
+| Filigrana                   | `watermarkText`, il suo campo                                                                                                                              |
 | Domanda prima di eliminare  | `keepEditing`, `discard`                                                                                                                                   |
 
 `rotateLeft` indica due pulsanti che non si vedono mai insieme: quello di un visualizzatore di sola lettura, che ruota la vista, e quello della barra di modifica, che ruota l’immagine. Lo stesso vale per `zoomIn` e `zoomOut`, nella barra degli strumenti e in un pannello. `brightness` e `contrast` indicano una scelta e il suo righello, che si vedono insieme: aggiungi `button` o `input` al selettore per distinguerli.

@@ -195,7 +195,7 @@ Espelha a imagem da esquerda para a direita como ela aparece, então depois de u
 function openTool(id: ToolId): void
 ```
 
-Abre uma ferramenta com painel: Recortar (`'crop'`), Endireitar (`'perspective'`), Ajustar (`'adjust'`) ou Limpar (`'finish'`), que ao abrir escolhe preto e branco quando o acabamento é o original. A ferramenta fica aberta até [`confirmTool()`](#confirmtool) ou [`cancelTool()`](#canceltool). Enquanto isso, nenhuma outra alteração pode começar, e Desfazer, Refazer e Aplicar não fazem nada. Não faz nada fora do modo de edição, com outra ferramenta aberta, para Ajustar em preto e branco, nem para Recortar e Endireitar enquanto uma pré-visualização está a caminho. Endireitar procura o documento ao abrir, e posiciona os cantos sobre ele [se o encontrar](../guide/tools/straighten#finding-the-document).
+Abre uma ferramenta com painel: Recortar (`'crop'`), Endireitar (`'perspective'`), Ajustar (`'adjust'`), Limpar (`'finish'`), que ao abrir escolhe preto e branco quando o acabamento é o original, ou Marca d’água (`'watermark'`), que propõe a opção [`watermark`](./options#watermark) enquanto a imagem não tem marca d’água. A ferramenta fica aberta até [`confirmTool()`](#confirmtool) ou [`cancelTool()`](#canceltool). Enquanto isso, nenhuma outra alteração pode começar, e Desfazer, Refazer e Aplicar não fazem nada. Não faz nada fora do modo de edição, com outra ferramenta aberta, para Ajustar em preto e branco, nem para Recortar e Endireitar enquanto uma pré-visualização está a caminho. Endireitar procura o documento ao abrir, e posiciona os cantos sobre ele [se o encontrar](../guide/tools/straighten#finding-the-document).
 
 Ocultar (`'redact'`) também abre com cantos, como Recortar.
 
@@ -205,7 +205,7 @@ Ocultar (`'redact'`) também abre com cantos, como Recortar.
 function confirmTool(): void
 ```
 
-Fecha a ferramenta aberta e adiciona o que ela escolheu às alterações, como faz o `Enter`: a seleção de Recortar ou de Endireitar, ou os valores de Ajustar ou de Limpar, como uma única alteração. Em Endireitar não faz nada até que o visualizador encontre o documento ou um canto se mova, e o `canConfirm` do [estado](./state) diz quando pode.
+Fecha a ferramenta aberta e adiciona o que ela escolheu às alterações, como faz o `Enter`: a seleção de Recortar ou de Endireitar, ou os valores de Ajustar, de Limpar ou de Marca d’água, como uma única alteração. Em Endireitar não faz nada até que o visualizador encontre o documento ou um canto se mova, e o `canConfirm` do [estado](./state) diz quando pode.
 
 ### `cancelTool()`
 
@@ -254,6 +254,16 @@ function setRedaction(setting: { color?: RedactColor }): void
 Escolhe a cor com que [Ocultar](../guide/tools/redact) cobre: `'black'`, o padrão, ou `'white'`. Enquanto Ocultar está aberto, muda a área na tela, e [`confirmTool()`](#confirmtool) a mantém. Senão, é a cor da próxima área. Funciona em qualquer modo.
 
 Lança um `RangeError` se `color` não for uma [`RedactColor`](./types#redactcolor).
+
+### `setWatermark()`
+
+```ts
+function setWatermark(setting: { text?: string }): void
+```
+
+Define o texto que [Marca d’água](../guide/tools/watermark) repete sobre toda a imagem, ou remove a marca d’água com um texto vazio. Os espaços nas pontas do texto não contam, e uma quebra de linha vira um espaço. A marca d’água sempre cobre o resultado das outras alterações. Com a ferramenta Marca d’água aberta, muda o texto do seu campo, e [`confirmTool()`](#confirmtool) o mantém como uma única alteração. Senão, adiciona uma alteração, a menos que esse texto já esteja em uso. Não faz nada fora do modo de edição, com outra ferramenta aberta ou enquanto as alterações são aplicadas. Depois de aplicar com [`keepHistory: false`](./options#keephistory), a marca d’água faz parte da imagem, então um texto vazio não a remove mais.
+
+Lança um `RangeError` se `text` não for uma string ou se tiver mais de 100 caracteres.
 
 ### `undo()`
 

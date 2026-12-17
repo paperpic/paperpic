@@ -277,8 +277,8 @@ La radice, `.paperpic`, porta anche il suo stato in [`data-paperpic-status`, `da
 L’interfaccia si adatta da sola al suo contenitore:
 
 - La barra degli strumenti sta a destra e scorre quando il visualizzatore è troppo basso per i suoi pulsanti. Si nasconde durante la modifica.
-- La barra di modifica è una scheda in basso con due righe di altezza fissa, o una riga in un visualizzatore largo almeno 38rem, così l’immagine resta al suo posto quando si apre uno strumento.
-- Sugli schermi touch, i pulsanti e le maniglie misurano almeno 44 pixel.
+- La barra di modifica è una scheda in basso con due righe di altezza fissa, o una riga in un visualizzatore largo almeno 38rem, così l’immagine resta al suo posto quando si apre uno strumento. Se gli strumenti non ci stanno, come su un telefono stretto, scorrono in orizzontale, e una sfumatura sul bordo indica che ce ne sono altri.
+- Sugli schermi touch, i pulsanti e le maniglie misurano almeno 44 pixel. Su uno schermo stretto, gli strumenti della barra di modifica si restringono fino a 36 pixel di larghezza prima di scorrere.
 
 ## I tuoi controlli
 

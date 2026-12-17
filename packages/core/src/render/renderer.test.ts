@@ -10,6 +10,16 @@ describe('renderer', () => {
     drawImage: vi.fn(),
     imageSmoothingEnabled: false,
     imageSmoothingQuality: 'low',
+    font: '',
+    beginPath: vi.fn(),
+    rect: vi.fn(),
+    clip: vi.fn(),
+    save: vi.fn(),
+    restore: vi.fn(),
+    translate: vi.fn(),
+    rotate: vi.fn(),
+    fillText: vi.fn(),
+    measureText: (text: string) => ({ width: text.length * 50 }),
   }
   const overlayContext = {
     setTransform: vi.fn(),
@@ -95,6 +105,38 @@ describe('renderer', () => {
     expect(context.setTransform).toHaveBeenLastCalledWith(1, 0, -0, 1, 0, 25)
     expect(context.drawImage).toHaveBeenCalledWith(scene!.image, 0, 0, 600, 250)
     expect(context.imageSmoothingQuality).toBe('high')
+  })
+
+  it('draws the watermark over the image, level on the frame however the view turns', () => {
+    scene = {
+      ...scene!,
+      view: { ...scene!.view, rotation: 90 },
+      watermark: 'Only for the lease',
+    }
+    const renderer = new Renderer(canvas, overlay, () => scene)
+    renderer.paintNow()
+    expect(context.drawImage).toHaveBeenCalledBefore(context.fillText)
+    // Only over the image, whose repeats at the edges reach past it
+    expect(context.rect).toHaveBeenCalledWith(0, 0, 600, 250)
+    expect(context.clip).toHaveBeenCalledBefore(context.fillText)
+    expect(context.restore).toHaveBeenCalledTimes(2)
+    // To the center of the image, a quarter turn back, and to the corner of the frame, which is 250 wide and 600 high
+    expect(context.translate.mock.calls.slice(0, 2)).toEqual([
+      [300, 125],
+      [-125, -300],
+    ])
+    expect(context.rotate.mock.calls[0]).toEqual([-Math.PI / 2])
+    // The layout turns its rows around the center of the frame
+    expect(context.translate.mock.calls[2]).toEqual([125, 300])
+    expect(context.fillText).toHaveBeenCalledWith('Only for the lease', expect.any(Number), expect.any(Number))
+  })
+
+  it('draws no watermark without its text', () => {
+    const renderer = new Renderer(canvas, overlay, () => scene)
+    renderer.paintNow()
+    scene = { ...scene!, watermark: '' }
+    renderer.paintNow()
+    expect(context.fillText).not.toHaveBeenCalled()
   })
 
   it('only clears when there is nothing to show', () => {

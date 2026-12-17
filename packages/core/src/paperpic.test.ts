@@ -229,6 +229,7 @@ describe('paperPic', () => {
       adjustments: { brightness: 0, contrast: 0 },
       paper: { size: 'auto' },
       redaction: { color: 'black' },
+      watermark: { text: '' },
     })
   })
 

@@ -74,6 +74,7 @@ Las herramientas que ofrece la barra de edición. Mantienen el orden de esta tab
 | `'adjust'`      | Ajustar, para el brillo y el contraste |
 | `'finish'`      | Limpiar                                |
 | `'redact'`      | Tapar                                  |
+| `'watermark'`   | Marca de agua                          |
 
 ### `wheelZoom`
 
@@ -126,6 +127,7 @@ Cada clave nombra un icono, y algunos iconos aparecen en dos botones:
 | `rotateLeft`     | Girar a la izquierda, en la barra de herramientas de un visor de solo lectura |
 | `rotateRight`    | Girar a la derecha, en la barra de herramientas de un visor de solo lectura   |
 | `undo`           | Deshacer                                                                      |
+| `watermark`      | Marca de agua                                                                 |
 | `zoomIn`         | Acercar                                                                       |
 | `zoomOut`        | Alejar                                                                        |
 
@@ -169,3 +171,10 @@ Las proporciones reales del documento, como ancho dividido por alto, por ejemplo
 - **Valor por defecto:** `0.25`
 
 Cuánto gris conserva el blanco y negro en los bordes de las letras, lo que las hace más fáciles de leer. Usa `0` para un blanco y negro estricto, que da archivos más pequeños pero rompe los trazos finos.
+
+### `watermark`
+
+- **Tipo:** `string`, de hasta 100 caracteres
+- **Valor por defecto:** ninguno
+
+El texto que propone [Marca de agua](../guide/tools/watermark#propose), como para qué es una copia. Marca de agua se abre con él mientras la imagen no tiene marca de agua, y el usuario puede conservarlo, cambiarlo o quitarlo. No añade ninguna marca de agua por sí sola: [`setWatermark()`](./methods#setwatermark) añade una desde el código.

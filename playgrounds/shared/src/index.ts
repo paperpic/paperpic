@@ -16,6 +16,7 @@ const tools = [
   'adjust',
   'finish',
   'redact',
+  'watermark',
 ] as const
 
 type PlaygroundTool = typeof tools[number]
@@ -44,6 +45,7 @@ export interface PlaygroundOptions {
   src: string | File
   toolbar: boolean
   tools: PlaygroundTool[]
+  watermark?: string
   wheelZoom: boolean
 }
 
@@ -90,6 +92,7 @@ function defaultOptions(): PlaygroundOptions {
     output: undefined,
     maxOutputSize: undefined,
     filename: undefined,
+    watermark: undefined,
   }
 }
 
@@ -188,6 +191,11 @@ export function createPlayground({ name, mount }: Playground): void {
                   value: 0.25,
                 })}
               </label>
+              <label class="field">
+                <code>watermark</code>
+                <input class="text" name="watermark" type="text" maxlength="100" placeholder="None">
+              </label>
+              <p class="hint">The text that Watermark proposes when it opens.</p>
             </fieldset>
 
             <fieldset class="group">
@@ -314,6 +322,9 @@ export function createPlayground({ name, mount }: Playground): void {
         break
       case 'filename':
         options.filename = target.value.trim() || undefined
+        break
+      case 'watermark':
+        options.watermark = target.value.trim() || undefined
         break
     }
   }

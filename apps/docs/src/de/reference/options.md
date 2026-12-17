@@ -74,6 +74,7 @@ Die Werkzeuge, die die Bearbeitungsleiste anbietet. Sie behalten die Reihenfolge
 | `'adjust'`      | Anpassen, für Helligkeit und Kontrast |
 | `'finish'`      | Bereinigen                            |
 | `'redact'`      | Abdecken                              |
+| `'watermark'`   | Wasserzeichen                         |
 
 ### `wheelZoom`
 
@@ -126,6 +127,7 @@ Jeder Schlüssel benennt ein Icon, und manche Icons stehen auf zwei Schaltfläch
 | `rotateLeft`     | Nach links drehen, in der Werkzeugleiste eines schreibgeschützten Viewers  |
 | `rotateRight`    | Nach rechts drehen, in der Werkzeugleiste eines schreibgeschützten Viewers |
 | `undo`           | Rückgängig                                                                 |
+| `watermark`      | Wasserzeichen                                                              |
 | `zoomIn`         | Vergrößern                                                                 |
 | `zoomOut`        | Verkleinern                                                                |
 
@@ -169,3 +171,10 @@ Das echte Seitenverhältnis des Dokuments, als Breite geteilt durch Höhe, etwa 
 - **Standard:** `0.25`
 
 Wie viel Grau Schwarzweiß an den Rändern der Buchstaben behält, was sie leichter lesbar macht. Nimm `0` für strenges Schwarzweiß, das kleinere Dateien ergibt, aber dünne Striche zerbricht.
+
+### `watermark`
+
+- **Typ:** `string`, bis zu 100 Zeichen
+- **Standard:** keiner
+
+Der Text, den [Wasserzeichen](../guide/tools/watermark#propose) vorschlägt, etwa wofür eine Kopie ist. Wasserzeichen öffnet sich damit, solange das Bild kein Wasserzeichen hat, und der Nutzer kann ihn behalten, ändern oder entfernen. Die Option fügt selbst kein Wasserzeichen hinzu: [`setWatermark()`](./methods#setwatermark) fügt eines aus dem Code hinzu.

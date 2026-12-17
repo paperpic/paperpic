@@ -1,5 +1,7 @@
 import type { Size } from '../processing/types'
 import type { View } from '../state/view'
+import { drawWatermark } from '../pipeline/watermark'
+import { displayedSize } from '../state/view'
 import { computeTransform } from './transform'
 
 /** What one frame shows. */
@@ -10,6 +12,11 @@ export interface Scene {
   imageSize: Size
   view: View
   viewport: Size
+  /**
+   * The text that the result will repeat over the image, or an empty string. It is laid out on the frame, the image as
+   * the user sees it, so it stays level whatever the turn of the view.
+   */
+  watermark?: string
 }
 
 /** Paints scenes on a canvas and on the overlay above it. It decides nothing, and paints at most once per frame. */
@@ -94,6 +101,21 @@ export class Renderer {
     context.imageSmoothingEnabled = true
     context.imageSmoothingQuality = 'high'
     context.drawImage(scene.image, 0, 0, scene.imageSize.width, scene.imageSize.height)
+    if (scene.watermark) {
+      const { width, height } = scene.imageSize
+      const frame = displayedSize(scene.imageSize, scene.view.rotation)
+      context.save()
+      // The repeats at the edges reach past the image, and the result ends there
+      context.beginPath()
+      context.rect(0, 0, width, height)
+      context.clip()
+      // From the image to the frame: the view turns the image clockwise around its center, so the text turns back
+      context.translate(width / 2, height / 2)
+      context.rotate(-scene.view.rotation * Math.PI / 180)
+      context.translate(-frame.width / 2, -frame.height / 2)
+      drawWatermark(context, frame, scene.watermark)
+      context.restore()
+    }
   }
 
   private paintOverlay(scene: Scene | null): void {

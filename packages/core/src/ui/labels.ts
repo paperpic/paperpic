@@ -116,6 +116,12 @@ export interface PaperPicLabels {
   undo: string
   /** Name of the area that shows the image, for screen readers. */
   viewer: string
+  /** Opens Watermark, which repeats a text over the whole image. */
+  watermark: string
+  /** Shown in the empty field of Watermark, to ask for the text. */
+  watermarkHint: string
+  /** Names the field of Watermark, for screen readers. */
+  watermarkText: string
   zoomIn: string
   /** Announced after a zoom from the toolbar or the keyboard. */
   zoomLevel: (percent: number) => string
@@ -193,6 +199,9 @@ export const DEFAULT_LABELS: PaperPicLabels = {
   toolbar: 'Image controls',
   undo: 'Undo',
   viewer: 'Image viewer',
+  watermark: 'Watermark',
+  watermarkHint: 'What is this copy for?',
+  watermarkText: 'Watermark text',
   zoomIn: 'Zoom in',
   zoomLevel: percent => `Zoom ${percent}%`,
   zoomOut: 'Zoom out',
