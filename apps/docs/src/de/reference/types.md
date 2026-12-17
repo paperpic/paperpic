@@ -52,6 +52,7 @@ interface PaperPicOptions {
   src?: PaperPicSource
   toolbar?: boolean
   tools?: readonly ToolId[]
+  watermark?: string
   wheelZoom?: boolean
 }
 ```
@@ -80,7 +81,7 @@ Das Format des bearbeiteten Bildes, in [`output`](./options#output).
 ### `ToolId`
 
 ```ts
-type ToolId = 'adjust' | 'crop' | 'finish' | 'flip' | 'perspective' | 'redact' | 'rotate'
+type ToolId = 'adjust' | 'crop' | 'finish' | 'flip' | 'perspective' | 'redact' | 'rotate' | 'watermark'
 ```
 
 Ein Werkzeug der Bearbeitungsleiste, in [`tools`](./options#tools), [`openTool()`](./methods#opentool) und im `activeTool` des [Zustands](./state). [`tools`](./options#tools) nennt die Schaltfläche jedes Werkzeugs.
@@ -156,6 +157,9 @@ interface PaperPicLabels {
   toolbar: string
   undo: string
   viewer: string
+  watermark: string
+  watermarkHint: string
+  watermarkText: string
   zoomIn: string
   zoomLevel: (percent: number) => string
   zoomOut: string
@@ -187,6 +191,7 @@ interface PaperPicIcons {
   rotateLeft: string
   rotateRight: string
   undo: string
+  watermark: string
   zoomIn: string
   zoomOut: string
 }
@@ -216,6 +221,7 @@ interface PaperPicState {
   redaction: { color: RedactColor }
   rotation: Rotation
   status: 'empty' | 'loading' | 'ready' | 'error'
+  watermark: { text: string }
   zoom: number
 }
 ```

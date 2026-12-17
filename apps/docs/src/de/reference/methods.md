@@ -195,7 +195,7 @@ Spiegelt das Bild von links nach rechts, so wie es angezeigt wird, nach einer Vi
 function openTool(id: ToolId): void
 ```
 
-Öffnet ein Werkzeug mit Bedienfeld: Zuschneiden (`'crop'`), Begradigen (`'perspective'`), Anpassen (`'adjust'`) oder Bereinigen (`'finish'`), das beim Öffnen Schwarzweiß wählt, wenn das Finish das Original ist. Das Werkzeug bleibt offen bis [`confirmTool()`](#confirmtool) oder [`cancelTool()`](#canceltool). Solange kann keine andere Änderung beginnen, und Rückgängig, Wiederholen und Übernehmen tun nichts. Tut nichts außerhalb des Bearbeitungsmodus, bei einem anderen offenen Werkzeug, für Anpassen in Schwarzweiß und für Zuschneiden und Begradigen, solange eine Vorschau unterwegs ist. Begradigen sucht beim Öffnen das Dokument und setzt seine Ecken darauf, [wenn es eines findet](../guide/tools/straighten#finding-the-document).
+Öffnet ein Werkzeug mit Bedienfeld: Zuschneiden (`'crop'`), Begradigen (`'perspective'`), Anpassen (`'adjust'`), Bereinigen (`'finish'`), das beim Öffnen Schwarzweiß wählt, wenn das Finish das Original ist, oder Wasserzeichen (`'watermark'`), das die Option [`watermark`](./options#watermark) vorschlägt, solange das Bild kein Wasserzeichen hat. Das Werkzeug bleibt offen bis [`confirmTool()`](#confirmtool) oder [`cancelTool()`](#canceltool). Solange kann keine andere Änderung beginnen, und Rückgängig, Wiederholen und Übernehmen tun nichts. Tut nichts außerhalb des Bearbeitungsmodus, bei einem anderen offenen Werkzeug, für Anpassen in Schwarzweiß und für Zuschneiden und Begradigen, solange eine Vorschau unterwegs ist. Begradigen sucht beim Öffnen das Dokument und setzt seine Ecken darauf, [wenn es eines findet](../guide/tools/straighten#finding-the-document).
 
 Abdecken (`'redact'`) öffnet sich ebenfalls mit Ecken, wie Zuschneiden.
 
@@ -205,7 +205,7 @@ Abdecken (`'redact'`) öffnet sich ebenfalls mit Ecken, wie Zuschneiden.
 function confirmTool(): void
 ```
 
-Schließt das offene Werkzeug und fügt das, was es gewählt hat, zu den Änderungen hinzu, wie `Enter`: die Auswahl von Zuschneiden oder Begradigen, oder die Einstellungen von Anpassen oder Bereinigen, als eine Änderung. In Begradigen tut es nichts, bis der Viewer das Dokument findet oder sich eine Ecke bewegt, und `canConfirm` im [Zustand](./state) sagt, wann es geht.
+Schließt das offene Werkzeug und fügt das, was es gewählt hat, zu den Änderungen hinzu, wie `Enter`: die Auswahl von Zuschneiden oder Begradigen, oder die Einstellungen von Anpassen, Bereinigen oder Wasserzeichen, als eine Änderung. In Begradigen tut es nichts, bis der Viewer das Dokument findet oder sich eine Ecke bewegt, und `canConfirm` im [Zustand](./state) sagt, wann es geht.
 
 ### `cancelTool()`
 
@@ -254,6 +254,16 @@ function setRedaction(setting: { color?: RedactColor }): void
 Wählt die Farbe, mit der [Abdecken](../guide/tools/redact) überdeckt: `'black'`, die Voreinstellung, oder `'white'`. Solange Abdecken offen ist, ändert es den angezeigten Bereich, und [`confirmTool()`](#confirmtool) behält ihn. Sonst ist es die Farbe des nächsten Bereichs. Es funktioniert in jedem Modus.
 
 Wirft einen `RangeError`, wenn `color` keine [`RedactColor`](./types#redactcolor) ist.
+
+### `setWatermark()`
+
+```ts
+function setWatermark(setting: { text?: string }): void
+```
+
+Setzt den Text, den [Wasserzeichen](../guide/tools/watermark) über das ganze Bild wiederholt, oder entfernt das Wasserzeichen mit einem leeren Text. Leerzeichen am Anfang und Ende des Texts zählen nicht. Das Wasserzeichen liegt immer über dem Ergebnis der anderen Änderungen. Solange Wasserzeichen offen ist, ändert es den Text seines Felds, und [`confirmTool()`](#confirmtool) behält ihn als eine Änderung. Sonst fügt es eine Änderung hinzu, außer der Text gilt bereits. Es tut nichts außerhalb des Bearbeitungsmodus oder bei einem anderen offenen Werkzeug.
+
+Wirft einen `RangeError`, wenn `text` kein String ist oder länger als 100 Zeichen.
 
 ### `undo()`
 

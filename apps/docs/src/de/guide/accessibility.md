@@ -33,6 +33,7 @@ Unter macOS funktioniert `Cmd` wie `Strg`. Mit dem Fokus auf einer Schaltfläche
 - **Werkzeugleiste und Bearbeitungsleiste.** Tab erreicht jede Leiste, und darin wechseln die Pfeiltasten zwischen den Schaltflächen, mit `Pos1` und `Ende` für die erste und die letzte.
 - **Griffe.** Bei offenem Zuschneiden oder Begradigen wechselt Tab zwischen den Griffen: erst den Ecken, dann den Seiten von Zuschneiden. Die Pfeiltasten bewegen den fokussierten um 1 Bildschirmpixel, mit Umschalt um 10. Screenreader hören diese Tasten, und dass die Eingabetaste abschließt, in der Beschreibung jedes Griffs.
 - **Skalen.** Die Skalen von Anpassen und Bereinigen sind native Schieberegler: Die Pfeiltasten, `Bild auf`, `Bild ab`, `Pos1` und `Ende` bewegen sie. `Enter` behält den Wert, wie die Schaltfläche Fertig, und `Esc` schließt das Werkzeug ohne ihn.
+- **Feld.** Das Feld von Wasserzeichen behält die übrigen Tasten für seinen Text, daher warten die Tastenkürzel des Viewers, solange es den Fokus hat. `Enter` behält den Text, wie die Schaltfläche Fertig, und `Esc` schließt das Werkzeug ohne ihn.
 
 ## Screenreader
 

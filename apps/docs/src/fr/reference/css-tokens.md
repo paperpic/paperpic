@@ -78,6 +78,7 @@ Ces classes sont publiques : leurs noms, et les éléments qu’elles marquent, 
 | `paperpic-button-primary` | Appliquer, et Terminé dans chaque outil                                                                                                                 |
 | `paperpic-button-text`    | Les boutons de la question avant d’abandonner les modifications                                                                                         |
 | `paperpic-edit-bar`       | La barre de modification, une carte en bas pendant la modification                                                                                      |
+| `paperpic-edit-field`     | Le champ de texte de Filigrane                                                                                                                          |
 | `paperpic-editing`        | La racine, pendant la modification                                                                                                                      |
 | `paperpic-handle`         | Une poignée de Recadrer, Redresser ou Masquer, comme celle d’un angle                                                                                   |
 | `paperpic-host`           | L’élément que les composants Vue et React créent autour de la visionneuse                                                                               |
@@ -114,7 +115,7 @@ La racine, `.paperpic`, porte l’état de la visionneuse dans des attributs dat
 
 ## Contrôles {#controls}
 
-Chaque bouton, règle et poignée porte `data-paperpic-control`, avec la clé de son [libellé](./labels). Sélectionnez-le pour styler un seul contrôle :
+Chaque bouton, règle, champ et poignée porte `data-paperpic-control`, avec la clé de son [libellé](./labels). Sélectionnez-le pour styler un seul contrôle :
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -125,13 +126,14 @@ Chaque bouton, règle et poignée porte `data-paperpic-control`, avec la clé de
 | Emplacement                    | Valeurs                                                                                                                                                |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Barre d’outils                 | `edit`, `zoomIn`, `zoomOut`, `fitWidth`, `fitHeight`, `rotateLeft`, `rotateRight`, `download`                                                          |
-| Barre de modification          | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `undo`, `redo`, `apply`                                           |
+| Barre de modification          | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `watermark`, `undo`, `redo`, `apply`                              |
 | Ajuster et Nettoyer            | `brightness` et `contrast`, les choix et leurs règles, `finishOriginal`, `finishGray` et `finishMono`, les finitions, et `finishSensitivity`, sa règle |
 | Chaque outil                   | `cancelTool`, `confirm`                                                                                                                                |
 | Recadrer, Redresser et Masquer | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                        |
 | Recadrer                       | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                       |
 | Redresser                      | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                     |
 | Masquer                        | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                               |
+| Filigrane                      | `watermarkText`, son champ                                                                                                                             |
 | Question avant d’abandonner    | `keepEditing`, `discard`                                                                                                                               |
 
 `rotateLeft` nomme deux boutons qui ne s’affichent jamais en même temps : celui d’une visionneuse en lecture seule, qui fait pivoter l’affichage, et celui de la barre de modification, qui fait pivoter l’image. De même pour `zoomIn` et `zoomOut`, dans la barre d’outils et dans un panneau. `brightness` et `contrast` nomment un choix et sa règle, qui s’affichent ensemble : ajoutez `button` ou `input` au sélecteur pour les distinguer.

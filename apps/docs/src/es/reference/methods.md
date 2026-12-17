@@ -195,7 +195,7 @@ Voltea la imagen de izquierda a derecha tal como se ve, así que después de un 
 function openTool(id: ToolId): void
 ```
 
-Abre una herramienta con panel: Recortar (`'crop'`), Enderezar (`'perspective'`), Ajustar (`'adjust'`) o Limpiar (`'finish'`), que al abrirse elige blanco y negro cuando el acabado es el original. La herramienta sigue abierta hasta [`confirmTool()`](#confirmtool) o [`cancelTool()`](#canceltool). Mientras tanto, no se puede empezar otro cambio, y Deshacer, Rehacer y Aplicar no hacen nada. No hace nada fuera del modo de edición, con otra herramienta abierta, para Ajustar en blanco y negro, ni para Recortar y Enderezar mientras llega una vista previa. Enderezar busca el documento al abrirse, y coloca sobre él sus esquinas [si lo encuentra](../guide/tools/straighten#finding-the-document).
+Abre una herramienta con panel: Recortar (`'crop'`), Enderezar (`'perspective'`), Ajustar (`'adjust'`), Limpiar (`'finish'`), que al abrirse elige blanco y negro cuando el acabado es el original, o Marca de agua (`'watermark'`), que propone la opción [`watermark`](./options#watermark) mientras la imagen no tiene marca de agua. La herramienta sigue abierta hasta [`confirmTool()`](#confirmtool) o [`cancelTool()`](#canceltool). Mientras tanto, no se puede empezar otro cambio, y Deshacer, Rehacer y Aplicar no hacen nada. No hace nada fuera del modo de edición, con otra herramienta abierta, para Ajustar en blanco y negro, ni para Recortar y Enderezar mientras llega una vista previa. Enderezar busca el documento al abrirse, y coloca sobre él sus esquinas [si lo encuentra](../guide/tools/straighten#finding-the-document).
 
 Tapar (`'redact'`) también se abre con esquinas, como Recortar.
 
@@ -205,7 +205,7 @@ Tapar (`'redact'`) también se abre con esquinas, como Recortar.
 function confirmTool(): void
 ```
 
-Cierra la herramienta abierta y añade lo que eligió a los cambios, como hace `Enter`: la selección de Recortar o Enderezar, o los valores de Ajustar o Limpiar, como un solo cambio. En Enderezar no hace nada hasta que el visor encuentra el documento o se mueve una esquina, y el `canConfirm` del [estado](./state) dice cuándo puede.
+Cierra la herramienta abierta y añade lo que eligió a los cambios, como hace `Enter`: la selección de Recortar o Enderezar, o los valores de Ajustar, Limpiar o Marca de agua, como un solo cambio. En Enderezar no hace nada hasta que el visor encuentra el documento o se mueve una esquina, y el `canConfirm` del [estado](./state) dice cuándo puede.
 
 ### `cancelTool()`
 
@@ -254,6 +254,16 @@ function setRedaction(setting: { color?: RedactColor }): void
 Elige el color con el que cubre [Tapar](../guide/tools/redact): `'black'`, el valor por defecto, o `'white'`. Con Tapar abierta, cambia la zona en pantalla, y [`confirmTool()`](#confirmtool) la conserva. Si no, es el color de la próxima zona. Funciona en cualquier modo.
 
 Lanza un `RangeError` si `color` no es un [`RedactColor`](./types#redactcolor).
+
+### `setWatermark()`
+
+```ts
+function setWatermark(setting: { text?: string }): void
+```
+
+Fija el texto que [Marca de agua](../guide/tools/watermark) repite sobre toda la imagen, o quita la marca de agua con un texto vacío. Los espacios de los extremos del texto no cuentan. La marca de agua siempre cubre el resultado de los demás cambios. Con Marca de agua abierta, cambia el texto de su campo, y [`confirmTool()`](#confirmtool) lo conserva como un solo cambio. Si no, añade un cambio, salvo que ese texto ya esté en uso. No hace nada fuera del modo de edición ni con otra herramienta abierta.
+
+Lanza un `RangeError` si `text` no es un string o si tiene más de 100 caracteres.
 
 ### `undo()`
 

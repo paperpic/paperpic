@@ -195,7 +195,7 @@ Retourne l’image de gauche à droite telle qu’elle est affichée, donc aprè
 function openTool(id: ToolId): void
 ```
 
-Ouvre un outil avec un panneau : Recadrer (`'crop'`), Redresser (`'perspective'`), Ajuster (`'adjust'`) ou Nettoyer (`'finish'`), qui choisit le noir et blanc en s’ouvrant quand la finition est l’original. L’outil reste ouvert jusqu’à [`confirmTool()`](#confirmtool) ou [`cancelTool()`](#canceltool). Pendant ce temps, aucun autre changement ne peut commencer, et Annuler la dernière action, Rétablir et Appliquer ne font rien. Ne fait rien hors du mode d’édition, avec un autre outil ouvert, pour Ajuster en noir et blanc, ni pour Recadrer et Redresser pendant qu’un aperçu est en route. Redresser cherche le document à son ouverture, et place ses coins dessus [s’il en trouve un](../guide/tools/straighten#finding-the-document).
+Ouvre un outil avec un panneau : Recadrer (`'crop'`), Redresser (`'perspective'`), Ajuster (`'adjust'`), Nettoyer (`'finish'`), qui choisit le noir et blanc en s’ouvrant quand la finition est l’original, ou Filigrane (`'watermark'`), qui propose l’option [`watermark`](./options#watermark) tant que l’image n’a pas de filigrane. L’outil reste ouvert jusqu’à [`confirmTool()`](#confirmtool) ou [`cancelTool()`](#canceltool). Pendant ce temps, aucun autre changement ne peut commencer, et Annuler la dernière action, Rétablir et Appliquer ne font rien. Ne fait rien hors du mode d’édition, avec un autre outil ouvert, pour Ajuster en noir et blanc, ni pour Recadrer et Redresser pendant qu’un aperçu est en route. Redresser cherche le document à son ouverture, et place ses coins dessus [s’il en trouve un](../guide/tools/straighten#finding-the-document).
 
 Masquer (`'redact'`) s’ouvre aussi avec des coins, comme Recadrer.
 
@@ -205,7 +205,7 @@ Masquer (`'redact'`) s’ouvre aussi avec des coins, comme Recadrer.
 function confirmTool(): void
 ```
 
-Ferme l’outil ouvert et ajoute ce qu’il a choisi aux changements, comme `Entrée` : la sélection de Recadrer ou de Redresser, ou les réglages d’Ajuster ou de Nettoyer, comme un seul changement. Dans Redresser, elle ne fait rien tant que la visionneuse n’a pas trouvé le document et qu’aucun coin ne bouge, et le `canConfirm` de l’[état](./state) dit quand elle le peut.
+Ferme l’outil ouvert et ajoute ce qu’il a choisi aux changements, comme `Entrée` : la sélection de Recadrer ou de Redresser, ou les réglages d’Ajuster, de Nettoyer ou de Filigrane, comme un seul changement. Dans Redresser, elle ne fait rien tant que la visionneuse n’a pas trouvé le document et qu’aucun coin ne bouge, et le `canConfirm` de l’[état](./state) dit quand elle le peut.
 
 ### `cancelTool()`
 
@@ -254,6 +254,16 @@ function setRedaction(setting: { color?: RedactColor }): void
 Choisit la couleur dont [Masquer](../guide/tools/redact) recouvre : `'black'`, par défaut, ou `'white'`. Tant que Masquer est ouvert, change la zone affichée, et [`confirmTool()`](#confirmtool) la garde. Sinon, c’est la couleur de la prochaine zone. Fonctionne dans tous les modes.
 
 Elle lève une `RangeError` si `color` n’est pas une [`RedactColor`](./types#redactcolor).
+
+### `setWatermark()`
+
+```ts
+function setWatermark(setting: { text?: string }): void
+```
+
+Définit le texte que [Filigrane](../guide/tools/watermark) répète sur toute l’image, ou retire le filigrane avec un texte vide. Les espaces aux extrémités du texte ne comptent pas. Le filigrane recouvre toujours le résultat des autres changements. Tant que Filigrane est ouvert, elle change le texte de son champ, et [`confirmTool()`](#confirmtool) le garde comme un seul changement. Sinon, elle ajoute un changement, sauf si ce texte est déjà en vigueur. Elle ne fait rien hors du mode d’édition ni avec un autre outil ouvert.
+
+Elle lève une `RangeError` si `text` n’est pas une chaîne, ou s’il dépasse 100 caractères.
 
 ### `undo()`
 
