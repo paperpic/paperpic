@@ -33,6 +33,9 @@ description: PaperPic 的“水印”工具如何在整张图片上重复一行�
 
 如果你的应用知道副本的用途，可以用 [`watermark`](../../reference/options#watermark) 选项预设文字。图片还没有水印时，“水印”会带着这段文字打开，用户可以保留、修改或删除它。这个选项本身不会添加水印：用户仍需按“水印”，再按“完成”。
 
+:::tabs key:framework
+== JavaScript
+
 ```ts
 const pic = new PaperPic(container, {
   src: '/id-card.jpg',
@@ -41,13 +44,29 @@ const pic = new PaperPic(container, {
 })
 ```
 
+== Vue
+
+```vue
+<PaperPic src="/id-card.jpg" alt="一张身份证" watermark="仅用于租赁主街 5 号" />
+```
+
+== React
+
+```tsx
+<PaperPic src="/id-card.jpg" alt="一张身份证" watermark="仅用于租赁主街 5 号" />
+```
+
+:::
+
 ## 通过代码使用
 
-“水印”默认在编辑栏中，在 [`tools`](../../reference/options#tools) 中的 id 是 `'watermark'`。[`setWatermark()`](../../reference/methods#setwatermark) 通过代码设置文字，空文字会去掉水印。没有打开任何工具时，它会立即添加一项修改：
+“水印”默认在编辑栏中，在 [`tools`](../../reference/options#tools) 中的 id 是 `'watermark'`。[`setWatermark()`](../../reference/methods#setwatermark) 通过代码设置文字，空文字会去掉水印。没有打开任何工具时，它会立即添加一项修改。编辑模式要等图片加载完成后才会开始，所以请在 [`load`](../../reference/events#load) 时调用这两个方法：
 
 ```ts
-pic.edit()
-pic.setWatermark({ text: '仅用于租赁主街 5 号' })
+pic.on('load', () => {
+  pic.edit()
+  pic.setWatermark({ text: '仅用于租赁主街 5 号' })
+})
 ```
 
 “水印”打开时，`setWatermark()` 会改变输入框中的文字，[`confirmTool()`](../../reference/methods#confirmtool) 会把它保留为一项修改。使用 `toolbar: false` 时，输入框不会显示在屏幕上，因此请用你自己的输入框获取文字。[状态](../../reference/state)中的 `watermark` 保存当前生效的文字；“水印”打开时，则是输入框中的文字。

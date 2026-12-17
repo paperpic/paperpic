@@ -261,7 +261,7 @@ Elle lève une `RangeError` si `color` n’est pas une [`RedactColor`](./types#r
 function setWatermark(setting: { text?: string }): void
 ```
 
-Définit le texte que [Filigrane](../guide/tools/watermark) répète sur toute l’image, ou retire le filigrane avec un texte vide. Les espaces aux extrémités du texte ne comptent pas. Le filigrane recouvre toujours le résultat des autres changements. Tant que Filigrane est ouvert, elle change le texte de son champ, et [`confirmTool()`](#confirmtool) le garde comme un seul changement. Sinon, elle ajoute un changement, sauf si ce texte est déjà en vigueur. Elle ne fait rien hors du mode d’édition ni avec un autre outil ouvert.
+Définit le texte que [Filigrane](../guide/tools/watermark) répète sur toute l’image, ou retire le filigrane avec un texte vide. Les espaces aux extrémités du texte ne comptent pas, et un saut de ligne devient un espace. Le filigrane recouvre toujours le résultat des autres changements. Tant que Filigrane est ouvert, elle change le texte de son champ, et [`confirmTool()`](#confirmtool) le garde comme un seul changement. Sinon, elle ajoute un changement, sauf si ce texte est déjà en vigueur. Elle ne fait rien hors du mode d’édition, avec un autre outil ouvert ou pendant l’application des modifications. Après une application avec [`keepHistory: false`](./options#keephistory), le filigrane fait partie de l’image : un texte vide ne le retire donc plus.
 
 Elle lève une `RangeError` si `text` n’est pas une chaîne, ou s’il dépasse 100 caractères.
 

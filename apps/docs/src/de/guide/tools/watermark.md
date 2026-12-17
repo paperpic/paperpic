@@ -33,6 +33,9 @@ Der Viewer behält das Quellbild, bis der Verlauf endet, auch nach dem Übernehm
 
 Weiß deine App, wofür die Kopie ist, schlägt die Option [`watermark`](../../reference/options#watermark) den Text vor. Wasserzeichen öffnet sich damit, solange das Bild kein Wasserzeichen hat, und der Nutzer kann ihn behalten, ändern oder entfernen. Die Option fügt selbst kein Wasserzeichen hinzu: Der Nutzer drückt weiterhin Wasserzeichen und dann Fertig.
 
+:::tabs key:framework
+== JavaScript
+
 ```ts
 const pic = new PaperPic(container, {
   src: '/id-card.jpg',
@@ -41,13 +44,29 @@ const pic = new PaperPic(container, {
 })
 ```
 
+== Vue
+
+```vue
+<PaperPic src="/id-card.jpg" alt="Ein Ausweis" watermark="Nur für die Wohnungsbewerbung Hauptstraße 5" />
+```
+
+== React
+
+```tsx
+<PaperPic src="/id-card.jpg" alt="Ein Ausweis" watermark="Nur für die Wohnungsbewerbung Hauptstraße 5" />
+```
+
+:::
+
 ## Aus dem Code
 
-Wasserzeichen ist standardmäßig in der Bearbeitungsleiste, mit der Id `'watermark'` in [`tools`](../../reference/options#tools). [`setWatermark()`](../../reference/methods#setwatermark) setzt den Text aus dem Code, und ein leerer Text entfernt das Wasserzeichen. Ist kein Werkzeug offen, fügt es sofort eine Änderung hinzu:
+Wasserzeichen ist standardmäßig in der Bearbeitungsleiste, mit der Id `'watermark'` in [`tools`](../../reference/options#tools). [`setWatermark()`](../../reference/methods#setwatermark) setzt den Text aus dem Code, und ein leerer Text entfernt das Wasserzeichen. Ist kein Werkzeug offen, fügt es sofort eine Änderung hinzu. Der Bearbeitungsmodus beginnt erst, wenn das Bild geladen ist, also rufe beides bei [`load`](../../reference/events#load) auf:
 
 ```ts
-pic.edit()
-pic.setWatermark({ text: 'Nur für die Wohnungsbewerbung Hauptstraße 5' })
+pic.on('load', () => {
+  pic.edit()
+  pic.setWatermark({ text: 'Nur für die Wohnungsbewerbung Hauptstraße 5' })
+})
 ```
 
 Solange Wasserzeichen offen ist, ändert `setWatermark()` den Text seines Felds, und [`confirmTool()`](../../reference/methods#confirmtool) behält ihn als eine Änderung. Mit `toolbar: false` ist das Feld nicht auf dem Bildschirm, nimm den Text also in einem eigenen Feld entgegen. `watermark` im [Zustand](../../reference/state) enthält den geltenden Text, oder den des Felds, solange Wasserzeichen offen ist.

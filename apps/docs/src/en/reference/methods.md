@@ -261,7 +261,7 @@ It throws a `RangeError` if `color` is not a [`RedactColor`](./types#redactcolor
 function setWatermark(setting: { text?: string }): void
 ```
 
-Sets the text that [Watermark](../guide/tools/watermark) repeats over the whole image, or removes the watermark with an empty text. Spaces at the ends of the text do not count. The watermark always covers the result of the other edits. While Watermark is open, it changes the text of its field, and [`confirmTool()`](#confirmtool) keeps it as one edit. Otherwise it adds one edit, unless the text is already in effect. It does nothing outside the edit mode or while another tool is open.
+Sets the text that [Watermark](../guide/tools/watermark) repeats over the whole image, or removes the watermark with an empty text. Spaces at the ends of the text do not count, and a line break becomes a space. The watermark always covers the result of the other edits. While Watermark is open, it changes the text of its field, and [`confirmTool()`](#confirmtool) keeps it as one edit. Otherwise it adds one edit, unless the text is already in effect. It does nothing outside the edit mode, while another tool is open or while Apply runs. After an Apply with [`keepHistory: false`](./options#keephistory), the watermark is part of the image, so an empty text no longer removes it.
 
 It throws a `RangeError` if `text` is not a string, or if it is longer than 100 characters.
 

@@ -33,6 +33,9 @@ Il visualizzatore conserva l’immagine originale finché la cronologia non vien
 
 Quando la tua app sa a cosa serve la copia, l’opzione [`watermark`](../../reference/options#watermark) propone il testo. Filigrana si apre con esso finché l’immagine non ha una filigrana, e l’utente può conservarlo, cambiarlo o toglierlo. L’opzione da sola non aggiunge nessuna filigrana: l’utente deve comunque premere Filigrana e poi Fatto.
 
+:::tabs key:framework
+== JavaScript
+
 ```ts
 const pic = new PaperPic(container, {
   src: '/id-card.jpg',
@@ -41,13 +44,29 @@ const pic = new PaperPic(container, {
 })
 ```
 
+== Vue
+
+```vue
+<PaperPic src="/id-card.jpg" alt="Un documento d’identità" watermark="Solo per l’affitto di via Roma 5" />
+```
+
+== React
+
+```tsx
+<PaperPic src="/id-card.jpg" alt="Un documento d’identità" watermark="Solo per l’affitto di via Roma 5" />
+```
+
+:::
+
 ## Dal codice
 
-Filigrana è nella barra di modifica per impostazione predefinita, con l’id `'watermark'` in [`tools`](../../reference/options#tools). [`setWatermark()`](../../reference/methods#setwatermark) imposta il testo dal codice, e un testo vuoto toglie la filigrana. Senza nessuno strumento aperto, aggiunge subito un cambiamento:
+Filigrana è nella barra di modifica per impostazione predefinita, con l’id `'watermark'` in [`tools`](../../reference/options#tools). [`setWatermark()`](../../reference/methods#setwatermark) imposta il testo dal codice, e un testo vuoto toglie la filigrana. Senza nessuno strumento aperto, aggiunge subito un cambiamento. La modalità di modifica inizia solo quando l’immagine è caricata, quindi fai entrambe le chiamate su [`load`](../../reference/events#load):
 
 ```ts
-pic.edit()
-pic.setWatermark({ text: 'Solo per l’affitto di via Roma 5' })
+pic.on('load', () => {
+  pic.edit()
+  pic.setWatermark({ text: 'Solo per l’affitto di via Roma 5' })
+})
 ```
 
 Mentre lo strumento Filigrana è aperto, `setWatermark()` cambia il testo del suo campo, e [`confirmTool()`](../../reference/methods#confirmtool) lo conserva come un solo cambiamento. Con `toolbar: false`, il campo non è sullo schermo, quindi raccogli il testo in un campo tuo. Il `watermark` dello [stato](../../reference/state) contiene il testo in uso, o quello del campo mentre lo strumento Filigrana è aperto.

@@ -33,6 +33,9 @@ El visor conserva la imagen original hasta que se borra el historial, también d
 
 Cuando tu app sabe para qué es la copia, la opción [`watermark`](../../reference/options#watermark) propone el texto. Marca de agua se abre con él mientras la imagen no tiene marca de agua, y el usuario puede conservarlo, cambiarlo o quitarlo. La opción no añade ninguna marca de agua por sí sola: el usuario sigue teniendo que pulsar Marca de agua y luego Aceptar.
 
+:::tabs key:framework
+== JavaScript
+
 ```ts
 const pic = new PaperPic(container, {
   src: '/id-card.jpg',
@@ -41,13 +44,29 @@ const pic = new PaperPic(container, {
 })
 ```
 
+== Vue
+
+```vue
+<PaperPic src="/id-card.jpg" alt="Un documento de identidad" watermark="Solo para el alquiler de la calle Mayor 5" />
+```
+
+== React
+
+```tsx
+<PaperPic src="/id-card.jpg" alt="Un documento de identidad" watermark="Solo para el alquiler de la calle Mayor 5" />
+```
+
+:::
+
 ## Desde el código
 
-Marca de agua está en la barra de edición por defecto, con el id `'watermark'` en [`tools`](../../reference/options#tools). [`setWatermark()`](../../reference/methods#setwatermark) fija el texto desde el código, y un texto vacío quita la marca de agua. Sin ninguna herramienta abierta, añade un cambio al momento:
+Marca de agua está en la barra de edición por defecto, con el id `'watermark'` en [`tools`](../../reference/options#tools). [`setWatermark()`](../../reference/methods#setwatermark) fija el texto desde el código, y un texto vacío quita la marca de agua. Sin ninguna herramienta abierta, añade un cambio al momento. El modo de edición solo empieza cuando la imagen ha cargado, así que haz las dos llamadas en [`load`](../../reference/events#load):
 
 ```ts
-pic.edit()
-pic.setWatermark({ text: 'Solo para el alquiler de la calle Mayor 5' })
+pic.on('load', () => {
+  pic.edit()
+  pic.setWatermark({ text: 'Solo para el alquiler de la calle Mayor 5' })
+})
 ```
 
 Con Marca de agua abierta, `setWatermark()` cambia el texto de su campo, y [`confirmTool()`](../../reference/methods#confirmtool) lo conserva como un solo cambio. Con `toolbar: false`, el campo no está en pantalla, así que recoge el texto en un campo propio. El `watermark` del [estado](../../reference/state) guarda el texto en uso, o el del campo mientras Marca de agua está abierta.

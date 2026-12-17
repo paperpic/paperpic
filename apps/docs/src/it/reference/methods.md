@@ -261,7 +261,7 @@ Lancia un `RangeError` se `color` non è un [`RedactColor`](./types#redactcolor)
 function setWatermark(setting: { text?: string }): void
 ```
 
-Imposta il testo che [Filigrana](../guide/tools/watermark) ripete su tutta l’immagine, o toglie la filigrana con un testo vuoto. Gli spazi agli estremi del testo non contano. La filigrana copre sempre il risultato degli altri cambiamenti. Mentre lo strumento Filigrana è aperto, cambia il testo del suo campo, e [`confirmTool()`](#confirmtool) lo conserva come un solo cambiamento. Altrimenti aggiunge un cambiamento, a meno che quel testo non sia già in uso. Non fa nulla fuori dalla modalità di modifica né con un altro strumento aperto.
+Imposta il testo che [Filigrana](../guide/tools/watermark) ripete su tutta l’immagine, o toglie la filigrana con un testo vuoto. Gli spazi agli estremi del testo non contano, e un a capo diventa uno spazio. La filigrana copre sempre il risultato degli altri cambiamenti. Mentre lo strumento Filigrana è aperto, cambia il testo del suo campo, e [`confirmTool()`](#confirmtool) lo conserva come un solo cambiamento. Altrimenti aggiunge un cambiamento, a meno che quel testo non sia già in uso. Non fa nulla fuori dalla modalità di modifica, con un altro strumento aperto o mentre si applicano le modifiche. Dopo un’applicazione con [`keepHistory: false`](./options#keephistory), la filigrana fa parte dell’immagine, quindi un testo vuoto non la toglie più.
 
 Lancia un `RangeError` se `text` non è una stringa o se supera i 100 caratteri.
 

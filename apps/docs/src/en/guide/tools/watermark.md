@@ -33,6 +33,9 @@ The viewer keeps the source until the history ends, also after Apply, so Undo br
 
 When your app knows what the copy is for, the [`watermark`](../../reference/options#watermark) option proposes the text. Watermark opens with it while the image has no watermark, and the user can keep it, change it or remove it. The option adds no watermark by itself: the user still presses Watermark and then Done.
 
+:::tabs key:framework
+== JavaScript
+
 ```ts
 const pic = new PaperPic(container, {
   src: '/id-card.jpg',
@@ -41,13 +44,29 @@ const pic = new PaperPic(container, {
 })
 ```
 
+== Vue
+
+```vue
+<PaperPic src="/id-card.jpg" alt="An ID card" watermark="Only for the lease of 5 Main Street" />
+```
+
+== React
+
+```tsx
+<PaperPic src="/id-card.jpg" alt="An ID card" watermark="Only for the lease of 5 Main Street" />
+```
+
+:::
+
 ## From code
 
-Watermark is in the edit bar by default, with the id `'watermark'` in [`tools`](../../reference/options#tools). [`setWatermark()`](../../reference/methods#setwatermark) sets the text from code, and an empty text removes the watermark. With no tool open, it adds one edit right away:
+Watermark is in the edit bar by default, with the id `'watermark'` in [`tools`](../../reference/options#tools). [`setWatermark()`](../../reference/methods#setwatermark) sets the text from code, and an empty text removes the watermark. With no tool open, it adds one edit right away. The edit mode starts only once the image loads, so make both calls on [`load`](../../reference/events#load):
 
 ```ts
-pic.edit()
-pic.setWatermark({ text: 'Only for the lease of 5 Main Street' })
+pic.on('load', () => {
+  pic.edit()
+  pic.setWatermark({ text: 'Only for the lease of 5 Main Street' })
+})
 ```
 
 While Watermark is open, `setWatermark()` changes the text of its field, and [`confirmTool()`](../../reference/methods#confirmtool) keeps it as one edit. With `toolbar: false`, the field is not on screen, so take the text in a field of your own. The `watermark` of the [state](../../reference/state) holds the text in effect, or the one in the field while Watermark is open.

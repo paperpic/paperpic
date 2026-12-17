@@ -261,7 +261,7 @@ Wirft einen `RangeError`, wenn `color` keine [`RedactColor`](./types#redactcolor
 function setWatermark(setting: { text?: string }): void
 ```
 
-Setzt den Text, den [Wasserzeichen](../guide/tools/watermark) über das ganze Bild wiederholt, oder entfernt das Wasserzeichen mit einem leeren Text. Leerzeichen am Anfang und Ende des Texts zählen nicht. Das Wasserzeichen liegt immer über dem Ergebnis der anderen Änderungen. Solange Wasserzeichen offen ist, ändert es den Text seines Felds, und [`confirmTool()`](#confirmtool) behält ihn als eine Änderung. Sonst fügt es eine Änderung hinzu, außer der Text gilt bereits. Es tut nichts außerhalb des Bearbeitungsmodus oder bei einem anderen offenen Werkzeug.
+Setzt den Text, den [Wasserzeichen](../guide/tools/watermark) über das ganze Bild wiederholt, oder entfernt das Wasserzeichen mit einem leeren Text. Leerzeichen am Anfang und Ende des Texts zählen nicht, und ein Zeilenumbruch wird zu einem Leerzeichen. Das Wasserzeichen liegt immer über dem Ergebnis der anderen Änderungen. Solange Wasserzeichen offen ist, ändert es den Text seines Felds, und [`confirmTool()`](#confirmtool) behält ihn als eine Änderung. Sonst fügt es eine Änderung hinzu, außer der Text gilt bereits. Es tut nichts außerhalb des Bearbeitungsmodus, bei einem anderen offenen Werkzeug oder solange das Übernehmen läuft. Nach einem Übernehmen mit [`keepHistory: false`](./options#keephistory) gehört das Wasserzeichen zum Bild, sodass ein leerer Text es nicht mehr entfernt.
 
 Wirft einen `RangeError`, wenn `text` kein String ist oder länger als 100 Zeichen.
 

@@ -261,7 +261,7 @@ function setRedaction(setting: { color?: RedactColor }): void
 function setWatermark(setting: { text?: string }): void
 ```
 
-设置[水印](../guide/tools/watermark)在整张图片上重复的文字，传入空文字则去掉水印。文字两端的空格不计。水印总是盖在其他修改的结果之上。“水印”打开时，它会改变输入框中的文字，[`confirmTool()`](#confirmtool) 会把它保留为一项修改。否则它会添加一项修改，除非这段文字已经生效。在编辑模式之外或有其他工具打开时，它什么也不做。
+设置[水印](../guide/tools/watermark)在整张图片上重复的文字，传入空文字则去掉水印。文字两端的空格不计，换行会变成空格。水印总是盖在其他修改的结果之上。“水印”打开时，它会改变输入框中的文字，[`confirmTool()`](#confirmtool) 会把它保留为一项修改。否则它会添加一项修改，除非这段文字已经生效。在编辑模式之外、有其他工具打开时或正在应用时，它什么也不做。使用 [`keepHistory: false`](./options#keephistory) 应用之后，水印已成为图片的一部分，空文字不能再去掉它。
 
 如果 `text` 不是字符串，或超过 100 个字符，会抛出 `RangeError`。
 

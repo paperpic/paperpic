@@ -33,6 +33,9 @@ description: PaperPic의 ‘워터마크’ 도구가 신분증 사본의 용도
 
 앱이 사본의 용도를 알고 있다면 [`watermark`](../../reference/options#watermark) 옵션으로 문구를 제안할 수 있습니다. 이미지에 워터마크가 없는 동안 ‘워터마크’는 이 문구로 열리고, 사용자는 그대로 두거나, 고치거나, 지울 수 있습니다. 이 옵션만으로는 워터마크가 들어가지 않습니다. 사용자가 ‘워터마크’를 누르고 이어서 ‘완료’를 눌러야 합니다.
 
+:::tabs key:framework
+== JavaScript
+
 ```ts
 const pic = new PaperPic(container, {
   src: '/id-card.jpg',
@@ -41,13 +44,29 @@ const pic = new PaperPic(container, {
 })
 ```
 
+== Vue
+
+```vue
+<PaperPic src="/id-card.jpg" alt="신분증" watermark="중앙로 5 임대 계약 전용" />
+```
+
+== React
+
+```tsx
+<PaperPic src="/id-card.jpg" alt="신분증" watermark="중앙로 5 임대 계약 전용" />
+```
+
+:::
+
 ## 코드에서 쓰기
 
-‘워터마크’는 기본으로 편집 바에 있으며, [`tools`](../../reference/options#tools)에서 id는 `'watermark'`입니다. [`setWatermark()`](../../reference/methods#setwatermark)는 코드에서 문구를 설정하고, 빈 문구를 넘기면 워터마크를 없앱니다. 열린 도구가 없으면 바로 변경 하나를 더합니다.
+‘워터마크’는 기본으로 편집 바에 있으며, [`tools`](../../reference/options#tools)에서 id는 `'watermark'`입니다. [`setWatermark()`](../../reference/methods#setwatermark)는 코드에서 문구를 설정하고, 빈 문구를 넘기면 워터마크를 없앱니다. 열린 도구가 없으면 바로 변경 하나를 더합니다. 편집 모드는 이미지를 다 불러온 뒤에야 시작되므로, 두 메서드 모두 [`load`](../../reference/events#load)에서 호출하세요.
 
 ```ts
-pic.edit()
-pic.setWatermark({ text: '중앙로 5 임대 계약 전용' })
+pic.on('load', () => {
+  pic.edit()
+  pic.setWatermark({ text: '중앙로 5 임대 계약 전용' })
+})
 ```
 
 ‘워터마크’가 열려 있는 동안 `setWatermark()`는 입력란의 문구를 바꾸고, [`confirmTool()`](../../reference/methods#confirmtool)이 이를 변경 하나로 남깁니다. `toolbar: false`일 때는 입력란이 화면에 없으므로 직접 만든 입력란에서 문구를 받으세요. [상태](../../reference/state)의 `watermark`에는 적용 중인 문구가 있고, ‘워터마크’가 열려 있는 동안에는 입력란의 문구가 있습니다.

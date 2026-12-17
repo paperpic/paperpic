@@ -261,7 +261,7 @@ Lança um `RangeError` se `color` não for uma [`RedactColor`](./types#redactcol
 function setWatermark(setting: { text?: string }): void
 ```
 
-Define o texto que [Marca d’água](../guide/tools/watermark) repete sobre toda a imagem, ou remove a marca d’água com um texto vazio. Os espaços nas pontas do texto não contam. A marca d’água sempre cobre o resultado das outras alterações. Com a ferramenta Marca d’água aberta, muda o texto do seu campo, e [`confirmTool()`](#confirmtool) o mantém como uma única alteração. Senão, adiciona uma alteração, a menos que esse texto já esteja em uso. Não faz nada fora do modo de edição nem com outra ferramenta aberta.
+Define o texto que [Marca d’água](../guide/tools/watermark) repete sobre toda a imagem, ou remove a marca d’água com um texto vazio. Os espaços nas pontas do texto não contam, e uma quebra de linha vira um espaço. A marca d’água sempre cobre o resultado das outras alterações. Com a ferramenta Marca d’água aberta, muda o texto do seu campo, e [`confirmTool()`](#confirmtool) o mantém como uma única alteração. Senão, adiciona uma alteração, a menos que esse texto já esteja em uso. Não faz nada fora do modo de edição, com outra ferramenta aberta ou enquanto as alterações são aplicadas. Depois de aplicar com [`keepHistory: false`](./options#keephistory), a marca d’água faz parte da imagem, então um texto vazio não a remove mais.
 
 Lança um `RangeError` se `text` não for uma string ou se tiver mais de 100 caracteres.
 

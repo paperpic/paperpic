@@ -33,6 +33,9 @@ La visionneuse garde l’image source jusqu’à la fin de l’historique, même
 
 Quand votre application sait à quoi sert la copie, l’option [`watermark`](../../reference/options#watermark) propose le texte. Filigrane s’ouvre avec lui tant que l’image n’a pas de filigrane, et l’utilisateur peut le garder, le changer ou le retirer. L’option n’ajoute aucun filigrane à elle seule : l’utilisateur appuie toujours sur Filigrane, puis sur Terminé.
 
+:::tabs key:framework
+== JavaScript
+
 ```ts
 const pic = new PaperPic(container, {
   src: '/id-card.jpg',
@@ -41,13 +44,29 @@ const pic = new PaperPic(container, {
 })
 ```
 
+== Vue
+
+```vue
+<PaperPic src="/id-card.jpg" alt="Une pièce d’identité" watermark="Uniquement pour la location du 5 rue Principale" />
+```
+
+== React
+
+```tsx
+<PaperPic src="/id-card.jpg" alt="Une pièce d’identité" watermark="Uniquement pour la location du 5 rue Principale" />
+```
+
+:::
+
 ## Depuis le code
 
-Filigrane est dans la barre de modification par défaut, avec l’id `'watermark'` dans [`tools`](../../reference/options#tools). [`setWatermark()`](../../reference/methods#setwatermark) définit le texte depuis le code, et un texte vide retire le filigrane. Quand aucun outil n’est ouvert, elle ajoute tout de suite un changement :
+Filigrane est dans la barre de modification par défaut, avec l’id `'watermark'` dans [`tools`](../../reference/options#tools). [`setWatermark()`](../../reference/methods#setwatermark) définit le texte depuis le code, et un texte vide retire le filigrane. Quand aucun outil n’est ouvert, elle ajoute tout de suite un changement. Le mode d’édition ne commence qu’une fois l’image chargée : faites donc les deux appels sur [`load`](../../reference/events#load) :
 
 ```ts
-pic.edit()
-pic.setWatermark({ text: 'Uniquement pour la location du 5 rue Principale' })
+pic.on('load', () => {
+  pic.edit()
+  pic.setWatermark({ text: 'Uniquement pour la location du 5 rue Principale' })
+})
 ```
 
 Tant que Filigrane est ouvert, `setWatermark()` change le texte de son champ, et [`confirmTool()`](../../reference/methods#confirmtool) le garde comme un seul changement. Avec `toolbar: false`, le champ n’est pas à l’écran : recueillez le texte dans un champ à vous. Le `watermark` de l’[état](../../reference/state) contient le texte en vigueur, ou celui du champ tant que Filigrane est ouvert.

@@ -33,6 +33,9 @@ description: PaperPic の「透かし」ツールが、身分証のコピーの�
 
 コピーの用途がアプリでわかっているときは、[`watermark`](../../reference/options#watermark) オプションで文字を提案できます。画像に透かしがない間、「透かし」はその文字で開き、ユーザーはそのまま使うことも、変えることも、消すこともできます。このオプションだけでは透かしは入りません。ユーザーが「透かし」を押し、続いて「完了」を押す必要があります。
 
+:::tabs key:framework
+== JavaScript
+
 ```ts
 const pic = new PaperPic(container, {
   src: '/id-card.jpg',
@@ -41,13 +44,29 @@ const pic = new PaperPic(container, {
 })
 ```
 
+== Vue
+
+```vue
+<PaperPic src="/id-card.jpg" alt="身分証" watermark="本町 5 番地の賃貸契約専用" />
+```
+
+== React
+
+```tsx
+<PaperPic src="/id-card.jpg" alt="身分証" watermark="本町 5 番地の賃貸契約専用" />
+```
+
+:::
+
 ## コードから使う
 
-「透かし」は既定で編集バーにあり、[`tools`](../../reference/options#tools) での id は `'watermark'` です。[`setWatermark()`](../../reference/methods#setwatermark) はコードから文字を設定し、空の文字を渡すと透かしを消します。ツールが開いていなければ、すぐに 1 つの変更を加えます。
+「透かし」は既定で編集バーにあり、[`tools`](../../reference/options#tools) での id は `'watermark'` です。[`setWatermark()`](../../reference/methods#setwatermark) はコードから文字を設定し、空の文字を渡すと透かしを消します。ツールが開いていなければ、すぐに 1 つの変更を加えます。編集モードは画像の読み込みが終わってから始まるので、`edit()` と `setWatermark()` は [`load`](../../reference/events#load) で呼び出してください。
 
 ```ts
-pic.edit()
-pic.setWatermark({ text: '本町 5 番地の賃貸契約専用' })
+pic.on('load', () => {
+  pic.edit()
+  pic.setWatermark({ text: '本町 5 番地の賃貸契約専用' })
+})
 ```
 
 「透かし」が開いている間は、`setWatermark()` は入力欄の文字を変え、[`confirmTool()`](../../reference/methods#confirmtool) がそれを 1 つの変更として残します。`toolbar: false` のときは入力欄が画面にないので、独自の入力欄で文字を受け取ってください。[状態](../../reference/state)の `watermark` は有効な文字を持ち、「透かし」が開いている間は入力欄の文字を持ちます。

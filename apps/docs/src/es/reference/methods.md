@@ -261,7 +261,7 @@ Lanza un `RangeError` si `color` no es un [`RedactColor`](./types#redactcolor).
 function setWatermark(setting: { text?: string }): void
 ```
 
-Fija el texto que [Marca de agua](../guide/tools/watermark) repite sobre toda la imagen, o quita la marca de agua con un texto vacío. Los espacios de los extremos del texto no cuentan. La marca de agua siempre cubre el resultado de los demás cambios. Con Marca de agua abierta, cambia el texto de su campo, y [`confirmTool()`](#confirmtool) lo conserva como un solo cambio. Si no, añade un cambio, salvo que ese texto ya esté en uso. No hace nada fuera del modo de edición ni con otra herramienta abierta.
+Fija el texto que [Marca de agua](../guide/tools/watermark) repite sobre toda la imagen, o quita la marca de agua con un texto vacío. Los espacios de los extremos del texto no cuentan, y un salto de línea pasa a ser un espacio. La marca de agua siempre cubre el resultado de los demás cambios. Con Marca de agua abierta, cambia el texto de su campo, y [`confirmTool()`](#confirmtool) lo conserva como un solo cambio. Si no, añade un cambio, salvo que ese texto ya esté en uso. No hace nada fuera del modo de edición, con otra herramienta abierta o mientras se aplica. Después de aplicar con [`keepHistory: false`](./options#keephistory), la marca de agua forma parte de la imagen, así que un texto vacío ya no la quita.
 
 Lanza un `RangeError` si `text` no es un string o si tiene más de 100 caracteres.
 
