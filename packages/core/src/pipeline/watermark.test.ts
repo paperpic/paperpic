@@ -51,20 +51,20 @@ describe('drawWatermark', () => {
     expect(empty.fillText).not.toHaveBeenCalled()
   })
 
-  it('takes the direction from the first strong character of the text, not from the page', () => {
+  it('takes the direction that a field with dir="auto" gives the text, not the one of the page', () => {
+    // happy-dom does not resolve dir="auto", so this stands in for the browser, which the end-to-end tests check
+    const matches = vi.spyOn(Element.prototype, 'matches').mockImplementation(function (this: Element, selector: string) {
+      const field = this as HTMLInputElement
+      return selector === ':dir(rtl)' && field.dir === 'auto' && field.value === '!שלום'
+    })
     const direction = (text: string) => {
       const context = recordingContext()
       drawWatermark(context, { width: 100, height: 100 }, text)
       return context.direction
     }
-    expect(direction('Hi!')).toBe('ltr')
     expect(direction('!שלום')).toBe('rtl')
-    expect(direction('5 شارع النيل')).toBe('rtl')
-    expect(direction('123')).toBe('ltr')
-    // The marks of direction do not show, and count as strong
-    expect(direction('\u200FHi!')).toBe('rtl')
-    expect(direction('\u061CHi!')).toBe('rtl')
-    expect(direction('\u200E!שלום')).toBe('ltr')
+    expect(direction('Hi!')).toBe('ltr')
+    matches.mockRestore()
   })
 })
 
@@ -78,9 +78,10 @@ describe('the text of a watermark', () => {
     expect(visibleWatermark('  Copy ')).toBe('Copy')
     expect(visibleWatermark('\u200B\u200B')).toBe('')
     expect(visibleWatermark(' \u2060\t')).toBe('')
-    // An accent alone measures no width, so no repeat would show
-    expect(visibleWatermark('\u0301\u0308')).toBe('')
+    // An accent alone measures no width, so no repeat would show, unlike a vowel sign that takes room of its own
+    expect(visibleWatermark('\u0301\u20DD')).toBe('')
     expect(visibleWatermark('e\u0301')).toBe('e\u0301')
+    expect(visibleWatermark('\u093E')).toBe('\u093E')
     expect(visibleWatermark('\u200BCopy')).toBe('\u200BCopy')
   })
 })

@@ -189,3 +189,38 @@ test('scrolls the tools of a narrow edit bar sideways, so every tool stays in re
   await control(page, 'watermark').click()
   await expect(control(page, 'watermarkText')).toBeVisible()
 })
+
+test('draws the watermark in the direction that its field shows, in a page right to left', async ({ page }) => {
+  // Records each direction that a canvas takes, to compare it with the one of the field
+  await page.addInitScript(() => {
+    const property = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'direction')!
+    const seen: string[] = []
+    Object.assign(window, { directions: seen })
+    Object.defineProperty(CanvasRenderingContext2D.prototype, 'direction', {
+      get(this: CanvasRenderingContext2D) {
+        return property.get!.call(this)
+      },
+      set(this: CanvasRenderingContext2D, value: CanvasDirection) {
+        seen.push(value)
+        property.set!.call(this, value)
+      },
+    })
+  })
+  await page.goto('/')
+  await page.evaluate(() => document.documentElement.setAttribute('dir', 'rtl'))
+  const edit = control(page, 'edit')
+  await expect(edit).toBeEnabled()
+  await edit.click()
+  await control(page, 'watermark').click()
+  const field = control(page, 'watermarkText')
+  const drawn = () => page.evaluate(() => (window as unknown as { directions: string[] }).directions.at(-1))
+  // Each text turns the other way from the one before, so the last direction drawn is always this one's. A Roman
+  // numeral and the mark right to left are strong without being letters
+  for (const text of ['Hi!', '!שלום', 'Ⅰש', '\u200FHi!']) {
+    await field.fill(text)
+    const shown = await field.evaluate(element => element.matches(':dir(rtl)')
+      ? 'rtl'
+      : 'ltr')
+    await expect.poll(drawn).toBe(shown)
+  }
+})

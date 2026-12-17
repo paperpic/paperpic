@@ -12,17 +12,11 @@ const COLOR = 'rgb(128 128 128 / 50%)'
 const MEASURE_SIZE = 100
 
 /**
- * The characters that set the direction of a text, as `dir="auto"` takes them: letters, and the marks left to right,
- * right to left and of Arabic letters, which do not show.
- */
-const STRONG = /[\p{L}\u061C\u200E\u200F]/u
-/** The strong characters that make a text run right to left: the letters of those scripts, and their marks. */
-const RIGHT_TO_LEFT = /[\u200F\p{Script=Adlam}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Mandaic}\p{Script=Nko}\p{Script=Samaritan}\p{Script=Syriac}\p{Script=Thaana}]/u
-/**
  * Anything that takes room when it shows, unlike spaces, control characters, invisible ones such as a zero-width space,
- * and accents, which sit on another letter and alone measure no width.
+ * and the marks that sit on another letter, such as accents, which alone measure no width. The vowel signs that take
+ * room of their own, as in Devanagari, count.
  */
-const VISIBLE = /[^\p{Cc}\p{Default_Ignorable_Code_Point}\p{M}\p{White_Space}]/u
+const VISIBLE = /[^\p{Cc}\p{Default_Ignorable_Code_Point}\p{Me}\p{Mn}\p{White_Space}]/u
 
 /** The 2D context of a canvas on the page, or of one that the main thread created off screen. */
 type Context = Pick<CanvasRenderingContext2D, 'direction' | 'fillStyle' | 'fillText' | 'font' | 'measureText' | 'restore' | 'rotate' | 'save' | 'textAlign' | 'textBaseline' | 'translate'>
@@ -87,10 +81,15 @@ export function drawWatermark(context: Context, size: Size, text: string): void 
   context.restore()
 }
 
-/** The direction of a text, from its first strong character, as `dir="auto"` gives it. */
+/**
+ * The direction of a text as its field takes it with `dir="auto"`, from its first strong character. The browser knows
+ * the direction of every character, so a field off the page asks it, and both always agree.
+ */
 function textDirection(text: string): CanvasDirection {
-  const strong = STRONG.exec(text)?.[0]
-  return strong !== undefined && RIGHT_TO_LEFT.test(strong)
+  const field = document.createElement('input')
+  field.dir = 'auto'
+  field.value = text
+  return field.matches(':dir(rtl)')
     ? 'rtl'
     : 'ltr'
 }
