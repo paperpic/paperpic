@@ -277,8 +277,8 @@ La racine, `.paperpic`, porte aussi son état dans [`data-paperpic-status`, `dat
 L’interface s’adapte seule à son conteneur :
 
 - La barre d’outils se trouve à droite et défile quand la visionneuse est trop basse pour ses boutons. Elle se masque pendant la modification.
-- La barre de modification est une carte en bas avec deux lignes de hauteur fixe, ou une ligne dans une visionneuse d’au moins 38rem de large, donc l’image garde sa place quand un outil s’ouvre.
-- Sur les écrans tactiles, les boutons et les poignées mesurent au moins 44 pixels.
+- La barre de modification est une carte en bas avec deux lignes de hauteur fixe, ou une ligne dans une visionneuse d’au moins 38rem de large, donc l’image garde sa place quand un outil s’ouvre. Quand les outils ne tiennent pas, comme sur un téléphone étroit, ils défilent horizontalement, et un fondu au bord montre qu’il y en a d’autres.
+- Sur les écrans tactiles, les boutons et les poignées mesurent au moins 44 pixels. Sur un écran étroit, les outils de la barre de modification rétrécissent jusqu’à 36 pixels de large avant de défiler.
 
 ## Vos propres contrôles
 

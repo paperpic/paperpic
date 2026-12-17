@@ -45,6 +45,7 @@ On macOS, `Cmd` works like `Ctrl`. With the focus on a button, `Enter` presses t
 ## Touch screens
 
 - With `any-pointer: coarse`, buttons and handles measure at least 44 pixels. Any touch screen matches it, also on a laptop with a trackpad.
+- On a narrow screen, the tools of the edit bar shrink to 36 pixels wide before their row scrolls sideways. A fade at the edge of the row shows that more tools follow.
 - While a finger drags a corner, a magnifier shows the area under it.
 - A corner also moves without dragging: press its handle, and then tap where it goes. This works with a mouse too.
 - While the image is fitted, one finger scrolls the page, so the viewer does not trap people inside it. Once zoomed, it pans the image.

@@ -45,6 +45,7 @@ Unter macOS funktioniert `Cmd` wie `Strg`. Mit dem Fokus auf einer Schaltfläche
 ## Touchscreens
 
 - Mit `any-pointer: coarse` sind Schaltflächen und Griffe mindestens 44 Pixel groß. Jeder Touchscreen erfüllt das, auch an einem Laptop mit Touchpad.
+- Auf einem schmalen Bildschirm werden die Werkzeuge der Bearbeitungsleiste bis auf 36 Pixel schmaler, bevor ihre Zeile seitlich scrollt. Ein ausgeblendeter Rand der Zeile zeigt, dass weitere Werkzeuge folgen.
 - Während ein Finger eine Ecke zieht, zeigt eine Lupe den Bereich darunter.
 - Eine Ecke lässt sich auch ohne Ziehen verschieben: Drücke ihren Griff und tippe dann auf die neue Stelle. Das geht auch mit der Maus.
 - Solange das Bild eingepasst ist, scrollt ein Finger die Seite, der Viewer hält also niemanden gefangen. Ist es vergrößert, verschiebt er das Bild.
