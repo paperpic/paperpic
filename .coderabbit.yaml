@@ -47,9 +47,10 @@ reviews:
       instructions: |
         Each entry goes straight into CHANGELOG.md. It must say what changes for users of the
         package, not how the code changed, and name public APIs in backticks. Check that the bump
-        fits: patch for fixes and changes users cannot see, minor for new features, major only
-        for changes that force users to change their code. A breaking change needs migration
-        steps.
+        fits: patch for fixes and changes users cannot see, minor for new features. The packages
+        are in beta, at 0.x, and a major bump would release 1.0.0, which the maintainer has not
+        chosen yet. Until then, a change that forces users to change their code also takes
+        minor. A breaking change needs migration steps.
   # Built-in checks on every pull request. `warning` reports a failure without blocking the merge.
   pre_merge_checks:
     title:
