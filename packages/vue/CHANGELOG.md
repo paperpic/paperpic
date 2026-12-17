@@ -1,5 +1,18 @@
 # @paperpic/vue
 
+## 0.12.0
+
+### Minor Changes
+
+- [#176](https://github.com/paperpic/paperpic/pull/176) [`80d359f`](https://github.com/paperpic/paperpic/commit/80d359fc82d9d8e022584f696481f2177beb2c88) Thanks [@Unlooper](https://github.com/Unlooper)! - Add Watermark, a tool that repeats a line of text over the whole image, such as what a copy of an identity card is for. The user writes the text in a field of the edit bar, and the result carries it in its pixels after every other edit. The `watermark` option proposes a text that the user can keep, change or remove, and `setWatermark()` sets it from code. `getState().watermark` reports it, and the new labels `watermark`, `watermarkHint` and `watermarkText` name the button and the field. The tool id is `'watermark'`, and it joins the edit bar by default: pass `tools` without it to leave it out.
+  
+  Code that types a whole `PaperPicLabels` or `PaperPicIcons` object needs the new keys, and a `switch` that covers every `ToolId` needs a `'watermark'` case.
+
+### Patch Changes
+
+- Updated dependencies [[`80d359f`](https://github.com/paperpic/paperpic/commit/80d359fc82d9d8e022584f696481f2177beb2c88), [`80d359f`](https://github.com/paperpic/paperpic/commit/80d359fc82d9d8e022584f696481f2177beb2c88)]:
+  - @paperpic/core@0.12.0
+
 ## 0.11.0
 
 ### Minor Changes
