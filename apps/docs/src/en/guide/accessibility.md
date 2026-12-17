@@ -33,6 +33,7 @@ On macOS, `Cmd` works like `Ctrl`. With the focus on a button, `Enter` presses t
 - **Toolbar and edit bar.** Tab reaches each bar, and inside it the arrow keys move between the buttons, with `Home` and `End` for the first and the last.
 - **Handles.** With Crop or Straighten open, Tab moves between the handles: first the corners, and then the sides of Crop. The arrow keys move the focused one 1 screen pixel, or 10 with Shift. Screen readers hear these keys, and that Enter finishes, in the description of each handle.
 - **Rulers.** The rulers of Adjust and Clean up are native ranges: the arrow keys, `Page Up`, `Page Down`, `Home` and `End` move them. `Enter` keeps the value, as Done does, and `Esc` closes the tool without it.
+- **Field.** The field of Watermark keeps the other keys for its text, so the shortcuts of the viewer wait while it has the focus. `Enter` keeps the text, as Done does, and `Esc` closes the tool without it.
 
 ## Screen readers
 

@@ -51,6 +51,7 @@ Use these words in the Italian docs, so that each idea has one name on every pag
 | type, of TypeScript                              | tipo                        |
 | view mode                                        | modalità di visualizzazione |
 | viewer                                           | visualizzatore              |
+| watermark, the text over the image               | filigrana                   |
 | wrapper, such as `@paperpic/vue`                 | wrapper                     |
 | zoom                                             | zoomare                     |
 

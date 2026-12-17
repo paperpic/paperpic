@@ -52,6 +52,7 @@ Use these words in the French docs, so that each idea has one name on every page
 | type, of TypeScript                              | type                   |
 | view mode                                        | mode d’affichage       |
 | viewer                                           | visionneuse            |
+| watermark, the text over the image               | filigrane              |
 | wrapper, such as `@paperpic/vue`                 | wrapper                |
 | zoom                                             | zoomer                 |
 

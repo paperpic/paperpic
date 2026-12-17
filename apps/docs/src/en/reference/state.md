@@ -123,6 +123,7 @@ In Vue and React the viewer exists only once the component mounts, so the state 
 | `redaction`   | `{ color }`                                  | The color of Redact, a [`RedactColor`](./types#redactcolor): the one on its panel while it is open, and the one of the next area otherwise                                          |
 | `rotation`    | [`Rotation`](./types#rotation)               | How far the image on display is turned from `image`, in degrees clockwise                                                                                                           |
 | `status`      | `'empty' \| 'loading' \| 'ready' \| 'error'` | `'empty'` without `src`, `'loading'` while it loads, `'ready'` once it is on display, and `'error'` if it could not be loaded                                                       |
+| `watermark`   | `{ text }`                                   | The text that the watermark repeats over the image, or an empty string for none. While Watermark is open, it is the text of its field                                               |
 | `zoom`        | `number`                                     | Screen pixels per pixel of the image                                                                                                                                                |
 
 With a `rotation` of 90 or 270, the image on screen, and the result of Apply, have the width and the height of `image` swapped. [`maxOutputSize`](./options#maxoutputsize) can make the result smaller.

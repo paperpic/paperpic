@@ -51,6 +51,7 @@ Use these words in the Russian docs, so that each idea has one name on every pag
 | type, of TypeScript                              | тип                             |
 | view mode                                        | режим просмотра                 |
 | viewer                                           | просмотрщик                     |
+| watermark, the text over the image               | водяной знак                    |
 | wrapper, such as `@paperpic/vue`                 | обёртка                         |
 | zoom                                             | масштабировать                  |
 

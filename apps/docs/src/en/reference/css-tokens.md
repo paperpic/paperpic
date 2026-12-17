@@ -78,6 +78,7 @@ These classes are public: their names, and the elements they mark, stay stable b
 | `paperpic-button-primary` | Apply, and Done in every tool                                                                                    |
 | `paperpic-button-text`    | The buttons of the question before discarding the changes                                                        |
 | `paperpic-edit-bar`       | The edit bar, a card at the bottom while editing                                                                 |
+| `paperpic-edit-field`     | The text field of Watermark                                                                                      |
 | `paperpic-editing`        | The root, while editing                                                                                          |
 | `paperpic-handle`         | A handle of Crop, Straighten or Redact, such as a corner                                                         |
 | `paperpic-host`           | The element that the Vue and React components render around the viewer                                           |
@@ -114,7 +115,7 @@ The root, `.paperpic`, carries the state of the viewer in data attributes, so CS
 
 ## Controls {#controls}
 
-Every button, ruler and handle carries `data-paperpic-control`, with the key of its [label](./labels). Select it to style one control:
+Every button, ruler, field and handle carries `data-paperpic-control`, with the key of its [label](./labels). Select it to style one control:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -125,13 +126,14 @@ Every button, ruler and handle carries `data-paperpic-control`, with the key of 
 | Place                       | Values                                                                                                                                                       |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Toolbar                     | `edit`, `zoomIn`, `zoomOut`, `fitWidth`, `fitHeight`, `rotateLeft`, `rotateRight`, `download`                                                                |
-| Edit bar                    | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `undo`, `redo`, `apply`                                                 |
+| Edit bar                    | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `watermark`, `undo`, `redo`, `apply`                                    |
 | Adjust and Clean up         | `brightness` and `contrast`, the choices and their rulers, `finishOriginal`, `finishGray` and `finishMono`, the finishes, and `finishSensitivity`, its ruler |
 | Every tool                  | `cancelTool`, `confirm`                                                                                                                                      |
 | Crop, Straighten and Redact | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                              |
 | Crop                        | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                             |
 | Straighten                  | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                           |
 | Redact                      | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                                     |
+| Watermark                   | `watermarkText`, its field                                                                                                                                   |
 | Question before discarding  | `keepEditing`, `discard`                                                                                                                                     |
 
 `rotateLeft` names two buttons that never show at the same time: the one of a read-only viewer, which turns the display, and the one of the edit bar, which turns the image. So do `zoomIn` and `zoomOut`, in the toolbar and in a panel. `brightness` and `contrast` name a choice and its ruler, which show together: add `button` or `input` to the selector to tell them apart.

@@ -51,6 +51,7 @@ Use these words in the Chinese docs, so that each idea has one name on every pag
 | type, of TypeScript                              | 类型       |
 | view mode                                        | 查看模式   |
 | viewer                                           | 查看器     |
+| watermark, the text over the image               | 水印       |
 | wrapper, such as `@paperpic/vue`                 | 封装组件   |
 | zoom                                             | 缩放       |
 

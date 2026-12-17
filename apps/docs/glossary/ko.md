@@ -51,6 +51,7 @@ Use these words in the Korean docs, so that each idea has one name on every page
 | type, of TypeScript                              | 타입           |
 | view mode                                        | 보기 모드      |
 | viewer                                           | 뷰어           |
+| watermark, the text over the image               | 워터마크       |
 | wrapper, such as `@paperpic/vue`                 | 래퍼           |
 | zoom                                             | 확대/축소      |
 
