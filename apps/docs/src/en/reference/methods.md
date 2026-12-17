@@ -195,7 +195,7 @@ Mirrors the image left to right as it is on display, so after a quarter turn it 
 function openTool(id: ToolId): void
 ```
 
-Opens a tool with a panel: Crop (`'crop'`), Straighten (`'perspective'`), Adjust (`'adjust'`) or Clean up (`'finish'`), which chooses black and white as it opens when the finish is the original. The tool stays open until [`confirmTool()`](#confirmtool) or [`cancelTool()`](#canceltool). Meanwhile, no other edit can start, and Undo, Redo and Apply do nothing. It does nothing outside the edit mode, while another tool is open, for Adjust in black and white, and for Crop and Straighten while a preview is on its way. Straighten looks for the document as it opens, and places its corners on it [if it finds one](../guide/tools/straighten#finding-the-document).
+Opens a tool with a panel: Crop (`'crop'`), Straighten (`'perspective'`), Adjust (`'adjust'`), Clean up (`'finish'`), which chooses black and white as it opens when the finish is the original, or Watermark (`'watermark'`), which proposes the [`watermark`](./options#watermark) option while the image has no watermark. The tool stays open until [`confirmTool()`](#confirmtool) or [`cancelTool()`](#canceltool). Meanwhile, no other edit can start, and Undo, Redo and Apply do nothing. It does nothing outside the edit mode, while another tool is open, for Adjust in black and white, and for Crop and Straighten while a preview is on its way. Straighten looks for the document as it opens, and places its corners on it [if it finds one](../guide/tools/straighten#finding-the-document).
 
 Redact (`'redact'`) opens with corners too, as Crop does.
 
@@ -205,7 +205,7 @@ Redact (`'redact'`) opens with corners too, as Crop does.
 function confirmTool(): void
 ```
 
-Closes the open tool and adds what it chose to the edits, as `Enter` does: the selection of Crop or Straighten, or the settings of Adjust or Clean up, as one edit. In Straighten it does nothing until the viewer finds the document or a corner moves, and the `canConfirm` of the [state](./state) says when it can.
+Closes the open tool and adds what it chose to the edits, as `Enter` does: the selection of Crop or Straighten, or the settings of Adjust, Clean up or Watermark, as one edit. In Straighten it does nothing until the viewer finds the document or a corner moves, and the `canConfirm` of the [state](./state) says when it can.
 
 ### `cancelTool()`
 
@@ -254,6 +254,16 @@ function setRedaction(setting: { color?: RedactColor }): void
 Chooses the color that [Redact](../guide/tools/redact) covers with: `'black'`, the default, or `'white'`. While Redact is open, it changes the area on display, and [`confirmTool()`](#confirmtool) keeps it. Otherwise it is the color of the next area. It works in any mode.
 
 It throws a `RangeError` if `color` is not a [`RedactColor`](./types#redactcolor).
+
+### `setWatermark()`
+
+```ts
+function setWatermark(setting: { text?: string }): void
+```
+
+Sets the text that [Watermark](../guide/tools/watermark) repeats over the whole image, or removes the watermark with an empty text. Spaces at the ends of the text do not count, and a line break becomes a space. The watermark always covers the result of the other edits. While Watermark is open, it changes the text of its field, and [`confirmTool()`](#confirmtool) keeps it as one edit. Otherwise it adds one edit, unless the text is already in effect. It does nothing outside the edit mode, while another tool is open or while Apply runs. After an Apply with [`keepHistory: false`](./options#keephistory), the watermark is part of the image, so an empty text no longer removes it.
+
+It throws a `RangeError` if `text` is not a string, or if it is longer than 100 characters.
 
 ### `undo()`
 

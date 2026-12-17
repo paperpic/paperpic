@@ -33,6 +33,7 @@ Unter macOS funktioniert `Cmd` wie `Strg`. Mit dem Fokus auf einer Schaltfläche
 - **Werkzeugleiste und Bearbeitungsleiste.** Tab erreicht jede Leiste, und darin wechseln die Pfeiltasten zwischen den Schaltflächen, mit `Pos1` und `Ende` für die erste und die letzte.
 - **Griffe.** Bei offenem Zuschneiden oder Begradigen wechselt Tab zwischen den Griffen: erst den Ecken, dann den Seiten von Zuschneiden. Die Pfeiltasten bewegen den fokussierten um 1 Bildschirmpixel, mit Umschalt um 10. Screenreader hören diese Tasten, und dass die Eingabetaste abschließt, in der Beschreibung jedes Griffs.
 - **Skalen.** Die Skalen von Anpassen und Bereinigen sind native Schieberegler: Die Pfeiltasten, `Bild auf`, `Bild ab`, `Pos1` und `Ende` bewegen sie. `Enter` behält den Wert, wie die Schaltfläche Fertig, und `Esc` schließt das Werkzeug ohne ihn.
+- **Feld.** Das Feld von Wasserzeichen behält die übrigen Tasten für seinen Text, daher warten die Tastenkürzel des Viewers, solange es den Fokus hat. `Enter` behält den Text, wie die Schaltfläche Fertig, und `Esc` schließt das Werkzeug ohne ihn.
 
 ## Screenreader
 
@@ -44,6 +45,7 @@ Unter macOS funktioniert `Cmd` wie `Strg`. Mit dem Fokus auf einer Schaltfläche
 ## Touchscreens
 
 - Mit `any-pointer: coarse` sind Schaltflächen und Griffe mindestens 44 Pixel groß. Jeder Touchscreen erfüllt das, auch an einem Laptop mit Touchpad.
+- Auf einem schmalen Bildschirm werden die Werkzeuge der Bearbeitungsleiste bis auf 36 Pixel schmaler, bevor ihre Zeile seitlich scrollt. Ein ausgeblendeter Rand der Zeile zeigt, dass weitere Werkzeuge folgen.
 - Während ein Finger eine Ecke zieht, zeigt eine Lupe den Bereich darunter.
 - Eine Ecke lässt sich auch ohne Ziehen verschieben: Drücke ihren Griff und tippe dann auf die neue Stelle. Das geht auch mit der Maus.
 - Solange das Bild eingepasst ist, scrollt ein Finger die Seite, der Viewer hält also niemanden gefangen. Ist es vergrößert, verschiebt er das Bild.

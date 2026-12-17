@@ -277,8 +277,8 @@ A raiz, `.paperpic`, também leva seu estado em [`data-paperpic-status`, `data-p
 A interface se adapta sozinha ao contêiner:
 
 - A barra de ferramentas fica à direita e rola quando o visualizador é baixo demais para os botões dela. Ela se esconde durante a edição.
-- A barra de edição é um cartão embaixo com duas linhas de altura fixa, ou uma linha num visualizador com pelo menos 38rem de largura, então a imagem fica no lugar quando uma ferramenta abre.
-- Em telas sensíveis ao toque, botões e alças medem pelo menos 44 pixels.
+- A barra de edição é um cartão embaixo com duas linhas de altura fixa, ou uma linha num visualizador com pelo menos 38rem de largura, então a imagem fica no lugar quando uma ferramenta abre. Quando as ferramentas não cabem, como num celular estreito, elas rolam na horizontal, e um degradê na borda mostra que há mais.
+- Em telas sensíveis ao toque, botões e alças medem pelo menos 44 pixels. Numa tela estreita, as ferramentas da barra de edição encolhem até 36 pixels de largura antes de rolar.
 
 ## Os seus próprios controles
 

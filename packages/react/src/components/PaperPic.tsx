@@ -40,6 +40,7 @@ export function PaperPic({
   src,
   toolbar,
   tools,
+  watermark,
   wheelZoom,
 }: PaperPicProps) {
   const hostRef = useRef<HTMLDivElement>(null)
@@ -89,6 +90,7 @@ export function PaperPic({
       src,
       toolbar,
       tools,
+      watermark,
       wheelZoom,
     } satisfies Record<keyof PaperPicOptions, unknown>
     instanceRef.current?.setOptions(options)
@@ -107,6 +109,7 @@ export function PaperPic({
     src,
     toolbar,
     tools,
+    watermark,
     wheelZoom,
   ])
 

@@ -277,8 +277,8 @@ The root, `.paperpic`, also carries its state in [`data-paperpic-status`, `data-
 The interface adapts to its container on its own:
 
 - The toolbar sits at the right and scrolls when the viewer is too short for its buttons. It hides while editing.
-- The edit bar is a card at the bottom with two rows of fixed height, or one row in a viewer at least 38rem wide, so the image keeps its place when a tool opens.
-- On touch screens, buttons and handles grow to at least 44 pixels.
+- The edit bar is a card at the bottom with two rows of fixed height, or one row in a viewer at least 38rem wide, so the image keeps its place when a tool opens. Tools that do not fit, as on a narrow phone, scroll sideways, and a fade at the edge shows that more follow.
+- On touch screens, buttons and handles grow to at least 44 pixels. On a narrow screen, the tools of the edit bar shrink to 36 pixels wide before they scroll.
 
 ## Your own controls
 

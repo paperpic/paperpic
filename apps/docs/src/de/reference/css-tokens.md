@@ -78,6 +78,7 @@ Diese Klassen sind öffentlich: Ihre Namen, und die Elemente, die sie markieren,
 | `paperpic-button-primary` | Übernehmen, und Fertig in jedem Werkzeug                                                                                                    |
 | `paperpic-button-text`    | Die Schaltflächen der Frage vor dem Verwerfen der Änderungen                                                                                |
 | `paperpic-edit-bar`       | Die Bearbeitungsleiste, eine Karte unten beim Bearbeiten                                                                                    |
+| `paperpic-edit-field`     | Das Textfeld von Wasserzeichen                                                                                                              |
 | `paperpic-editing`        | Die Wurzel, während der Bearbeitung                                                                                                         |
 | `paperpic-handle`         | Ein Griff von Zuschneiden, Begradigen oder Abdecken, etwa an einer Ecke                                                                     |
 | `paperpic-host`           | Das Element, das die Vue- und React-Komponenten um den Viewer herum erzeugen                                                                |
@@ -114,7 +115,7 @@ Die Wurzel, `.paperpic`, trägt den Zustand des Viewers in Data-Attributen, dami
 
 ## Bedienelemente {#controls}
 
-Jede Schaltfläche, jede Skala und jeder Griff trägt `data-paperpic-control`, mit dem Schlüssel seiner [Beschriftung](./labels). Wähle ihn aus, um ein einzelnes Bedienelement zu gestalten:
+Jede Schaltfläche, jede Skala, jedes Feld und jeder Griff trägt `data-paperpic-control`, mit dem Schlüssel seiner [Beschriftung](./labels). Wähle ihn aus, um ein einzelnes Bedienelement zu gestalten:
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -125,13 +126,14 @@ Jede Schaltfläche, jede Skala und jeder Griff trägt `data-paperpic-control`, m
 | Ort                                  | Werte                                                                                                                                                       |
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Werkzeugleiste                       | `edit`, `zoomIn`, `zoomOut`, `fitWidth`, `fitHeight`, `rotateLeft`, `rotateRight`, `download`                                                               |
-| Bearbeitungsleiste                   | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `undo`, `redo`, `apply`                                                |
+| Bearbeitungsleiste                   | `cancel`, `crop`, `perspective`, `rotateLeft`, `flip`, `adjust`, `finish`, `redact`, `watermark`, `undo`, `redo`, `apply`                                   |
 | Anpassen und Bereinigen              | `brightness` und `contrast`, die Wahlen und ihre Skalen, `finishOriginal`, `finishGray` und `finishMono`, die Finishs, und `finishSensitivity`, seine Skala |
 | Jedes Werkzeug                       | `cancelTool`, `confirm`                                                                                                                                     |
 | Zuschneiden, Begradigen und Abdecken | `zoomIn`, `zoomOut`, `cornerTopLeft`, `cornerTopRight`, `cornerBottomRight`, `cornerBottomLeft`                                                             |
 | Zuschneiden                          | `sideTop`, `sideRight`, `sideBottom`, `sideLeft`                                                                                                            |
 | Begradigen                           | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                                          |
 | Abdecken                             | `redactArea`, `redactTurn`, `redactBlack`, `redactWhite`                                                                                                    |
+| Wasserzeichen                        | `watermarkText`, sein Feld                                                                                                                                  |
 | Frage vor dem Verwerfen              | `keepEditing`, `discard`                                                                                                                                    |
 
 `rotateLeft` benennt zwei Schaltflächen, die nie gleichzeitig erscheinen: die eines schreibgeschützten Viewers, die die Anzeige dreht, und die der Bearbeitungsleiste, die das Bild dreht. Ebenso `zoomIn` und `zoomOut`, in der Werkzeugleiste und in einem Bedienfeld. `brightness` und `contrast` benennen eine Wahl und ihre Skala, die gleichzeitig zu sehen sind: Ergänze `button` oder `input` im Selektor, um sie zu unterscheiden.

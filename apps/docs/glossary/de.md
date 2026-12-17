@@ -51,6 +51,7 @@ Use these words in the German docs, so that each idea has one name on every page
 | type, of TypeScript                              | Typ                |
 | view mode                                        | Ansichtsmodus      |
 | viewer                                           | Viewer             |
+| watermark, the text over the image               | Wasserzeichen      |
 | wrapper, such as `@paperpic/vue`                 | Wrapper            |
 | zoom                                             | zoomen             |
 

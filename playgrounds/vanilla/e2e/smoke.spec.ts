@@ -171,3 +171,56 @@ test('finds the corners of a document that the photo cuts off', async ({ page })
     expect(Math.abs(found.y / height - real.y), `${name}, down`).toBeLessThan(0.03)
   }
 })
+
+test('scrolls the tools of a narrow edit bar sideways, so every tool stays in reach', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/')
+  const edit = control(page, 'edit')
+  await expect(edit).toBeEnabled()
+  await edit.click()
+
+  // The first tool starts inside the row, and the others go on beyond it
+  const tools = page.locator('.paperpic-edit-tools')
+  const row = (await tools.boundingBox())!
+  expect((await control(page, 'crop').boundingBox())!.x).toBeGreaterThanOrEqual(row.x)
+  expect(await tools.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true)
+
+  // The click scrolls the last tool into view, which a bar that overflowed the viewer could not do
+  await control(page, 'watermark').click()
+  await expect(control(page, 'watermarkText')).toBeVisible()
+})
+
+test('draws the watermark in the direction that its field shows, in a page right to left', async ({ page }) => {
+  // Records each direction that a canvas takes, to compare it with the one of the field
+  await page.addInitScript(() => {
+    const property = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'direction')!
+    const seen: string[] = []
+    Object.assign(window, { directions: seen })
+    Object.defineProperty(CanvasRenderingContext2D.prototype, 'direction', {
+      get(this: CanvasRenderingContext2D) {
+        return property.get!.call(this)
+      },
+      set(this: CanvasRenderingContext2D, value: CanvasDirection) {
+        seen.push(value)
+        property.set!.call(this, value)
+      },
+    })
+  })
+  await page.goto('/')
+  await page.evaluate(() => document.documentElement.setAttribute('dir', 'rtl'))
+  const edit = control(page, 'edit')
+  await expect(edit).toBeEnabled()
+  await edit.click()
+  await control(page, 'watermark').click()
+  const field = control(page, 'watermarkText')
+  const drawn = () => page.evaluate(() => (window as unknown as { directions: string[] }).directions.at(-1))
+  // Each text turns the other way from the one before, so the last direction drawn is always this one's. A Roman
+  // numeral and the mark right to left are strong without being letters
+  for (const text of ['Hi!', '!שלום', 'Ⅰש', '\u200FHi!']) {
+    await field.fill(text)
+    const shown = await field.evaluate(element => element.matches(':dir(rtl)')
+      ? 'rtl'
+      : 'ltr')
+    await expect.poll(drawn).toBe(shown)
+  }
+})

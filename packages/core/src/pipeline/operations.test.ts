@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_SENSITIVITY, DEFAULT_SOFTNESS } from '../processing/threshold'
-import { adjustSetting, finishSetting, toneStep, toPipelineSteps, toPreviewSteps, trailingRotation } from './operations'
+import { adjustSetting, finishSetting, toneStep, toPipelineSteps, toPreviewSteps, trailingRotation, watermarkSetting } from './operations'
 
 const half = { x: 0, y: 0, width: 0.5, height: 0.5 }
 const right = { type: 'rotate', direction: 1 } as const
@@ -92,5 +92,41 @@ describe('settings of the tones', () => {
 
   it('go last in the steps, after the shape', () => {
     expect(toPipelineSteps([adjust, crop]).map(({ type }) => type)).toEqual(['crop', 'adjust'])
+  })
+})
+
+describe('the watermark', () => {
+  const mark = (text: string) => ({ type: 'watermark', text }) as const
+
+  it('starts with none, and takes its last edit, wherever it is in the list', () => {
+    expect(watermarkSetting([])).toBe('')
+    expect(watermarkSetting([
+      mark('Draft'),
+      crop,
+      mark('Only for the lease'),
+      right,
+    ])).toBe('Only for the lease')
+    expect(watermarkSetting([
+      mark('Draft'),
+      mark(''),
+    ])).toBe('')
+  })
+
+  it('changes no pixels of the steps, which keep their order around it', () => {
+    expect(toPipelineSteps([
+      mark('Copy'),
+      right,
+      crop,
+    ])).toEqual(toPipelineSteps([right, crop]))
+    expect(trailingRotation([
+      crop,
+      mark('Copy'),
+      right,
+    ])).toBe(90)
+    expect(toPreviewSteps([
+      crop,
+      mark('Copy'),
+      right,
+    ])).toEqual(toPreviewSteps([crop, right]))
   })
 })

@@ -15,7 +15,7 @@ La foto di un documento di solito ha bisogno di qualche ritocco prima di valere 
 
 L’immagine non cambia finché l’utente non preme Applica. Fino ad allora, i cambiamenti sono un elenco di cui il visualizzatore mostra l’anteprima.
 
-In un visualizzatore stretto, la barra di modifica ha due righe: in alto gli strumenti, o il pannello dello strumento aperto, e in basso Annulla a sinistra e Applica, o Fatto, a destra. Da 38rem di larghezza, tutto sta su una riga. In entrambi i casi la barra mantiene la sua altezza quando si apre uno strumento, così l’immagine resta al suo posto. Un punto segna Regola e Pulisci mentre la loro impostazione è in uso.
+In un visualizzatore stretto, la barra di modifica ha due righe: in alto gli strumenti, o il pannello dello strumento aperto, e in basso Annulla a sinistra e Applica, o Fatto, a destra. Da 38rem di larghezza, tutto sta su una riga. In entrambi i casi la barra mantiene la sua altezza quando si apre uno strumento, così l’immagine resta al suo posto. Un punto segna Regola, Pulisci e Filigrana mentre la loro impostazione è in uso.
 
 ## Strumenti
 
@@ -28,6 +28,7 @@ In un visualizzatore stretto, la barra di modifica ha due righe: in alto gli str
 | [Regola](./tools/adjust)                    | Cambia la luminosità e il contrasto                                        | `adjust`      |
 | [Pulisci](./tools/clean-up)                 | Trasforma il documento in grigio, o in un bianco e nero nitido senza ombre | `finish`      |
 | [Copri](./tools/redact)                     | Copre un’area con nero o bianco pieni                                      | `redact`      |
+| [Filigrana](./tools/watermark)              | Ripete una riga di testo su tutta l’immagine                               | `watermark`   |
 
 L’opzione [`tools`](../reference/options#tools) sceglie quali offre la barra di modifica:
 
@@ -71,9 +72,9 @@ export function Receipt() {
 
 :::
 
-Ritaglia, Raddrizza, Copri, Regola e Pulisci aprono un pannello al posto degli strumenti. Mentre uno di loro è aperto, gli altri strumenti, Annulla l’ultima azione, Ripeti e Applica sono disattivati. Fatto, o `Invio`, aggiunge ai cambiamenti ciò che è scelto nello strumento, e Annulla questo strumento, o `Esc`, lo scarta.
+Ritaglia, Raddrizza, Copri, Regola, Pulisci e Filigrana aprono un pannello al posto degli strumenti. Mentre uno di loro è aperto, gli altri strumenti, Annulla l’ultima azione, Ripeti e Applica sono disattivati. Fatto, o `Invio`, aggiunge ai cambiamenti ciò che è scelto nello strumento, e Annulla questo strumento, o `Esc`, lo scarta.
 
-Dentro un pannello, l’immagine appare come sarà il risultato, Pulisci compreso. Raddrizza è l’eccezione: mostra la foto senza il bianco e nero, così i bordi della carta restano visibili.
+Dentro un pannello, l’immagine appare come sarà il risultato, Pulisci e filigrana compresi. Ritaglia e Raddrizza la mostrano senza filigrana, che viene disposta di nuovo sull’immagine che lasciano, e Raddrizza mostra anche la foto senza il bianco e nero, così i bordi della carta restano visibili.
 
 ## Anteprima e risultato {#apply}
 

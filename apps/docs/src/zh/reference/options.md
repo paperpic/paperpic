@@ -74,6 +74,7 @@ pic.setOptions({ editable: false })
 | `'adjust'`      | 调整，用于亮度和对比度 |
 | `'finish'`      | 清理                   |
 | `'redact'`      | 遮盖                   |
+| `'watermark'`   | 水印                   |
 
 ### `wheelZoom`
 
@@ -126,6 +127,7 @@ pic.setOptions({ editable: false })
 | `rotateLeft`     | 只读查看器工具栏中的向左旋转 |
 | `rotateRight`    | 只读查看器工具栏中的向右旋转 |
 | `undo`           | 撤销                         |
+| `watermark`      | 水印                         |
 | `zoomIn`         | 放大                         |
 | `zoomOut`        | 缩小                         |
 
@@ -169,3 +171,10 @@ pic.setOptions({ editable: false })
 - **默认值：** `0.25`
 
 黑白在字母边缘保留多少灰色，这让文字更易读。使用 `0` 得到严格的黑白，文件更小，但细笔画会断开。
+
+### `watermark`
+
+- **类型：** `string`，最多 100 个字符
+- **默认值：** 无
+
+[水印](../guide/tools/watermark#propose)预设的文字，例如副本的用途。图片还没有水印时，“水印”会带着这段文字打开，用户可以保留、修改或删除它。它本身不会添加水印：要通过代码添加，请使用 [`setWatermark()`](./methods#setwatermark)。

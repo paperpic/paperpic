@@ -89,6 +89,9 @@ const pic = new PaperPic(container, {
 | `toolbar`           | Image controls                                                   | 供屏幕阅读器使用的工具栏名称                               |
 | `undo`              | Undo                                                             | “撤销”按钮                                                 |
 | `viewer`            | Image viewer                                                     | 供屏幕阅读器使用的、显示图片区域的名称                     |
+| `watermark`         | Watermark                                                        | “水印”按钮                                                 |
+| `watermarkHint`     | What is this copy for?                                           | 显示在“水印”的空输入框中，提示该写什么                     |
+| `watermarkText`     | Watermark text                                                   | 供屏幕阅读器使用的“水印”输入框名称                         |
 | `zoomIn`            | Zoom in                                                          | “放大”按钮，位于工具栏以及“裁剪”和“矫正”的面板中           |
 | `zoomLevel`         | Zoom 150%                                                        | 百分比的函数，通过工具栏或键盘缩放后朗读                   |
 | `zoomOut`           | Zoom out                                                         | “缩小”按钮，位于工具栏以及“裁剪”和“矫正”的面板中           |

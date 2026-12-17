@@ -123,6 +123,7 @@ Vue와 React에서는 컴포넌트가 마운트된 뒤에야 뷰어가 생깁니
 | `redaction`   | `{ color }`                                  | ‘가리기’의 색으로, [`RedactColor`](./types#redactcolor)입니다. 열려 있는 동안에는 패널의 색, 그 밖에는 다음 영역의 색입니다                                                               |
 | `rotation`    | [`Rotation`](./types#rotation)               | 화면 이미지가 `image`에서 시계 방향으로 회전한 각도                                                                                                                                       |
 | `status`      | `'empty' \| 'loading' \| 'ready' \| 'error'` | `src`가 없으면 `'empty'`, 불러오는 동안 `'loading'`, 화면에 보이면 `'ready'`, 불러오지 못하면 `'error'`                                                                                   |
+| `watermark`   | `{ text }`                                   | 워터마크가 이미지에 반복하는 문구로, 워터마크가 없으면 빈 문자열입니다. ‘워터마크’가 열려 있는 동안에는 입력란의 문구입니다                                                               |
 | `zoom`        | `number`                                     | 이미지 1픽셀당 화면 픽셀 수                                                                                                                                                               |
 
 `rotation`이 90이나 270이면, 화면 이미지와 적용 결과는 `image`의 너비와 높이가 서로 바뀝니다. [`maxOutputSize`](./options#maxoutputsize)로 결과가 더 작아질 수도 있습니다.

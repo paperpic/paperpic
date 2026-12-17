@@ -31,6 +31,7 @@ Users straighten, crop and clean up photos of receipts, invoices and other docum
 - ☀️ **Brightness and contrast** with a live ruler
 - 🧼 **Clean up** into gray, or into crisp black & white without shadows, with an adjustable sensitivity
 - ⬛ **Redact** an account number or a signature with solid black or white, written into the pixels of the result
+- 💧 **Watermark** a copy with what it is for, a line of text repeated over the whole image
 - ↩️ **Undo and redo** every edit, even after you apply, and get the result as a `Blob`
 - 💾 **Download** the image on display with an optional button
 - ⚡ **Off the main thread**: image processing runs in a Web Worker

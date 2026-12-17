@@ -74,6 +74,7 @@ Les outils que propose la barre de modification. Ils gardent l’ordre de ce tab
 | `'adjust'`      | Ajuster, pour la luminosité et le contraste |
 | `'finish'`      | Nettoyer                                    |
 | `'redact'`      | Masquer                                     |
+| `'watermark'`   | Filigrane                                   |
 
 ### `wheelZoom`
 
@@ -126,6 +127,7 @@ Chaque clé nomme une icône, et certaines icônes apparaissent sur deux boutons
 | `rotateLeft`     | Pivoter à gauche, dans la barre d’outils d’une visionneuse en lecture seule |
 | `rotateRight`    | Pivoter à droite, dans la barre d’outils d’une visionneuse en lecture seule |
 | `undo`           | Annuler la dernière action                                                  |
+| `watermark`      | Filigrane                                                                   |
 | `zoomIn`         | Zoom avant                                                                  |
 | `zoomOut`        | Zoom arrière                                                                |
 
@@ -169,3 +171,10 @@ Les proportions réelles du document, en largeur divisée par hauteur, comme `21
 - **Valeur par défaut :** `0.25`
 
 La quantité de gris que le noir et blanc garde au bord des lettres, ce qui les rend plus faciles à lire. Utilisez `0` pour un noir et blanc strict, qui donne des fichiers plus petits mais casse les traits fins.
+
+### `watermark`
+
+- **Type :** `string`, de 100 caractères au plus
+- **Valeur par défaut :** aucune
+
+Le texte que propose [Filigrane](../guide/tools/watermark#propose), comme l’usage prévu pour une copie. Filigrane s’ouvre avec lui tant que l’image n’a pas de filigrane, et l’utilisateur peut le garder, le changer ou le retirer. Elle n’ajoute aucun filigrane à elle seule : [`setWatermark()`](./methods#setwatermark) en ajoute un depuis le code.

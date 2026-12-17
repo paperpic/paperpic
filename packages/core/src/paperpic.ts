@@ -22,12 +22,13 @@ import { findDocument } from './pipeline/detection'
 import { downloadName, saveFile } from './pipeline/download'
 import { exportImage } from './pipeline/export'
 import { loadImage } from './pipeline/load-image'
-import { adjustSetting, FINISH_MODES, finishSetting, previewRedaction, REDACT_COLORS, toneStep, toPipelineSteps, toPreviewSteps, trailingRotation } from './pipeline/operations'
+import { adjustSetting, FINISH_MODES, finishSetting, previewRedaction, REDACT_COLORS, toneStep, toPipelineSteps, toPreviewSteps, trailingRotation, watermarkSetting } from './pipeline/operations'
 import { photoFrame } from './pipeline/photo-frame'
 import { renderPreview } from './pipeline/preview'
 import { PreviewQueue } from './pipeline/preview-queue'
 import { PipelineRunner } from './pipeline/runner'
 import { isShapeStep } from './pipeline/steps'
+import { assertWatermarkText, singleLine } from './pipeline/watermark'
 import { PAPER_SIZES } from './processing/paper'
 import { paintMagnifier } from './render/magnifier'
 import { Renderer } from './render/renderer'
@@ -36,6 +37,7 @@ import { createView, displayedSize, fitView, frameToViewport, overflows, panBy, 
 import { TOOLS } from './tools'
 import { adjustEdit, canAdjust } from './tools/adjust'
 import { confirmFinish, finishEdit, finishOperation, openFinish } from './tools/finish'
+import { openWatermark, watermarkEdit } from './tools/watermark'
 import { EditBar } from './ui/edit-bar'
 import { DEFAULT_ICONS } from './ui/icons'
 import { DEFAULT_LABELS } from './ui/labels'
@@ -46,7 +48,7 @@ const ZOOM_STEP = 1.25
 const ZOOM_TOLERANCE = 0.001
 const TOOLBAR_GAP = 16
 const NO_PREVIEW = JSON.stringify({ steps: [], tone: null })
-const NO_STEPS = JSON.stringify([])
+const NO_RESULT = JSON.stringify({ steps: [], watermark: '' })
 /** How close to the edge of the viewer a point can be and still count as on screen. */
 const REVEAL_MARGIN = 24
 
@@ -113,6 +115,11 @@ export interface PaperPicState {
   rotation: Rotation
   /** Whether there is an image, and whether it loaded. */
   status: 'empty' | 'loading' | 'ready' | 'error'
+  /**
+   * The text that the watermark repeats over the image, or an empty string for none. While Watermark is open, the text
+   * of its field, which Done would keep.
+   */
+  watermark: { text: string }
   /** Screen pixels per image pixel. */
   zoom: number
 }
@@ -223,11 +230,11 @@ export class PaperPic {
   private mode: PaperPicState['mode'] = 'view'
   private history: History<Operation> = createHistory()
   /**
-   * With `keepHistory`, the last Apply: its edits, which Cancel goes back to, the steps they make, which tell whether
-   * there is something new to apply, and its result, which the view mode shows. `null` until an Apply, and again once
+   * With `keepHistory`, the last Apply: its edits, which Cancel goes back to, the key of what they make, which tells
+   * whether there is something new to apply, and its result, which the view mode shows. `null` until an Apply, and again once
    * the history ends.
    */
-  private applied: { history: History<Operation>, result: LoadedImage, steps: string } | null = null
+  private applied: { edits: string, history: History<Operation>, result: LoadedImage } | null = null
   private busy = false
   /** What failed in the edit open, which the message on screen names until the next edit. */
   private failure: 'apply' | 'preview' | null = null
@@ -320,6 +327,7 @@ export class PaperPic {
         },
         setPaper: size => this.setPaper({ size }),
         setRedaction: color => this.setRedaction({ color }),
+        setWatermark: text => this.setWatermark({ text }),
         setAdjustment: (name, value, released) => {
           this.setAdjustments({ [name]: value })
           if (released) {
@@ -471,7 +479,7 @@ export class PaperPic {
   getState(): PaperPicState {
     const shown = this.shownImage()
     const draft = this.draft
-    // An open Adjust or Clean up reports what it shows, which Done would keep
+    // An open Adjust, Clean up or Watermark reports what it shows, which Done would keep
     const { mode, sensitivity } = draft?.tool === 'finish'
       ? draft.setting
       : finishSetting(this.history.done)
@@ -497,6 +505,11 @@ export class PaperPic {
       adjustments: { brightness, contrast },
       paper: { size: this.paperSize },
       redaction: { color: this.redactColor },
+      watermark: {
+        text: draft?.tool === 'watermark'
+          ? draft.setting.text
+          : watermarkSetting(this.history.done),
+      },
     }
   }
 
@@ -623,9 +636,9 @@ export class PaperPic {
   }
 
   /**
-   * Opens a tool: `crop`, `perspective` or `redact`, with their corners, or `adjust` or `finish`, with their panel. It stays open
-   * until `confirmTool()` or `cancelTool()`. Opening `finish` from the original chooses black and white, so the preview
-   * shows what it does. Opening `perspective` looks for the document, and places the corners on it if it finds one.
+   * Opens a tool: `crop`, `perspective` or `redact`, with their corners, or `adjust`, `finish` or `watermark`, with their
+   * panel. It stays open until `confirmTool()` or `cancelTool()`. Opening `finish` from the original chooses black and
+   * white, so the preview shows what it does. Opening `watermark` without a watermark proposes the `watermark` option. Opening `perspective` looks for the document, and places the corners on it if it finds one.
    * It does nothing outside the edit mode, while another tool is open, or for Crop, Straighten and Redact while a preview is on its way.
    *
    * @example
@@ -653,6 +666,14 @@ export class PaperPic {
         setting: openFinish(this.history.done),
       }
     }
+    else if (id === 'watermark') {
+      this.draft = {
+        tool: 'watermark',
+        setting: {
+          text: openWatermark(this.history.done, this.options.watermark),
+        },
+      }
+    }
     else if (tool.activate && this.canOpenFrameTool()) {
       this.session = {
         tool,
@@ -670,7 +691,7 @@ export class PaperPic {
         this.session.handle.focus()
       }
       else if (this.options.toolbar) {
-        this.editBar.focusRuler()
+        this.editBar.focusPanel()
       }
     }
     this.emit('change', this.getState())
@@ -692,15 +713,16 @@ export class PaperPic {
     const operation = this.session
       ? this.session.handle.confirm()
       : this.draftEdit()
-    this.closeTool()
-    if (operation) {
-      this.addOperation(operation)
-    }
-    else {
-      this.updatePreview()
-      this.refresh()
-      this.emit('change', this.getState())
-    }
+    this.closeTool(() => {
+      if (operation) {
+        this.addOperation(operation)
+      }
+      else {
+        this.updatePreview()
+        this.refresh()
+        this.emit('change', this.getState())
+      }
+    })
   }
 
   /** Closes the open tool without adding anything to the edits. */
@@ -794,6 +816,41 @@ export class PaperPic {
   }
 
   /**
+   * Sets the text that the watermark repeats over the whole image, such as what a copy is for, or removes the
+   * watermark with an empty string. It always covers the result of the other edits. Spaces at the ends of the text do
+   * not count, and a line break becomes a space. While Watermark is open, it changes the text of its field, which
+   * `confirmTool()` keeps as one edit. It does nothing outside the edit mode, while another tool is open or while Apply
+   * runs.
+   *
+   * @throws {RangeError} If `text` is not a text of up to 100 characters.
+   *
+   * @example
+   * pic.edit()
+   * pic.setWatermark({ text: 'Only for the lease of 5 Main Street' })
+   */
+  setWatermark({ text }: { text?: string }): void {
+    if (text === undefined) {
+      return
+    }
+    assertWatermarkText('text', text)
+    const line = singleLine(text)
+    if (this.draft?.tool === 'watermark') {
+      this.changeDraft({
+        tool: 'watermark',
+        setting: { text: line },
+      })
+      return
+    }
+    if (this.mode !== 'edit' || this.busy || this.openToolId()) {
+      return
+    }
+    const edit = watermarkEdit(line, this.history.done)
+    if (edit) {
+      this.addOperation(edit)
+    }
+  }
+
+  /**
    * Chooses the paper that the open Straighten gives its result the proportions of: `'a4'`, `'letter'`, `'card'` for an
    * ID or a bank card, or `'auto'`, the default, which takes `aspectRatio` or else an estimate. The paper stands or
    * lies as the corners do. It does nothing while Straighten is not open, which starts in `'auto'` each time.
@@ -879,6 +936,7 @@ export class PaperPic {
   async apply(): Promise<void> {
     const image = this.image
     const steps = toPipelineSteps(this.history.done)
+    const watermark = watermarkSetting(this.history.done)
     if (this.mode !== 'edit' || this.busy || this.openToolId() || !image || !this.hasChanges()) {
       return
     }
@@ -898,6 +956,7 @@ export class PaperPic {
         width: image.width,
         height: image.height,
         steps,
+        watermark,
         run: (source, pipelineSteps) => this.runner.run(source, pipelineSteps),
         source: this.source,
         output: this.options.output,
@@ -917,7 +976,7 @@ export class PaperPic {
         this.applied = {
           history: this.history,
           result: loaded,
-          steps: JSON.stringify(steps),
+          edits: this.resultKey(),
         }
         this.showStatus()
         this.resetView()
@@ -1048,7 +1107,23 @@ export class PaperPic {
       view: this.view,
       viewport: this.viewport,
       drawOverlay: this.session?.handle.drawOverlay,
+      watermark: this.shownWatermark(),
     }
+  }
+
+  /**
+   * The text of the watermark over the image on display, as the result will have it, or an empty string. The result of
+   * an Apply has it in its pixels already. Crop and Straighten show the image without it, because it is laid out again
+   * on the image that they leave.
+   */
+  private shownWatermark(): string {
+    const tool = this.session?.tool.id
+    if (this.mode !== 'edit' || tool === 'crop' || tool === 'perspective') {
+      return ''
+    }
+    return this.draft?.tool === 'watermark'
+      ? this.draft.setting.text
+      : watermarkSetting(this.history.done)
   }
 
   private toolHost(): ToolHost {
@@ -1116,7 +1191,7 @@ export class PaperPic {
       : this.draft !== null
   }
 
-  /** Shows other settings in the open Adjust or Clean up, without any edit. */
+  /** Shows other settings in the open Adjust, Clean up or Watermark, without any edit. */
   private changeDraft(draft: PanelDraft): void {
     if (JSON.stringify(draft) === JSON.stringify(this.draft)) {
       return
@@ -1127,7 +1202,7 @@ export class PaperPic {
     this.emit('change', this.getState())
   }
 
-  /** The edit that the open Adjust or Clean up would leave, or `null` if it changes nothing. */
+  /** The edit that the open Adjust, Clean up or Watermark would leave, or `null` if it changes nothing. */
   private draftEdit(): Operation | null {
     const draft = this.draft
     if (draft?.tool === 'adjust') {
@@ -1136,10 +1211,17 @@ export class PaperPic {
     if (draft?.tool === 'finish') {
       return confirmFinish(draft.setting, this.history.done, this.options.softness)
     }
+    if (draft?.tool === 'watermark') {
+      return watermarkEdit(draft.setting.text, this.history.done)
+    }
     return null
   }
 
-  private closeTool(): void {
+  /**
+   * Closes the open tool, and runs `settle` before the focus goes back to its button. A page that reacts to the focus,
+   * such as by applying, then finds the edit already in place.
+   */
+  private closeTool(settle?: () => void): void {
     const id = this.openToolId()
     if (!id) {
       return
@@ -1153,6 +1235,7 @@ export class PaperPic {
     this.draft = null
     this.paperSize = 'auto'
     this.editBar.setActiveTool(null)
+    settle?.()
     if (hadFocus && this.options.toolbar) {
       this.editBar.focus(id)
     }
@@ -1286,7 +1369,15 @@ export class PaperPic {
 
   /** Whether the edits differ from those of the last Apply, or from none before the first one, so Apply has something to do. */
   private hasChanges(): boolean {
-    return this.mode === 'edit' && JSON.stringify(toPipelineSteps(this.history.done)) !== (this.applied?.steps ?? NO_STEPS)
+    return this.mode === 'edit' && this.resultKey() !== (this.applied?.edits ?? NO_RESULT)
+  }
+
+  /** What the edits make of the image, as a key: the steps of its pixels, and the text of the watermark over them. */
+  private resultKey(): string {
+    return JSON.stringify({
+      steps: toPipelineSteps(this.history.done),
+      watermark: watermarkSetting(this.history.done),
+    })
   }
 
   /** The image on display: the result of the last Apply that kept its history while viewing, or else the preview of the edits, or the image. */

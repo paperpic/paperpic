@@ -123,6 +123,7 @@ export function Receipt() {
 | `redaction`   | `{ color }`                                  | “遮盖”的颜色，一个 [`RedactColor`](./types#redactcolor)：打开时是面板中的颜色，否则是下一个区域的颜色                                       |
 | `rotation`    | [`Rotation`](./types#rotation)               | 显示的图片相对于 `image` 顺时针旋转的角度                                                                                                   |
 | `status`      | `'empty' \| 'loading' \| 'ready' \| 'error'` | 没有 `src` 时为 `'empty'`，加载中为 `'loading'`，显示后为 `'ready'`，无法加载时为 `'error'`                                                 |
+| `watermark`   | `{ text }`                                   | 水印在图片上重复的文字，没有水印时为空字符串。“水印”打开时，是输入框中的文字                                                                |
 | `zoom`        | `number`                                     | 每个图片像素对应的屏幕像素数                                                                                                                |
 
 当 `rotation` 为 90 或 270 时，显示的图片和应用的结果会交换 `image` 的宽度和高度。[`maxOutputSize`](./options#maxoutputsize) 可能让结果更小。

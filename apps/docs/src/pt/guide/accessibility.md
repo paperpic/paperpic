@@ -33,6 +33,7 @@ No macOS, `Cmd` funciona como `Ctrl`. Com o foco num botão, `Enter` pressiona e
 - **Barra de ferramentas e barra de edição.** Tab chega a cada barra, e dentro dela as setas passam de um botão para outro, com `Home` e `End` para o primeiro e o último.
 - **Alças.** Com Recortar ou Endireitar aberto, Tab passa de uma alça para outra: primeiro os cantos, depois os lados de Recortar. As setas movem a que tem foco 1 pixel da tela, ou 10 com Shift. Os leitores de tela ouvem essas teclas, e que Enter conclui, na descrição de cada alça.
 - **Réguas.** As réguas do Ajustar e do Limpar são controles deslizantes nativos: as setas, `Page Up`, `Page Down`, `Home` e `End` as movem. `Enter` mantém o valor, como o botão Concluído, e `Esc` fecha a ferramenta sem ele.
+- **Campo.** O campo de Marca d’água fica com as outras teclas para o seu texto, então os atalhos do visualizador esperam enquanto ele tem o foco. `Enter` mantém o texto, como o botão Concluído, e `Esc` fecha a ferramenta sem ele.
 
 ## Leitores de tela
 
@@ -44,6 +45,7 @@ No macOS, `Cmd` funciona como `Ctrl`. Com o foco num botão, `Enter` pressiona e
 ## Telas sensíveis ao toque
 
 - Com `any-pointer: coarse`, botões e alças medem pelo menos 44 pixels. Qualquer tela sensível ao toque atende a isso, também em um notebook com trackpad.
+- Numa tela estreita, as ferramentas da barra de edição encolhem até 36 pixels de largura antes que a linha delas role na horizontal. Um degradê na borda da linha mostra que há mais ferramentas.
 - Enquanto um dedo arrasta um canto, uma lupa mostra a área embaixo dele.
 - Um canto também se move sem arrastar: pressione a alça dele e depois toque onde ele vai. Também funciona com mouse.
 - Enquanto a imagem está encaixada, um dedo rola a página, então o visualizador não prende ninguém. Com zoom, ele move a imagem.

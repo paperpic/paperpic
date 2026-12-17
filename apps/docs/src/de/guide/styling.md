@@ -277,8 +277,8 @@ Die Wurzel, `.paperpic`, trägt ihren Zustand auch in [`data-paperpic-status`, `
 Die Oberfläche passt sich ihrem Container von selbst an:
 
 - Die Werkzeugleiste sitzt rechts und scrollt, wenn der Viewer zu niedrig für ihre Schaltflächen ist. Beim Bearbeiten blendet sie sich aus.
-- Die Bearbeitungsleiste ist eine Karte unten mit zwei Zeilen fester Höhe, oder einer Zeile in einem Viewer ab 38rem Breite, damit das Bild an seinem Platz bleibt, wenn sich ein Werkzeug öffnet.
-- Auf Touchscreens sind Schaltflächen und Griffe mindestens 44 Pixel groß.
+- Die Bearbeitungsleiste ist eine Karte unten mit zwei Zeilen fester Höhe, oder einer Zeile in einem Viewer ab 38rem Breite, damit das Bild an seinem Platz bleibt, wenn sich ein Werkzeug öffnet. Passen die Werkzeuge nicht hinein, etwa auf einem schmalen Handy, scrollen sie seitlich, und ein ausgeblendeter Rand zeigt, dass weitere folgen.
+- Auf Touchscreens sind Schaltflächen und Griffe mindestens 44 Pixel groß. Auf einem schmalen Bildschirm werden die Werkzeuge der Bearbeitungsleiste bis auf 36 Pixel schmaler, bevor sie scrollen.
 
 ## Eigene Bedienelemente
 

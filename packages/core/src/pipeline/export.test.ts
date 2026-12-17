@@ -71,6 +71,7 @@ describe('exportImage with a crop', () => {
 
 describe('exportImage', () => {
   let drawImage: CanvasMocks['drawImage']
+  let fillText: CanvasMocks['fillText']
   let getImageData: CanvasMocks['getImageData']
   const toBlob = vi.fn()
   const image = {} as CanvasImageSource
@@ -87,6 +88,7 @@ describe('exportImage', () => {
     }))
     const canvas = stubCanvas()
     drawImage = canvas.drawImage
+    fillText = canvas.fillText
     getImageData = canvas.getImageData
     HTMLCanvasElement.prototype.toBlob = toBlob
   })
@@ -110,6 +112,19 @@ describe('exportImage', () => {
     expect(run.mock.calls[0]![1]).toEqual(steps)
     expect(result).toMatchObject({ width: 200, height: 400, type: 'image/jpeg' })
     expect(result.blob.type).toBe('image/jpeg')
+  })
+
+  it('draws the watermark over the result of the steps, before encoding it', async () => {
+    await exportImage({ ...request, watermark: 'Only for the lease' })
+    expect(fillText).toHaveBeenCalledWith('Only for the lease', expect.any(Number), expect.any(Number))
+    expect(run).toHaveBeenCalledBefore(fillText)
+    expect(fillText).toHaveBeenCalledBefore(toBlob)
+  })
+
+  it('draws no watermark without its text', async () => {
+    await exportImage({ ...request, watermark: '' })
+    await exportImage(request)
+    expect(fillText).not.toHaveBeenCalled()
   })
 
   it('reads the image at the limited size', async () => {

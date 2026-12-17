@@ -42,6 +42,7 @@ export type Operation
     | FinishSetting & { type: 'finish' }
     | Omit<AdjustStep, 'gray'>
     | { color: RedactColor, quad: Quad, type: 'redact' }
+    | { text: string, type: 'watermark' }
 
 /** The brightness and contrast in effect. */
 export type AdjustSetting = Omit<AdjustStep, 'gray' | 'type'>
@@ -121,6 +122,20 @@ export function toneStep(operations: readonly Operation[]): ToneStep | null {
         ...(gray && { gray }),
       }
     : null
+}
+
+/**
+ * The text that the watermark repeats over the result, or an empty string for none. Like the finish, it is a setting:
+ * its last edit decides, wherever it is in the list, and it covers the result of every other edit.
+ */
+export function watermarkSetting(operations: readonly Operation[]): string {
+  for (let index = operations.length - 1; index >= 0; index--) {
+    const operation = operations[index]!
+    if (operation.type === 'watermark') {
+      return operation.text
+    }
+  }
+  return ''
 }
 
 const UNIT_SQUARE = rectangleCorners(0, 0, 1, 1)

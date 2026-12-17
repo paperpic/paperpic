@@ -33,6 +33,7 @@ En macOS, `Cmd` funciona como `Ctrl`. Con el foco en un botón, `Enter` pulsa es
 - **Barra de herramientas y barra de edición.** Tab llega a cada barra, y dentro de ella las flechas pasan de un botón a otro, con `Inicio` y `Fin` para el primero y el último.
 - **Tiradores.** Con Recortar o Enderezar abierta, Tab pasa de un tirador a otro: primero las esquinas y luego los lados de Recortar. Las flechas mueven el que tiene el foco 1 píxel de pantalla, o 10 con Mayús. Los lectores de pantalla anuncian estas teclas, y que Intro termina, en la descripción de cada tirador.
 - **Reglas.** Las reglas de Ajustar y Limpiar son controles de rango nativos: las flechas, `Re Pág`, `Av Pág`, `Inicio` y `Fin` las mueven. `Enter` conserva el valor, como el botón Aceptar, y `Esc` cierra la herramienta sin él.
+- **Campo.** El campo de Marca de agua se queda con las demás teclas para su texto, así que los atajos del visor esperan mientras tiene el foco. `Enter` conserva el texto, como el botón Aceptar, y `Esc` cierra la herramienta sin él.
 
 ## Lectores de pantalla
 
@@ -44,6 +45,7 @@ En macOS, `Cmd` funciona como `Ctrl`. Con el foco en un botón, `Enter` pulsa es
 ## Pantallas táctiles
 
 - Con `any-pointer: coarse`, los botones y los tiradores miden al menos 44 píxeles. Cualquier pantalla táctil lo cumple, también en un portátil con trackpad.
+- En una pantalla estrecha, las herramientas de la barra de edición se estrechan hasta 36 píxeles de ancho antes de que su fila tenga scroll horizontal. Un difuminado en el borde de la fila indica que hay más herramientas.
 - Mientras un dedo arrastra una esquina, una lupa muestra la zona que tapa.
 - Una esquina también se mueve sin arrastrar: pulsa su tirador y luego toca donde va. También funciona con ratón.
 - Mientras la imagen está encajada, un dedo hace scroll en la página, así que el visor no deja a nadie atrapado dentro. Con zoom, desplaza la imagen.

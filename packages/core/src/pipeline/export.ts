@@ -3,6 +3,7 @@ import type { PipelineStep } from './steps'
 import { nextPaint } from './next-paint'
 import { pixelsToCanvas, readPixels, releaseCanvas } from './pixels'
 import { planRead } from './read-plan'
+import { drawWatermark } from './watermark'
 
 /**
  * The format of the image that editing produces.
@@ -42,6 +43,8 @@ export interface ExportRequest {
   run: (source: PixelBuffer, steps: readonly PipelineStep[]) => Promise<PixelBuffer>
   source: string | Blob | undefined
   steps: readonly PipelineStep[]
+  /** The text that the watermark repeats over the result, after every step, or an empty string for none. */
+  watermark?: string
   width: number
 }
 
@@ -75,8 +78,13 @@ export function resolveOutputType(source: string | Blob | undefined, output: Pap
     : DEFAULT_TYPE
 }
 
-function encode(pixels: PixelBuffer, type: string, quality: number): Promise<Blob> {
+/** Encodes the pixels, with the watermark drawn over them, since only a canvas can draw text. */
+function encode(pixels: PixelBuffer, watermark: string, type: string, quality: number): Promise<Blob> {
   const canvas = pixelsToCanvas(pixels)
+  const context = watermark && canvas.getContext('2d')
+  if (context) {
+    drawWatermark(context, pixels, watermark)
+  }
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => {
       releaseCanvas(canvas)
@@ -98,7 +106,7 @@ export async function exportImage(request: ExportRequest): Promise<ExportedImage
   const result = plan.steps.length > 0
     ? await request.run(pixels, plan.steps)
     : pixels
-  const blob = await encode(result, resolveOutputType(request.source, request.output, request.steps.some(({ type }) => type === 'threshold')), request.output?.quality ?? DEFAULT_QUALITY)
+  const blob = await encode(result, request.watermark ?? '', resolveOutputType(request.source, request.output, request.steps.some(({ type }) => type === 'threshold')), request.output?.quality ?? DEFAULT_QUALITY)
   return {
     blob,
     width: result.width,

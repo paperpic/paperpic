@@ -5,6 +5,7 @@ import type { Tool, ToolId } from '../tools/types'
 import type { PaperPicIcons } from './icons'
 import type { PaperPicLabels } from './labels'
 import { FINISH_MODES, REDACT_COLORS } from '../pipeline/operations'
+import { WATERMARK_MAX_LENGTH } from '../pipeline/watermark'
 import { PAPER_SIZES } from '../processing/paper'
 import { attachRovingFocus, createButton, nameButton, setIcon } from './button'
 import { DEFAULT_ICONS } from './icons'
@@ -35,6 +36,9 @@ const REDACT_LABELS = {
   black: 'redactBlack',
   white: 'redactWhite',
 } as const satisfies Record<RedactColor, keyof PaperPicLabels>
+
+/** The key code of a key press that an input method takes as part of a composition. */
+const COMPOSITION_KEY_CODE = 229
 
 /** A row of buttons that chooses one of its names, each with a text. */
 interface Choice<Name extends string> {
@@ -79,6 +83,8 @@ export interface EditBarCommands {
   setPaper: (size: PaperSize) => void
   /** Chooses the color that Redact covers with. */
   setRedaction: (color: RedactColor) => void
+  /** Changes the text that Watermark shows, as the user types it. */
+  setWatermark: (text: string) => void
   undo: () => void
   zoomIn: () => void
   zoomOut: () => void
@@ -106,6 +112,8 @@ export interface EditBarState {
   paper: { size: PaperSize }
   /** The color that Redact covers with. */
   redaction: { color: RedactColor }
+  /** The text of the watermark on display, which an open Watermark may still change. */
+  watermark: { text: string }
 }
 
 /** Creates a dot that marks a button whose setting is in effect. */
@@ -133,6 +141,8 @@ export class EditBar {
   private readonly finishes: Choice<FinishMode>
   private readonly papers: Choice<PaperSize>
   private readonly colors: Choice<RedactColor>
+  /** The text field of Watermark. */
+  private readonly watermarkField: HTMLInputElement
   private readonly inUse: HTMLElement
   /** Why Adjust cannot open in black and white, for screen readers. */
   private readonly adjustUnavailable: HTMLElement
@@ -183,7 +193,7 @@ export class EditBar {
     for (const tool of tools) {
       for (const action of tool.actions) {
         const button = createButton(action.id, () => commands.runTool(action.run))
-        if (tool.id === 'adjust' || tool.id === 'finish') {
+        if (tool.id === 'adjust' || tool.id === 'finish' || tool.id === 'watermark') {
           button.append(createDot())
         }
         this.toolButtons.push({ tool, id: action.id, button })
@@ -220,7 +230,26 @@ export class EditBar {
       brightness: new Ruler('brightness', true, (value, released) => commands.setAdjustment('brightness', value, released)),
       contrast: new Ruler('contrast', true, (value, released) => commands.setAdjustment('contrast', value, released)),
     }
-    panel.append(this.corners, ...Object.values(this.rulers).map(ruler => ruler.element))
+    this.watermarkField = document.createElement('input')
+    this.watermarkField.className = 'paperpic-edit-field'
+    this.watermarkField.dataset.paperpicControl = 'watermarkText'
+    this.watermarkField.type = 'text'
+    this.watermarkField.maxLength = WATERMARK_MAX_LENGTH
+    this.watermarkField.autocomplete = 'off'
+    // The text sets its own direction, as the watermark takes it, so a text such as "Hi!" reads the same in a page right
+    // to left
+    this.watermarkField.dir = 'auto'
+    this.watermarkField.enterKeyHint = 'done'
+    this.watermarkField.addEventListener('input', () => commands.setWatermark(this.watermarkField.value))
+    // The keys type here, so + does not zoom and Ctrl+Z undoes the typing. Enter and Esc go on, to close the tool,
+    // except while they confirm or cancel a composition, such as Japanese text. Safari reports the Enter that confirms
+    // one as not composing, with the key code 229 of a composition
+    this.watermarkField.addEventListener('keydown', (event) => {
+      if ((event.key !== 'Enter' && event.key !== 'Escape') || event.isComposing || event.keyCode === COMPOSITION_KEY_CODE) {
+        event.stopPropagation()
+      }
+    })
+    panel.append(this.corners, ...Object.values(this.rulers).map(ruler => ruler.element), this.watermarkField)
 
     const choice = document.createElement('div')
     choice.className = 'paperpic-edit-choice'
@@ -329,6 +358,8 @@ export class EditBar {
     for (const size of PAPER_SIZES) {
       this.papers.texts[size].textContent = labels[PAPER_LABELS[size]]
     }
+    this.watermarkField.setAttribute('aria-label', labels.watermarkText)
+    this.watermarkField.placeholder = labels.watermarkHint
     this.colors.element.setAttribute('aria-label', labels.redact)
     for (const color of REDACT_COLORS) {
       this.colors.texts[color].textContent = labels[REDACT_LABELS[color]]
@@ -382,7 +413,7 @@ export class EditBar {
   }
 
   /** Updates what the buttons allow, and what the panel of an open tool shows. */
-  update({ canUndo, canRedo, canApply, canConfirm, busy, canOpenTool, canZoomIn, canZoomOut, finish, adjustments, paper, redaction, hint }: EditBarState): void {
+  update({ canUndo, canRedo, canApply, canConfirm, busy, canOpenTool, canZoomIn, canZoomOut, finish, adjustments, paper, redaction, watermark, hint }: EditBarState): void {
     this.canApply = canApply
     this.busy = busy
     this.undoButton.setAttribute('aria-disabled', String(busy || !canUndo))
@@ -405,6 +436,9 @@ export class EditBar {
       if (tool.id === 'finish') {
         this.markInUse(button, finish.mode !== 'original')
       }
+      if (tool.id === 'watermark') {
+        this.markInUse(button, watermark.text.trim() !== '')
+      }
     }
     for (const mode of FINISH_MODES) {
       this.finishes.buttons[mode].setAttribute('aria-pressed', String(mode === finish.mode))
@@ -422,6 +456,11 @@ export class EditBar {
       this.rulers[name].set(adjustments[name])
       this.rulers[name].setDisabled(busy)
     }
+    // Only a text from elsewhere, such as `setWatermark()`, changes the field, so the caret stays where the user types
+    if (this.watermarkField.value !== watermark.text) {
+      this.watermarkField.value = watermark.text
+    }
+    this.watermarkField.disabled = busy
     this.showPanel()
   }
 
@@ -457,10 +496,16 @@ export class EditBar {
   }
 
   /**
-   * Moves the keyboard focus to the ruler of the open tool, if it has one, or else to its chosen finish, since a finish
-   * other than black and white disables the ruler.
+   * Moves the keyboard focus into the panel of the open tool: to the field of Watermark, with its text selected so
+   * typing replaces it, or to the ruler of the tool, or else to its chosen finish, since a finish other than black and
+   * white disables the ruler.
    */
-  focusRuler(): void {
+  focusPanel(): void {
+    if (this.activeTool?.id === 'watermark') {
+      this.watermarkField.focus()
+      this.watermarkField.select()
+      return
+    }
     const ruler = Object.values(this.rulers).find(candidate => !candidate.element.hidden)
     if (ruler && !ruler.input.disabled) {
       ruler.input.focus()
@@ -475,13 +520,13 @@ export class EditBar {
     this.showPanel()
   }
 
-  /** Shows the controls of the open tool: its corners or its ruler, and its name or its choice. */
+  /** Shows the controls of the open tool: its corners, its ruler or its field, and its name or its choice. */
   private showPanel(): void {
     const id = this.activeTool?.id
     const name = this.activeTool
       ? this.labels[this.activeTool.actions[0]!.id]
       : ''
-    // A tool with a selection has its corners in the panel, and a choice of its own, or else its name
+    // A tool with a selection has its corners in the panel. Below, a tool shows its choice, or else its name
     const hasCorners = this.activeTool?.activate !== undefined
     const choices: Partial<Record<ToolId, HTMLElement>> = {
       adjust: this.adjustments.element,
@@ -492,12 +537,13 @@ export class EditBar {
     const choice = id && choices[id]
     this.toolControls.setAttribute('aria-label', name)
     this.corners.hidden = !hasCorners
-    this.title.hidden = !hasCorners || Boolean(choice)
+    this.title.hidden = Boolean(choice)
     this.title.textContent = name
     for (const element of Object.values(choices)) {
       element.hidden = element !== choice
     }
     this.rulers.sensitivity.element.hidden = id !== 'finish'
+    this.watermarkField.hidden = id !== 'watermark'
     for (const name of ADJUSTMENTS) {
       this.rulers[name].element.hidden = id !== 'adjust' || name !== this.adjustment
       this.adjustments.buttons[name].setAttribute('aria-pressed', String(name === this.adjustment))

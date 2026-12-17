@@ -78,6 +78,7 @@ import '@paperpic/react/style.css'
 | `paperpic-button-primary` | 应用，以及每个工具中的完成                                   |
 | `paperpic-button-text`    | 放弃更改前的提问中的按钮                                     |
 | `paperpic-edit-bar`       | 编辑时位于底部的卡片式编辑栏                                 |
+| `paperpic-edit-field`     | “水印”的文字输入框                                           |
 | `paperpic-editing`        | 编辑时的根元素                                               |
 | `paperpic-handle`         | 裁剪、矫正和遮盖中的手柄，例如角点手柄                       |
 | `paperpic-host`           | Vue 和 React 组件在查看器外面创建的元素                      |
@@ -114,7 +115,7 @@ import '@paperpic/react/style.css'
 
 ## 控件 {#controls}
 
-每个按钮、刻度尺和手柄都带有 `data-paperpic-control`，值是它的[标签](./labels)的键。要只为一个控件设置样式，就选择它：
+每个按钮、刻度尺、输入框和手柄都带有 `data-paperpic-control`，值是它的[标签](./labels)的键。要只为一个控件设置样式，就选择它：
 
 ```css
 .paperpic-button[data-paperpic-control='edit'] {
@@ -125,13 +126,14 @@ import '@paperpic/react/style.css'
 | 位置             | 值                                                                                                                                      |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | 工具栏           | `edit`、`zoomIn`、`zoomOut`、`fitWidth`、`fitHeight`、`rotateLeft`、`rotateRight`、`download`                                           |
-| 编辑栏           | `cancel`、`crop`、`perspective`、`rotateLeft`、`flip`、`adjust`、`finish`、`redact`、`undo`、`redo`、`apply`                            |
+| 编辑栏           | `cancel`、`crop`、`perspective`、`rotateLeft`、`flip`、`adjust`、`finish`、`redact`、`watermark`、`undo`、`redo`、`apply`               |
 | 调整和清理       | `brightness` 和 `contrast`（选项及其刻度尺）、`finishOriginal`、`finishGray` 和 `finishMono`（效果）、`finishSensitivity`（它的刻度尺） |
 | 每个工具         | `cancelTool`、`confirm`                                                                                                                 |
 | 裁剪、矫正和遮盖 | `zoomIn`、`zoomOut`、`cornerTopLeft`、`cornerTopRight`、`cornerBottomRight`、`cornerBottomLeft`                                         |
 | 裁剪             | `sideTop`、`sideRight`、`sideBottom`、`sideLeft`                                                                                        |
 | 矫正             | `paperAuto`, `paperA4`, `paperLetter`, `paperCard`                                                                                      |
 | 遮盖             | `redactArea`、`redactTurn`、`redactBlack`、`redactWhite`                                                                                |
+| 水印             | `watermarkText`，它的输入框                                                                                                             |
 | 放弃前的提问     | `keepEditing`、`discard`                                                                                                                |
 
 `rotateLeft` 对应两个不会同时显示的按钮：只旋转显示的只读查看器的按钮，以及旋转图片本身的编辑栏按钮。`zoomIn` 和 `zoomOut`（工具栏和面板中）也是如此。`brightness` 和 `contrast` 对应一个选项及其刻度尺，两者同时显示：在选择器中加上 `button` 或 `input` 即可区分。

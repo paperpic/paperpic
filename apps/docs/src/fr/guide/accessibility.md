@@ -33,6 +33,7 @@ Sur macOS, `Cmd` fonctionne comme `Ctrl`. Quand un bouton a le focus, `Entrée` 
 - **Barre d’outils et barre de modification.** Tab atteint chaque barre, et dans la barre les flèches passent d’un bouton à l’autre, avec `Début` et `Fin` pour le premier et le dernier.
 - **Poignées.** Avec Recadrer ou Redresser ouvert, Tab passe d’une poignée à l’autre : d’abord les angles, puis les bords de Recadrer. Les flèches déplacent celle qui a le focus de 1 pixel d’écran, ou de 10 avec Maj. Les lecteurs d’écran entendent ces touches, et qu’Entrée termine, dans la description de chaque poignée.
 - **Règles.** Les règles d’Ajuster et de Nettoyer sont des curseurs natifs : les flèches, `Pg préc`, `Pg suiv`, `Début` et `Fin` les déplacent. `Entrée` garde la valeur, comme le bouton Terminé, et `Échap` ferme l’outil sans elle.
+- **Champ.** Le champ de Filigrane garde les autres touches pour son texte, donc les raccourcis de la visionneuse attendent tant qu’il a le focus. `Entrée` garde le texte, comme le bouton Terminé, et `Échap` ferme l’outil sans lui.
 
 ## Lecteurs d’écran
 
@@ -44,6 +45,7 @@ Sur macOS, `Cmd` fonctionne comme `Ctrl`. Quand un bouton a le focus, `Entrée` 
 ## Écrans tactiles
 
 - Avec `any-pointer: coarse`, les boutons et les poignées mesurent au moins 44 pixels. Tout écran tactile y répond, même sur un ordinateur portable avec pavé tactile.
+- Sur un écran étroit, les outils de la barre de modification rétrécissent jusqu’à 36 pixels de large avant que leur ligne défile horizontalement. Un fondu au bord de la ligne montre qu’il y a d’autres outils.
 - Pendant qu’un doigt fait glisser un coin, une loupe montre la zone sous le doigt.
 - Un coin se déplace aussi sans faire glisser : appuyez sur sa poignée, puis touchez l’endroit où il va. Cela fonctionne aussi à la souris.
 - Tant que l’image est adaptée, un doigt fait défiler la page, donc la visionneuse ne retient personne prisonnier. Une fois zoomée, il déplace l’image.

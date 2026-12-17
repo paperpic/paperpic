@@ -17,6 +17,7 @@ import rotateDocument from './icons/rotate-document.svg?raw'
 import rotateLeft from './icons/rotate-left.svg?raw'
 import rotateRight from './icons/rotate-right.svg?raw'
 import undo from './icons/undo.svg?raw'
+import watermark from './icons/watermark.svg?raw'
 import zoomIn from './icons/zoom-in.svg?raw'
 import zoomOut from './icons/zoom-out.svg?raw'
 
@@ -57,6 +58,8 @@ export interface PaperPicIcons {
   /** Rotate right in the toolbar of a read-only viewer. */
   rotateRight: string
   undo: string
+  /** Watermark. */
+  watermark: string
   zoomIn: string
   zoomOut: string
 }
@@ -82,6 +85,7 @@ export const DEFAULT_ICONS: PaperPicIcons = {
   rotateLeft,
   rotateRight,
   undo,
+  watermark,
   zoomIn,
   zoomOut,
 }

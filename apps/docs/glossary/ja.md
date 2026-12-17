@@ -51,6 +51,7 @@ Use these words in the Japanese docs, so that each idea has one name on every pa
 | type, of TypeScript                              | 型                       |
 | view mode                                        | 表示モード               |
 | viewer                                           | ビューアー               |
+| watermark, the text over the image               | 透かし                   |
 | wrapper, such as `@paperpic/vue`                 | ラッパー                 |
 | zoom                                             | ズーム                   |
 

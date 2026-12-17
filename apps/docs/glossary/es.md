@@ -54,6 +54,7 @@ Use these words in the Spanish docs, so that each idea has one name on every pag
 | type, of TypeScript                              | tipo                   |
 | view mode                                        | modo de visualización  |
 | viewer                                           | visor                  |
+| watermark, the text over the image               | marca de agua          |
 | wrapper, such as `@paperpic/vue`                 | wrapper                |
 | zoom                                             | hacer zoom             |
 

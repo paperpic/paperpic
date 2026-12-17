@@ -37,6 +37,7 @@ const allTools: ToolId[] = [
   'adjust',
   'finish',
   'redact',
+  'watermark',
 ]
 const checkedTools = shallowRef<ToolId[]>([...allTools])
 const tools = computed(() => allTools.filter(tool => checkedTools.value.includes(tool)))
@@ -327,7 +328,7 @@ onBeforeUnmount(() => setResult(null))
   accent-color: var(--vp-c-brand-1);
 }
 
-/* The tools wrap under their name, because seven of them do not fit in one line of the panel */
+/* The tools wrap under their name, because eight of them do not fit in one line of the panel */
 .options .field-block {
   flex-wrap: wrap;
   justify-content: flex-start;
