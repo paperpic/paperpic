@@ -51,7 +51,7 @@ describe('drawWatermark', () => {
     expect(empty.fillText).not.toHaveBeenCalled()
   })
 
-  it('takes the direction from the first letter of the text, not from the page', () => {
+  it('takes the direction from the first strong character of the text, not from the page', () => {
     const direction = (text: string) => {
       const context = recordingContext()
       drawWatermark(context, { width: 100, height: 100 }, text)
@@ -61,6 +61,10 @@ describe('drawWatermark', () => {
     expect(direction('!שלום')).toBe('rtl')
     expect(direction('5 شارع النيل')).toBe('rtl')
     expect(direction('123')).toBe('ltr')
+    // The marks of direction do not show, and count as strong
+    expect(direction('\u200FHi!')).toBe('rtl')
+    expect(direction('\u061CHi!')).toBe('rtl')
+    expect(direction('\u200E!שלום')).toBe('ltr')
   })
 })
 
@@ -74,6 +78,9 @@ describe('the text of a watermark', () => {
     expect(visibleWatermark('  Copy ')).toBe('Copy')
     expect(visibleWatermark('\u200B\u200B')).toBe('')
     expect(visibleWatermark(' \u2060\t')).toBe('')
+    // An accent alone measures no width, so no repeat would show
+    expect(visibleWatermark('\u0301\u0308')).toBe('')
+    expect(visibleWatermark('e\u0301')).toBe('e\u0301')
     expect(visibleWatermark('\u200BCopy')).toBe('\u200BCopy')
   })
 })
