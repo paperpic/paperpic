@@ -81,6 +81,7 @@
   .paperpic-edit-confirmation[hidden],
   .paperpic-edit-corners[hidden],
   .paperpic-edit-options[hidden],
+  .paperpic-edit-field[hidden],
   .paperpic-ruler[hidden] {
     display: none;
   }
@@ -212,7 +213,7 @@
       justify-content: center;
     }
 
-    /* The hint already says which tool is open */
+    /* The hint, or the field of Watermark, already says which tool is open */
     .paperpic-edit-title {
       display: none;
     }
@@ -532,6 +533,45 @@
   }
 
   /*
+   * The text field of Watermark. Its text is at least 16px, because Safari on iOS zooms the page into a field with a
+   * smaller one, and the border has the contrast of a control, 3:1, from the text color
+   */
+  .paperpic-edit-field {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: 2.25rem;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 0.625rem;
+    border: 1px solid color-mix(in srgb, var(--paperpic-color-text) 60%, transparent);
+    border-radius: var(--paperpic-radius);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: max(1em, 16px);
+  }
+
+  .paperpic-edit-field::placeholder {
+    color: inherit;
+    opacity: 0.7;
+  }
+
+  .paperpic-edit-field:focus {
+    outline: none;
+  }
+
+  .paperpic-edit-field:focus-visible {
+    border-color: var(--paperpic-color-accent);
+    outline: 1px solid var(--paperpic-color-accent);
+  }
+
+  .paperpic-edit-field:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /*
    * A ruler: a native range over tick marks, with its value above the needle. The needle keeps half its 1.5rem grip
    * in from each end, as the range places it, so the marks start and end there too.
    */
@@ -706,7 +746,8 @@
 
   /* Any touch screen, even on a laptop whose main pointer is a mouse or a trackpad */
   @media (any-pointer: coarse) {
-    .paperpic-button {
+    .paperpic-button,
+    .paperpic-edit-field {
       min-inline-size: 2.75rem;
       block-size: 2.75rem;
     }

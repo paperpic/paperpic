@@ -50,6 +50,7 @@ describe('validateOptions', () => {
       aspectRatio: 210 / 297,
       maxOutputSize: 2000,
       output: { quality: 1, type: 'image/webp' },
+      watermark: 'a'.repeat(100),
     })).not.toThrow()
     expect(() => validateOptions({
       softness: undefined,
@@ -85,6 +86,12 @@ describe('validateOptions', () => {
         output: { type: 'image/gif' },
       },
       'output.type must be \'image/jpeg\', \'image/png\', \'image/webp\', got \'image/gif\'',
+    ],
+    [
+      {
+        watermark: 'a'.repeat(101),
+      },
+      'watermark must be a text of up to 100 characters, got 101 characters',
     ],
   ])('names the option that is out of range in %j', (options, message) => {
     expect(() => validateOptions(options)).toThrow(RangeError)

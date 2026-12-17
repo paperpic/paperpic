@@ -1,0 +1,65 @@
+import { describe, expect, it, vi } from 'vitest'
+import { layoutWatermark } from '../processing/watermark'
+import { assertWatermarkText, drawWatermark, WATERMARK_MAX_LENGTH } from './watermark'
+
+/** A context that measures each letter as half the height of the font, and records what it draws. */
+function recordingContext() {
+  const context = {
+    font: '',
+    fillStyle: '',
+    textAlign: 'start' as CanvasTextAlign,
+    textBaseline: 'alphabetic' as CanvasTextBaseline,
+    save: vi.fn(),
+    restore: vi.fn(),
+    translate: vi.fn(),
+    rotate: vi.fn(),
+    fillText: vi.fn(),
+    measureText: vi.fn((text: string) => {
+      const size = Number(/(\d+(?:\.\d+)?)px/.exec(context.font)![1])
+      return { width: text.length * size / 2 } as TextMetrics
+    }),
+  }
+  return context
+}
+
+describe('drawWatermark', () => {
+  it('repeats the text along the layout, in half transparent gray', () => {
+    const context = recordingContext()
+    drawWatermark(context, { width: 1200, height: 800 }, 'Only for the lease')
+    const layout = layoutWatermark({ width: 1200, height: 800 }, 'Only for the lease'.length / 2)
+
+    expect(context.save).toHaveBeenCalledBefore(context.translate)
+    expect(context.translate).toHaveBeenCalledWith(600, 400)
+    expect(context.rotate).toHaveBeenCalledWith(layout.angle)
+    expect(context.fillText).toHaveBeenCalledTimes(layout.positions.length)
+    expect(context.fillText).toHaveBeenCalledWith('Only for the lease', layout.positions[0]!.x, layout.positions[0]!.y)
+    expect(context.font).toBe(`bold ${layout.fontSize}px sans-serif`)
+    expect(context.fillStyle).toBe('rgb(128 128 128 / 50%)')
+    expect([context.textAlign, context.textBaseline]).toEqual(['center', 'middle'])
+    expect(context.restore).toHaveBeenCalledOnce()
+  })
+
+  it('leaves out the spaces at the ends, and draws nothing for a text of spaces', () => {
+    const context = recordingContext()
+    drawWatermark(context, { width: 100, height: 100 }, '  Copy  ')
+    expect(context.fillText.mock.calls.every(([text]) => text === 'Copy')).toBe(true)
+
+    const empty = recordingContext()
+    drawWatermark(empty, { width: 100, height: 100 }, '   ')
+    expect(empty.save).not.toHaveBeenCalled()
+    expect(empty.fillText).not.toHaveBeenCalled()
+  })
+})
+
+describe('assertWatermarkText', () => {
+  it('accepts a text up to the limit, empty included', () => {
+    expect(() => assertWatermarkText('watermark', '')).not.toThrow()
+    expect(() => assertWatermarkText('watermark', 'a'.repeat(WATERMARK_MAX_LENGTH))).not.toThrow()
+  })
+
+  it('rejects a longer text, or one that is not a text, naming it', () => {
+    expect(() => assertWatermarkText('watermark', 'a'.repeat(WATERMARK_MAX_LENGTH + 1)))
+      .toThrow(new RangeError('watermark must be a text of up to 100 characters, got 101 characters'))
+    expect(() => assertWatermarkText('text', 42)).toThrow(new RangeError('text must be a text of up to 100 characters, got 42'))
+  })
+})

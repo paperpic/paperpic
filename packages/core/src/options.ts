@@ -4,6 +4,7 @@ import type { ToolId } from './tools/types'
 import type { PaperPicIcons } from './ui/icons'
 import type { PaperPicLabels } from './ui/labels'
 import { ENCODABLE } from './pipeline/export'
+import { assertWatermarkText } from './pipeline/watermark'
 import { ALL_TOOL_IDS } from './tools'
 
 /**
@@ -54,11 +55,16 @@ export interface PaperPicOptions {
   toolbar?: boolean
   /** Which tools the edit bar offers. By default, all of them. It only chooses the buttons: the methods work with every tool. */
   tools?: readonly ToolId[]
+  /**
+   * The text that Watermark proposes, such as what a copy is for, up to 100 characters. Watermark opens with it when
+   * the image has no watermark yet, and the user can keep it, change it or remove it. It adds no watermark by itself.
+   */
+  watermark?: string
   /** Whether the wheel zooms. Turn it off when the viewer sits in a long page. */
   wheelZoom?: boolean
 }
 
-type OptionalOption = 'icons' | 'labels' | 'output' | 'maxOutputSize' | 'aspectRatio' | 'softness' | 'filename'
+type OptionalOption = 'icons' | 'labels' | 'output' | 'maxOutputSize' | 'aspectRatio' | 'softness' | 'filename' | 'watermark'
 
 /** The options in use: each one with its value, or its default. `src` is not one, because the viewer tracks it apart. */
 export type ResolvedOptions = Required<Omit<PaperPicOptions, 'src' | OptionalOption>> & Pick<PaperPicOptions, OptionalOption>
@@ -78,6 +84,7 @@ export const DEFAULT_OPTIONS: ResolvedOptions = {
   softness: undefined,
   toolbar: true,
   tools: ALL_TOOL_IDS,
+  watermark: undefined,
   wheelZoom: true,
 }
 
@@ -125,7 +132,7 @@ function assertInRange(name: string, value: number | undefined, valid: (value: n
  *
  * @throws {RangeError} If an option is out of its range.
  */
-export function validateOptions({ aspectRatio, maxOutputSize, output, softness }: PaperPicOptions): void {
+export function validateOptions({ aspectRatio, maxOutputSize, output, softness, watermark }: PaperPicOptions): void {
   assertInRange('softness', softness, value => value >= 0 && value <= 1, 'between 0 and 1')
   assertInRange('aspectRatio', aspectRatio, value => value > 0 && Number.isFinite(value), 'width divided by height, such as 210 / 297 for A4')
   assertInRange('maxOutputSize', maxOutputSize, value => value > 0, 'a positive number of pixels')
@@ -133,5 +140,8 @@ export function validateOptions({ aspectRatio, maxOutputSize, output, softness }
   const type = output?.type
   if (type !== undefined && type !== null && !ENCODABLE.has(type)) {
     throw new RangeError(`output.type must be ${[...ENCODABLE].map(name => `'${name}'`).join(', ')}, got '${type}'`)
+  }
+  if (watermark !== undefined && watermark !== null) {
+    assertWatermarkText('watermark', watermark)
   }
 }

@@ -2262,6 +2262,234 @@ describe('editing', () => {
     })
   })
 
+  describe('watermarking', () => {
+    const watermark = () => bar().querySelector<HTMLButtonElement>('.paperpic-edit-tools [aria-label="Watermark"]')!
+    const field = () => bar().querySelector<HTMLInputElement>('[data-paperpic-control="watermarkText"]')!
+    const dot = () => watermark().querySelector<HTMLElement>('.paperpic-edit-dot')!
+    const type = (text: string) => {
+      field().value = text
+      field().dispatchEvent(new Event('input', { bubbles: true }))
+    }
+    let fillText: Mock<(text: string, x: number, y: number) => void>
+    /** The texts that the last paint repeated over the image. */
+    const painted = () => {
+      fillText.mockClear()
+      runFrames()
+      return new Set(fillText.mock.calls.map(([text]) => text))
+    }
+
+    beforeEach(() => {
+      // A 2D context that takes any call, and records the text it draws
+      fillText = vi.fn()
+      const context = new Proxy({
+        fillText,
+        measureText: (text: string) => ({ width: text.length * 50 }),
+      } as Record<string | symbol, unknown>, {
+        get: (target, name) => {
+          target[name] ??= vi.fn()
+          return target[name]
+        },
+      })
+      vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context as unknown as CanvasRenderingContext2D)
+      mocks.renderPreview.mockImplementation(async () => ({
+        ...preview(),
+        width: 600,
+        height: 250,
+      }))
+      pic.edit()
+    })
+
+    afterEach(() => {
+      vi.restoreAllMocks()
+    })
+
+    it('opens a panel with an empty field, and no edit yet', () => {
+      watermark().click()
+      expect(pic.getState()).toMatchObject({
+        activeTool: 'watermark',
+        watermark: { text: '' },
+        canConfirm: true,
+        canUndo: false,
+      })
+      expect(field().hidden).toBe(false)
+      expect(field().value).toBe('')
+      expect(bar().querySelector<HTMLElement>('.paperpic-edit-title')!.textContent).toBe('Watermark')
+      expect(mocks.renderPreview).not.toHaveBeenCalled()
+    })
+
+    it('proposes the text of the option, selected, but adds nothing by itself', () => {
+      pic.setOptions({ watermark: 'Only for the lease' })
+      expect(pic.getState().watermark.text).toBe('')
+      expect(painted().size).toBe(0)
+
+      container.querySelector<HTMLElement>('.paperpic-viewport')!.focus()
+      watermark().click()
+      expect(field().value).toBe('Only for the lease')
+      expect(document.activeElement).toBe(field())
+      expect([field().selectionStart, field().selectionEnd]).toEqual([0, 18])
+      expect(pic.getState().watermark.text).toBe('Only for the lease')
+    })
+
+    it('repeats the text over the image as the user types, and leaves one edit on Done', () => {
+      watermark().click()
+      onChange.mockClear()
+      type('Only for ')
+      type('Only for the bank ')
+      expect(pic.getState()).toMatchObject({
+        watermark: { text: 'Only for the bank ' },
+        canUndo: false,
+      })
+      expect(onChange).toHaveBeenCalledTimes(2)
+      expect(painted()).toEqual(new Set(['Only for the bank']))
+
+      button('Done').click()
+      expect(pic.getState()).toMatchObject({
+        activeTool: null,
+        watermark: { text: 'Only for the bank' },
+        canUndo: true,
+        canApply: true,
+      })
+      expect(dot().hidden).toBe(false)
+      expect(painted()).toEqual(new Set(['Only for the bank']))
+      // The text needs no other pixels
+      expect(mocks.renderPreview).not.toHaveBeenCalled()
+
+      pic.undo()
+      expect(pic.getState()).toMatchObject({
+        watermark: { text: '' },
+        canApply: false,
+      })
+      expect(dot().hidden).toBe(true)
+      expect(painted().size).toBe(0)
+    })
+
+    it('leaves the image as it was with Cancel', () => {
+      watermark().click()
+      type('Copy')
+      button('Cancel this tool').click()
+      expect(pic.getState()).toMatchObject({
+        activeTool: null,
+        watermark: { text: '' },
+        canUndo: false,
+      })
+      expect(painted().size).toBe(0)
+    })
+
+    it('leaves no edit when the text does not change, and removes the watermark with an empty field', () => {
+      pic.setWatermark({ text: 'Copy' })
+      pic.openTool('watermark')
+      type('Copy  ')
+      pic.confirmTool()
+      pic.undo()
+      expect(pic.getState()).toMatchObject({
+        watermark: { text: '' },
+        canUndo: false,
+      })
+      pic.redo()
+
+      pic.openTool('watermark')
+      type('   ')
+      pic.confirmTool()
+      expect(pic.getState()).toMatchObject({
+        watermark: { text: '' },
+        canApply: false,
+      })
+    })
+
+    it('types the keys of the viewer into the field, and closes with Enter or Esc', () => {
+      watermark().click()
+      const zoom = pic.getState().zoom
+      press('+', {}, field())
+      press('z', { ctrlKey: true }, field())
+      expect(pic.getState().zoom).toBe(zoom)
+
+      type('Copy')
+      press('Enter', {}, field())
+      expect(pic.getState()).toMatchObject({
+        activeTool: null,
+        watermark: { text: 'Copy' },
+      })
+
+      watermark().click()
+      type('Draft')
+      press('Escape', {}, field())
+      expect(pic.getState()).toMatchObject({
+        activeTool: null,
+        watermark: { text: 'Copy' },
+      })
+    })
+
+    it('sets the text from code, or changes the field while the tool is open', () => {
+      pic.setWatermark({ text: '  Only for the lease ' })
+      expect(pic.getState()).toMatchObject({
+        watermark: { text: 'Only for the lease' },
+        canUndo: true,
+      })
+
+      pic.openTool('watermark')
+      pic.setWatermark({ text: 'Only for the bank' })
+      expect(field().value).toBe('Only for the bank')
+      expect(pic.getState()).toMatchObject({
+        watermark: { text: 'Only for the bank' },
+        activeTool: 'watermark',
+      })
+      pic.confirmTool()
+
+      pic.setWatermark({ text: '' })
+      expect(pic.getState().watermark.text).toBe('')
+      expect(() => pic.setWatermark({
+        text: 'a'.repeat(101),
+      })).toThrow(RangeError)
+    })
+
+    it('does nothing from code outside the edit mode, or while another tool is open', () => {
+      pic.openTool('adjust')
+      pic.setWatermark({ text: 'Copy' })
+      pic.cancelTool()
+      pic.cancel()
+      pic.setWatermark({ text: 'Copy' })
+      expect(pic.getState().watermark.text).toBe('')
+    })
+
+    it('shows the image without the text in Crop and Straighten, which change its shape, and with it in Redact', async () => {
+      pic.setWatermark({ text: 'Copy' })
+      pic.openTool('crop')
+      expect(painted().size).toBe(0)
+      pic.cancelTool()
+
+      pic.openTool('perspective')
+      await flush()
+      expect(painted().size).toBe(0)
+      pic.cancelTool()
+
+      pic.openTool('redact')
+      expect(painted()).toEqual(new Set(['Copy']))
+    })
+
+    it('applies the text over the result, which then has it in its pixels', async () => {
+      pic.setWatermark({ text: 'Only for the lease' })
+      const applying = pic.apply()
+      await flush()
+      await finishLoading()
+      await applying
+      expect(mocks.exportImage).toHaveBeenCalledWith(expect.objectContaining({
+        steps: [],
+        watermark: 'Only for the lease',
+      }))
+      expect(pic.getState().mode).toBe('view')
+      expect(painted().size).toBe(0)
+
+      // The history stays, and Edit goes on with the same text
+      pic.edit()
+      expect(pic.getState()).toMatchObject({
+        watermark: { text: 'Only for the lease' },
+        canApply: false,
+      })
+      pic.setWatermark({ text: 'Only for the bank' })
+      expect(pic.getState().canApply).toBe(true)
+    })
+  })
+
   it('offers only the chosen tools', () => {
     pic.edit()
     pic.setOptions({ tools: [] })

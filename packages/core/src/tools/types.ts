@@ -13,7 +13,7 @@ import type { PaperPicLabels } from '../ui/labels'
  *
  * @see https://paperpic.dev/reference/options#tools
  */
-export type ToolId = 'adjust' | 'crop' | 'finish' | 'flip' | 'perspective' | 'redact' | 'rotate'
+export type ToolId = 'adjust' | 'crop' | 'finish' | 'flip' | 'perspective' | 'redact' | 'rotate' | 'watermark'
 
 /** What a button of a tool can do to the edit in progress. */
 export interface ToolContext {
@@ -27,7 +27,7 @@ export interface ToolAction {
   /** Its icon, when it is not the one named by `id`. */
   icon?: 'rotateDocument'
   /** Its key in `PaperPicLabels`, which its `data-paperpic-control` also holds, and in `PaperPicIcons`. */
-  id: 'adjust' | 'crop' | 'finish' | 'flip' | 'perspective' | 'redact' | 'rotateLeft'
+  id: 'adjust' | 'crop' | 'finish' | 'flip' | 'perspective' | 'redact' | 'rotateLeft' | 'watermark'
   run: (context: ToolContext) => void
 }
 
@@ -110,9 +110,11 @@ export interface Tool {
 export type FinishPanelSetting = Pick<FinishSetting, 'mode' | 'sensitivity'>
 
 /**
- * What an open Adjust or Clean up shows, before Done turns it into one edit. These tools have a panel of settings
- * instead of a selection, so the viewer keeps their draft apart from the edits.
+ * What an open Adjust, Clean up or Watermark shows, before Done turns it into one edit. These tools have a panel of
+ * settings instead of a selection, so the viewer keeps their draft apart from the edits.
  */
 export type PanelDraft
   = | { setting: AdjustSetting, tool: 'adjust' }
     | { setting: FinishPanelSetting, tool: 'finish' }
+    /** The text of the field, as the user types it, with any spaces at its ends. */
+    | { setting: { text: string }, tool: 'watermark' }

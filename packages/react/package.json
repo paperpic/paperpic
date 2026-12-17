@@ -27,6 +27,7 @@
     "threshold",
     "shadow-removal",
     "redaction",
+    "watermark",
     "zoom",
     "image-processing",
     "web-worker",

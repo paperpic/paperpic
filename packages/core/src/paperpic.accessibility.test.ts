@@ -177,6 +177,46 @@ describe('accessibility', () => {
     expect(await audit()).toEqual([])
   })
 
+  it('has no violations with the named field of Watermark, which takes the focus', async () => {
+    await finishLoading()
+    pic.edit()
+    button('Watermark').focus()
+    button('Watermark').click()
+    const field = container.querySelector<HTMLInputElement>('[data-paperpic-control="watermarkText"]')!
+    expect(field.getAttribute('aria-label')).toBe('Watermark text')
+    expect(document.activeElement).toBe(field)
+    expect(await audit()).toEqual([])
+  })
+
+  it('confirms and cancels Watermark from its field with Enter and Esc', async () => {
+    await finishLoading()
+    pic.edit()
+    button('Watermark').focus()
+    button('Watermark').click()
+    const field = container.querySelector<HTMLInputElement>('[data-paperpic-control="watermarkText"]')!
+    field.value = 'Only for the lease'
+    field.dispatchEvent(new Event('input', { bubbles: true }))
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    expect(pic.getState().activeTool).toBeNull()
+    expect(pic.getState().watermark.text).toBe('Only for the lease')
+
+    button('Watermark').focus()
+    button('Watermark').click()
+    field.value = 'Something else'
+    field.dispatchEvent(new Event('input', { bubbles: true }))
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    expect(pic.getState().activeTool).toBeNull()
+    expect(pic.getState().watermark.text).toBe('Only for the lease')
+  })
+
+  it('has no violations with a watermark in use, whose dot has a description', async () => {
+    await finishLoading()
+    pic.edit()
+    pic.setWatermark({ text: 'Only for the lease' })
+    expect(button('Watermark').getAttribute('aria-describedby')).not.toBeNull()
+    expect(await audit()).toEqual([])
+  })
+
   it('has no violations with a tool in use, whose dot has a description', async () => {
     await finishLoading()
     pic.edit()

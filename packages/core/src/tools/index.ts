@@ -6,6 +6,7 @@ import { flipTool } from './flip'
 import { perspectiveTool } from './perspective'
 import { redactTool } from './redact'
 import { rotateTool } from './rotate'
+import { watermarkTool } from './watermark'
 
 /** Every tool, in the order the edit bar shows them. */
 export const TOOLS: readonly Tool[] = [
@@ -16,6 +17,7 @@ export const TOOLS: readonly Tool[] = [
   adjustTool,
   finishTool,
   redactTool,
+  watermarkTool,
 ]
 
 /** The tools offered when the consumer does not choose. */
