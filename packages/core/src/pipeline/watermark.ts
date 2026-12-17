@@ -11,8 +11,13 @@ const COLOR = 'rgb(128 128 128 / 50%)'
 /** The height of the text that measures its width. Any size works, since the width grows with it. */
 const MEASURE_SIZE = 100
 
+/** The letters of the scripts written right to left, the first of which makes a text run right to left. */
+const RIGHT_TO_LEFT = /[\p{Script=Adlam}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Mandaic}\p{Script=Nko}\p{Script=Samaritan}\p{Script=Syriac}\p{Script=Thaana}]/u
+/** Anything that shows, unlike spaces, control characters and invisible ones such as a zero-width space. */
+const VISIBLE = /[^\p{Cc}\p{Default_Ignorable_Code_Point}\p{White_Space}]/u
+
 /** The 2D context of a canvas on the page, or of one that the main thread created off screen. */
-type Context = Pick<CanvasRenderingContext2D, 'fillStyle' | 'fillText' | 'font' | 'measureText' | 'restore' | 'rotate' | 'save' | 'textAlign' | 'textBaseline' | 'translate'>
+type Context = Pick<CanvasRenderingContext2D, 'direction' | 'fillStyle' | 'fillText' | 'font' | 'measureText' | 'restore' | 'rotate' | 'save' | 'textAlign' | 'textBaseline' | 'translate'>
 
 /**
  * Checks the text of a watermark, which the option and the method take.
@@ -29,15 +34,37 @@ export function assertWatermarkText(name: string, text: unknown): asserts text i
 }
 
 /**
+ * The text on one line, as the option and the method take it. A canvas draws a line break as a space, and a text field
+ * cannot hold one, so it becomes a space.
+ */
+export function singleLine(text: string): string {
+  return text.replace(/\r\n|[\r\n]/g, ' ')
+}
+
+/**
+ * The text that a watermark shows, without the spaces at its ends. A text where nothing shows, such as one of spaces
+ * or of zero-width spaces, shows nothing, so it means no watermark.
+ */
+export function visibleWatermark(text: string): string {
+  const trimmed = text.trim()
+  return VISIBLE.test(trimmed)
+    ? trimmed
+    : ''
+}
+
+/**
  * Repeats a text over an image of the given size, which the context paints at the origin. Spaces at its ends do not
  * count, so a text of spaces draws nothing.
  */
 export function drawWatermark(context: Context, size: Size, text: string): void {
-  const shown = text.trim()
+  const shown = visibleWatermark(text)
   if (!shown) {
     return
   }
   context.save()
+  // A canvas on the page takes the direction of the page, and the one that encodes the result does not. Both take it
+  // from the text instead, as its field does, so a text such as "Hi!" reads the same in both
+  context.direction = textDirection(shown)
   context.font = `bold ${MEASURE_SIZE}px ${FONT_FAMILY}`
   const { angle, center, fontSize, positions } = layoutWatermark(size, context.measureText(shown).width / MEASURE_SIZE)
   context.font = `bold ${fontSize}px ${FONT_FAMILY}`
@@ -50,4 +77,12 @@ export function drawWatermark(context: Context, size: Size, text: string): void 
     context.fillText(shown, x, y)
   }
   context.restore()
+}
+
+/** The direction of a text, from its first letter, as `dir="auto"` gives it. */
+function textDirection(text: string): CanvasDirection {
+  const letter = /\p{L}/u.exec(text)?.[0]
+  return letter !== undefined && RIGHT_TO_LEFT.test(letter)
+    ? 'rtl'
+    : 'ltr'
 }

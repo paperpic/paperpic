@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import { layoutWatermark } from '../processing/watermark'
-import { assertWatermarkText, drawWatermark, WATERMARK_MAX_LENGTH } from './watermark'
+import { assertWatermarkText, drawWatermark, singleLine, visibleWatermark, WATERMARK_MAX_LENGTH } from './watermark'
 
 /** A context that measures each letter as half the height of the font, and records what it draws. */
 function recordingContext() {
   const context = {
     font: '',
+    direction: 'inherit' as CanvasDirection,
     fillStyle: '',
     textAlign: 'start' as CanvasTextAlign,
     textBaseline: 'alphabetic' as CanvasTextBaseline,
@@ -48,6 +49,32 @@ describe('drawWatermark', () => {
     drawWatermark(empty, { width: 100, height: 100 }, '   ')
     expect(empty.save).not.toHaveBeenCalled()
     expect(empty.fillText).not.toHaveBeenCalled()
+  })
+
+  it('takes the direction from the first letter of the text, not from the page', () => {
+    const direction = (text: string) => {
+      const context = recordingContext()
+      drawWatermark(context, { width: 100, height: 100 }, text)
+      return context.direction
+    }
+    expect(direction('Hi!')).toBe('ltr')
+    expect(direction('!שלום')).toBe('rtl')
+    expect(direction('5 شارع النيل')).toBe('rtl')
+    expect(direction('123')).toBe('ltr')
+  })
+})
+
+describe('the text of a watermark', () => {
+  it('goes on one line, with a space for each line break', () => {
+    expect(singleLine('Only\nfor the\r\nlease\r')).toBe('Only for the lease ')
+    expect(singleLine('Only for the lease')).toBe('Only for the lease')
+  })
+
+  it('shows nothing when nothing in it shows, such as zero-width spaces', () => {
+    expect(visibleWatermark('  Copy ')).toBe('Copy')
+    expect(visibleWatermark('\u200B\u200B')).toBe('')
+    expect(visibleWatermark(' \u2060\t')).toBe('')
+    expect(visibleWatermark('\u200BCopy')).toBe('\u200BCopy')
   })
 })
 

@@ -37,6 +37,9 @@ const REDACT_LABELS = {
   white: 'redactWhite',
 } as const satisfies Record<RedactColor, keyof PaperPicLabels>
 
+/** The key code of a key press that an input method takes as part of a composition. */
+const COMPOSITION_KEY_CODE = 229
+
 /** A row of buttons that chooses one of its names, each with a text. */
 interface Choice<Name extends string> {
   buttons: Record<Name, HTMLButtonElement>
@@ -233,12 +236,16 @@ export class EditBar {
     this.watermarkField.type = 'text'
     this.watermarkField.maxLength = WATERMARK_MAX_LENGTH
     this.watermarkField.autocomplete = 'off'
+    // The text sets its own direction, as the watermark takes it, so a text such as "Hi!" reads the same in a page right
+    // to left
+    this.watermarkField.dir = 'auto'
     this.watermarkField.enterKeyHint = 'done'
     this.watermarkField.addEventListener('input', () => commands.setWatermark(this.watermarkField.value))
     // The keys type here, so + does not zoom and Ctrl+Z undoes the typing. Enter and Esc go on, to close the tool,
-    // except while they confirm or cancel a composition, such as Japanese text
+    // except while they confirm or cancel a composition, such as Japanese text. Safari reports the Enter that confirms
+    // one as not composing, with the key code 229 of a composition
     this.watermarkField.addEventListener('keydown', (event) => {
-      if ((event.key !== 'Enter' && event.key !== 'Escape') || event.isComposing) {
+      if ((event.key !== 'Enter' && event.key !== 'Escape') || event.isComposing || event.keyCode === COMPOSITION_KEY_CODE) {
         event.stopPropagation()
       }
     })

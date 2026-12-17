@@ -389,6 +389,8 @@ describe('editBar', () => {
         expect(field().value).toBe('Only for the lease')
         expect(field().getAttribute('aria-label')).toBe(DEFAULT_LABELS.watermarkText)
         expect(field().placeholder).toBe(DEFAULT_LABELS.watermarkHint)
+        // The text sets its own direction, as the watermark does
+        expect(field().dir).toBe('auto')
         expect(field().maxLength).toBe(100)
         expect(part('paperpic-edit-title').hidden).toBe(false)
         expect(part('paperpic-edit-title').textContent).toBe(DEFAULT_LABELS.watermark)
@@ -438,6 +440,9 @@ describe('editBar', () => {
 
         // Enter that ends a composition, such as of Japanese text, is part of the typing
         press({ key: 'Enter', isComposing: true })
+        expect(viewer).not.toHaveBeenCalled()
+        // Safari reports that Enter as not composing, with the key code of a composition
+        press({ key: 'Enter', keyCode: 229 })
         expect(viewer).not.toHaveBeenCalled()
 
         press({ key: 'Enter' })

@@ -34,6 +34,8 @@ describe('the panel of Watermark', () => {
       mark('Only for the bank'),
       mark(''),
     ], 'Only for the lease')).toBe('Only for the lease')
+    // The field holds one line
+    expect(openWatermark([], 'Only for\nthe lease')).toBe('Only for the lease')
   })
 
   it('leaves one edit with the text, without the spaces at its ends', () => {
@@ -56,6 +58,10 @@ describe('the panel of Watermark', () => {
       mark('Copy'),
     ])).toEqual(mark(''))
     expect(watermarkEdit('  ', [
+      mark('Copy'),
+    ])).toEqual(mark(''))
+    // Nothing would show, and the dot would still mark it in use
+    expect(watermarkEdit('\u200B', [
       mark('Copy'),
     ])).toEqual(mark(''))
   })

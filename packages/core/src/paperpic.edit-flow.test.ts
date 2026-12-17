@@ -2451,6 +2451,27 @@ describe('editing', () => {
       expect(pic.getState().watermark.text).toBe('')
     })
 
+    it('does nothing from code while Apply runs', async () => {
+      pic.rotate()
+      const applying = pic.apply()
+      pic.setWatermark({ text: 'Copy' })
+      await flush()
+      await finishLoading()
+      await applying
+      pic.edit()
+      expect(pic.getState().watermark.text).toBe('')
+    })
+
+    it('puts a text from code on one line, as its field shows it', () => {
+      pic.setWatermark({ text: 'Only for\nthe lease' })
+      expect(pic.getState().watermark.text).toBe('Only for the lease')
+
+      pic.openTool('watermark')
+      pic.setWatermark({ text: 'Only for\r\nthe bank' })
+      expect(field().value).toBe('Only for the bank')
+      expect(pic.getState().watermark.text).toBe('Only for the bank')
+    })
+
     it('shows the image without the text in Crop and Straighten, which change its shape, and with it in Redact', async () => {
       pic.setWatermark({ text: 'Copy' })
       pic.openTool('crop')

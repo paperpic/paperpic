@@ -28,7 +28,7 @@ import { renderPreview } from './pipeline/preview'
 import { PreviewQueue } from './pipeline/preview-queue'
 import { PipelineRunner } from './pipeline/runner'
 import { isShapeStep } from './pipeline/steps'
-import { assertWatermarkText } from './pipeline/watermark'
+import { assertWatermarkText, singleLine } from './pipeline/watermark'
 import { PAPER_SIZES } from './processing/paper'
 import { paintMagnifier } from './render/magnifier'
 import { Renderer } from './render/renderer'
@@ -817,8 +817,9 @@ export class PaperPic {
   /**
    * Sets the text that the watermark repeats over the whole image, such as what a copy is for, or removes the
    * watermark with an empty string. It always covers the result of the other edits. Spaces at the ends of the text do
-   * not count. While Watermark is open, it changes the text of its field, which `confirmTool()` keeps as one edit.
-   * It does nothing outside the edit mode, or while another tool is open.
+   * not count, and a line break becomes a space. While Watermark is open, it changes the text of its field, which
+   * `confirmTool()` keeps as one edit. It does nothing outside the edit mode, while another tool is open or while Apply
+   * runs.
    *
    * @throws {RangeError} If `text` is not a text of up to 100 characters.
    *
@@ -831,17 +832,18 @@ export class PaperPic {
       return
     }
     assertWatermarkText('text', text)
+    const line = singleLine(text)
     if (this.draft?.tool === 'watermark') {
       this.changeDraft({
         tool: 'watermark',
-        setting: { text },
+        setting: { text: line },
       })
       return
     }
     if (this.mode !== 'edit' || this.busy || this.openToolId()) {
       return
     }
-    const edit = watermarkEdit(text, this.history.done)
+    const edit = watermarkEdit(line, this.history.done)
     if (edit) {
       this.addOperation(edit)
     }

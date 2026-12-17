@@ -67,7 +67,13 @@ export function layoutWatermark({ width, height }: Size, textWidth: number): Wat
     const shift = Math.abs(row) % 2 === 1
       ? repeat / 2
       : 0
-    for (let index = -repeats; index <= repeats; index++) {
+    // Only the stretch of the row near the image can reach it, so a long and thin image does not try every repeat of
+    // its long rows. One more repeat at each end keeps rounding from dropping one that the test below keeps
+    const [startX, endX] = stretch(cosine, -y * sine, marginX)
+    const [startY, endY] = stretch(sine, y * cosine, marginY)
+    const first = Math.max(-repeats, Math.ceil((Math.max(startX, startY) - shift) / repeat) - 1)
+    const last = Math.min(repeats, Math.floor((Math.min(endX, endY) - shift) / repeat) + 1)
+    for (let index = first; index <= last; index++) {
       const x = index * repeat + shift
       // The same point on the image, from its center
       const imageX = x * cosine - y * sine
@@ -78,4 +84,18 @@ export function layoutWatermark({ width, height }: Size, textWidth: number): Wat
     }
   }
   return { angle, center, fontSize, positions }
+}
+
+/** Where `x` keeps `factor * x + offset` within `margin` of 0, as the first and last `x`. */
+function stretch(factor: number, offset: number, margin: number): [number, number] {
+  if (factor === 0) {
+    return Math.abs(offset) <= margin
+      ? [-Infinity, Infinity]
+      : [Infinity, -Infinity]
+  }
+  const ends = [(-margin - offset) / factor, (margin - offset) / factor]
+  return [
+    Math.min(...ends),
+    Math.max(...ends),
+  ]
 }

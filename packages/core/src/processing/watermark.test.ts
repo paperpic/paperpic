@@ -70,6 +70,8 @@ describe('layoutWatermark', () => {
       { width: 1600, height: 1000 },
       { width: 600, height: 1800 },
       { width: 900, height: 900 },
+      { width: 3000, height: 40 },
+      { width: 40, height: 3000 },
     ]) {
       const layout = layoutWatermark(size, TEXT_WIDTH)
       // Half the space between two rows, and half the gap between two repeats along the nearest one. At an edge the
@@ -114,6 +116,12 @@ describe('layoutWatermark', () => {
       expect(position.x).toBeCloseTo(preview.positions[index]!.x * 3)
       expect(position.y).toBeCloseTo(preview.positions[index]!.y * 3)
     })
+  })
+
+  it('tries only the repeats near a long and thin image, so its layout stays quick', () => {
+    // Trying every repeat of every row would take billions of tries here, and time out
+    const layout = layoutWatermark({ width: 20000, height: 1 }, TEXT_WIDTH)
+    expect(layout.positions.length).toBeGreaterThan(0)
   })
 
   it('places nothing for a text with no width', () => {
