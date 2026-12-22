@@ -11,9 +11,9 @@
     "@paperpic/nuxt": "workspace:*",
     "nuxt": "4.7.1",
     "playground-shared": "workspace:*",
-    "vue": "3.5.47"
+    "vue": "3.5.48"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.0"
+    "@playwright/test": "1.66.1"
   }
 }
