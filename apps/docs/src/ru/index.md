@@ -35,6 +35,14 @@ features:
     title: "Очистка"
     details: "Превратите фотографию с тенями в чёткое чёрно-белое изображение, а для цветных документов настройте яркость и контрастность."
     link: /ru/guide/tools/clean-up
+  - icon: { src: /icons/redact.svg, wrap: true, width: 24, height: 24 }
+    title: "Закрасить"
+    details: "Закройте номер счёта, подпись или лицо сплошным чёрным или белым. В результате того, что было под ними, больше нет."
+    link: /ru/guide/tools/redact
+  - icon: { src: /icons/watermark.svg, wrap: true, width: 24, height: 24 }
+    title: "Водяной знак"
+    details: "Повторите строку текста по всему изображению, например назначение копии, чтобы её было труднее использовать для чего-то другого."
+    link: /ru/guide/tools/watermark
   - icon: { src: /icons/download.svg, wrap: true, width: 24, height: 24 }
     title: "Полное разрешение"
     details: "Применение передаёт вашему коду отредактированное изображение как Blob, обработанное в Web Worker, чтобы страница оставалась отзывчивой."

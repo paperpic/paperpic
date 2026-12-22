@@ -5,7 +5,7 @@ An open-source document scanner and image viewer for web apps. Users straighten,
 **[Docs](https://paperpic.dev) · [Playground](https://paperpic.dev/playground) · [Try it in StackBlitz](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/vue?file=src/App.vue) · [GitHub](https://github.com/paperpic/paperpic)**
 
 <p align="center">
-<img src="https://paperpic.dev/demo.gif" alt="A photo of a receipt taken at an angle: PaperPic finds the receipt, straightens it, cleans it up into black and white and applies the edit" width="720">
+<img src="https://paperpic.dev/demo.gif" alt="A photo of a receipt taken at an angle: PaperPic finds the receipt, straightens it, cleans it up into black and white, covers its tax number, adds a watermark that says what the copy is for and applies the edit" width="720">
 </p>
 
 Vue 3 component of PaperPic, the document scanner and image viewer.

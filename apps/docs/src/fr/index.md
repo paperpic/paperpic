@@ -35,6 +35,14 @@ features:
     title: "Nettoyer"
     details: "Transformez une photo pleine d’ombres en noir et blanc net, et réglez la luminosité et le contraste des documents en couleur."
     link: /fr/guide/tools/clean-up
+  - icon: { src: /icons/redact.svg, wrap: true, width: 24, height: 24 }
+    title: "Masquer"
+    details: "Recouvrez un numéro de compte, une signature ou un visage de noir ou de blanc opaque. Le résultat ne contient plus ce qu’il y avait dessous."
+    link: /fr/guide/tools/redact
+  - icon: { src: /icons/watermark.svg, wrap: true, width: 24, height: 24 }
+    title: "Filigrane"
+    details: "Répétez une ligne de texte sur toute l’image, comme l’usage prévu d’une copie, pour qu’elle soit plus difficile à utiliser à d’autres fins."
+    link: /fr/guide/tools/watermark
   - icon: { src: /icons/download.svg, wrap: true, width: 24, height: 24 }
     title: "Pleine résolution"
     details: "À l’application des modifications, votre code reçoit l’image modifiée sous forme de Blob, traitée dans un Web Worker pour que la page reste réactive."

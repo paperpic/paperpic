@@ -5,7 +5,7 @@ An open-source document scanner and image viewer for web apps. Users straighten,
 **[Docs](https://paperpic.dev) · [Playground](https://paperpic.dev/playground) · [Try it in StackBlitz](https://stackblitz.com/github/paperpic/paperpic/tree/development/starters/nuxt?file=app/app.vue) · [GitHub](https://github.com/paperpic/paperpic)**
 
 <p align="center">
-<img src="https://paperpic.dev/demo.gif" alt="A photo of a receipt taken at an angle: PaperPic finds the receipt, straightens it, cleans it up into black and white and applies the edit" width="720">
+<img src="https://paperpic.dev/demo.gif" alt="A photo of a receipt taken at an angle: PaperPic finds the receipt, straightens it, cleans it up into black and white, covers its tax number, adds a watermark that says what the copy is for and applies the edit" width="720">
 </p>
 
 Nuxt module of PaperPic, the document scanner and image viewer. It registers the `PaperPic` component of [`@paperpic/vue`](https://www.npmjs.com/package/@paperpic/vue) and adds its stylesheet to your app, so your templates can use the viewer without importing anything.

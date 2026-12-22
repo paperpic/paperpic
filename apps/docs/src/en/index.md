@@ -35,6 +35,14 @@ features:
     title: "Clean up"
     details: "Turn a shadowed photo into crisp black and white, and adjust brightness and contrast for color documents."
     link: /guide/tools/clean-up
+  - icon: { src: /icons/redact.svg, wrap: true, width: 24, height: 24 }
+    title: "Redact"
+    details: "Cover an account number, a signature or a face with solid black or white. The result no longer holds what was under it."
+    link: /guide/tools/redact
+  - icon: { src: /icons/watermark.svg, wrap: true, width: 24, height: 24 }
+    title: "Watermark"
+    details: "Repeat a line of text over the whole image, such as what a copy is for, so the copy is harder to use for anything else."
+    link: /guide/tools/watermark
   - icon: { src: /icons/download.svg, wrap: true, width: 24, height: 24 }
     title: "Full resolution"
     details: "Apply hands your code the edited image as a Blob, processed in a Web Worker so the page stays responsive."
