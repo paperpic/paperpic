@@ -35,6 +35,14 @@ features:
     title: "クリーンアップ"
     details: "影のある写真をくっきりした白黒にし、カラーの文書は明るさとコントラストを調整できます。"
     link: /ja/guide/tools/clean-up
+  - icon: { src: /icons/redact.svg, wrap: true, width: 24, height: 24 }
+    title: "塗りつぶし"
+    details: "口座番号、署名、顔などを黒または白で完全に覆います。その下にあったものは結果に残りません。"
+    link: /ja/guide/tools/redact
+  - icon: { src: /icons/watermark.svg, wrap: true, width: 24, height: 24 }
+    title: "透かし"
+    details: "コピーの用途など 1 行の文字を画像全体に繰り返し入れ、ほかの目的に使いにくくします。"
+    link: /ja/guide/tools/watermark
   - icon: { src: /icons/download.svg, wrap: true, width: 24, height: 24 }
     title: "フル解像度"
     details: "適用すると、編集した画像を Blob としてコードに渡します。処理は Web Worker で行われ、ページは軽快なままです。"

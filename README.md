@@ -18,7 +18,7 @@ Users straighten, crop and clean up photos of receipts, invoices and other docum
 </p>
 
 <p align="center">
-<img src="apps/docs/src/public/demo.gif" alt="A photo of a receipt taken at an angle: PaperPic finds the receipt, straightens it, cleans it up into black and white and applies the edit" width="720">
+<img src="apps/docs/src/public/demo.gif" alt="A photo of a receipt taken at an angle: PaperPic finds the receipt, straightens it, cleans it up into black and white, covers its tax number, adds a watermark that says what the copy is for and applies the edit" width="720">
 </p>
 
 ## Features
@@ -39,7 +39,7 @@ Users straighten, crop and clean up photos of receipts, invoices and other docum
 - 🌗 **Dark mode** that follows the `color-scheme` of your page, and CSS tokens for your own theme
 - 🏷️ **Custom labels and icons**: replace any text or icon in the interface
 - 📦 **No runtime dependencies** in the core
-- 🧩 **Framework agnostic**, with thin wrappers for Vue and React
+- 🧩 **Framework agnostic**, with thin wrappers for Vue and React and a module for Nuxt
 
 ## Quick start
 

@@ -35,6 +35,14 @@ features:
     title: "Bereinigen"
     details: "Mach aus einem Foto mit Schatten klares Schwarzweiß, und passe Helligkeit und Kontrast farbiger Dokumente an."
     link: /de/guide/tools/clean-up
+  - icon: { src: /icons/redact.svg, wrap: true, width: 24, height: 24 }
+    title: "Abdecken"
+    details: "Überdecke eine Kontonummer, eine Unterschrift oder ein Gesicht mit deckendem Schwarz oder Weiß. Das Ergebnis enthält nicht mehr, was darunter lag."
+    link: /de/guide/tools/redact
+  - icon: { src: /icons/watermark.svg, wrap: true, width: 24, height: 24 }
+    title: "Wasserzeichen"
+    details: "Wiederhole eine Textzeile über das ganze Bild, etwa wofür eine Kopie gedacht ist, damit sie sich schwerer für etwas anderes verwenden lässt."
+    link: /de/guide/tools/watermark
   - icon: { src: /icons/download.svg, wrap: true, width: 24, height: 24 }
     title: "Volle Auflösung"
     details: "Beim Übernehmen bekommt dein Code das bearbeitete Bild als Blob, verarbeitet in einem Web Worker, damit die Seite reaktionsschnell bleibt."

@@ -35,6 +35,14 @@ features:
     title: "清理"
     details: "把带阴影的照片变成清晰的黑白，并为彩色文档调整亮度和对比度。"
     link: /zh/guide/tools/clean-up
+  - icon: { src: /icons/redact.svg, wrap: true, width: 24, height: 24 }
+    title: "遮盖"
+    details: "用纯黑或纯白盖住账号、签名或人脸，结果中不再包含它下面的内容。"
+    link: /zh/guide/tools/redact
+  - icon: { src: /icons/watermark.svg, wrap: true, width: 24, height: 24 }
+    title: "水印"
+    details: "在整张图片上重复一行文字，例如复印件的用途，让它更难被挪作他用。"
+    link: /zh/guide/tools/watermark
   - icon: { src: /icons/download.svg, wrap: true, width: 24, height: 24 }
     title: "完整分辨率"
     details: "应用修改后，你的代码会以 Blob 的形式收到编辑后的图片，处理在 Web Worker 中进行，页面保持流畅。"
