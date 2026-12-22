@@ -35,6 +35,14 @@ features:
     title: "Pulisci"
     details: "Trasforma una foto piena di ombre in un bianco e nero nitido, e regola luminosità e contrasto dei documenti a colori."
     link: /it/guide/tools/clean-up
+  - icon: { src: /icons/redact.svg, wrap: true, width: 24, height: 24 }
+    title: "Copri"
+    details: "Copri un numero di conto, una firma o un volto con nero o bianco pieni. Il risultato non contiene più ciò che c’era sotto."
+    link: /it/guide/tools/redact
+  - icon: { src: /icons/watermark.svg, wrap: true, width: 24, height: 24 }
+    title: "Filigrana"
+    details: "Ripeti una riga di testo su tutta l’immagine, come lo scopo di una copia, così è più difficile usarla per altro."
+    link: /it/guide/tools/watermark
   - icon: { src: /icons/download.svg, wrap: true, width: 24, height: 24 }
     title: "Risoluzione piena"
     details: "Quando applichi le modifiche, il tuo codice riceve l’immagine modificata come Blob, elaborata in un Web Worker così la pagina resta reattiva."

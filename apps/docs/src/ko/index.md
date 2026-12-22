@@ -35,6 +35,14 @@ features:
     title: "정리"
     details: "그림자 진 사진을 선명한 흑백으로 바꾸고, 컬러 문서는 밝기와 대비를 조정합니다."
     link: /ko/guide/tools/clean-up
+  - icon: { src: /icons/redact.svg, wrap: true, width: 24, height: 24 }
+    title: "가리기"
+    details: "계좌 번호, 서명, 얼굴 등을 단색 검정이나 흰색으로 덮습니다. 결과에는 그 아래에 있던 내용이 남지 않습니다."
+    link: /ko/guide/tools/redact
+  - icon: { src: /icons/watermark.svg, wrap: true, width: 24, height: 24 }
+    title: "워터마크"
+    details: "사본의 용도 같은 문구 한 줄을 이미지 전체에 반복해 넣어, 사본을 다른 용도로 쓰기 어렵게 합니다."
+    link: /ko/guide/tools/watermark
   - icon: { src: /icons/download.svg, wrap: true, width: 24, height: 24 }
     title: "원본 해상도"
     details: "적용하면 편집한 이미지를 Blob으로 코드에 넘깁니다. 처리는 Web Worker에서 이루어져 페이지가 계속 반응합니다."
