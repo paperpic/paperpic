@@ -35,6 +35,14 @@ features:
     title: "Limpiar"
     details: "Convierte una foto con sombras en un blanco y negro nítido, y ajusta el brillo y el contraste de los documentos en color."
     link: /es/guide/tools/clean-up
+  - icon: { src: /icons/redact.svg, wrap: true, width: 24, height: 24 }
+    title: "Tapar"
+    details: "Cubre un número de cuenta, una firma o una cara con negro o blanco sólidos. El resultado ya no contiene lo que había debajo."
+    link: /es/guide/tools/redact
+  - icon: { src: /icons/watermark.svg, wrap: true, width: 24, height: 24 }
+    title: "Marca de agua"
+    details: "Repite una línea de texto sobre toda la imagen, como para qué es una copia, y así costará más usarla para otra cosa."
+    link: /es/guide/tools/watermark
   - icon: { src: /icons/download.svg, wrap: true, width: 24, height: 24 }
     title: "Resolución completa"
     details: "Al aplicar los cambios, tu código recibe la imagen editada como un Blob, procesada en un Web Worker para que la página no se bloquee."
