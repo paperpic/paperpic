@@ -5,4 +5,4 @@
 "@paperpic/nuxt": patch
 ---
 
-Reorganize the code of the tools with a panel of settings. Nothing changes for users of the package.
+Nothing changes for users of the package.

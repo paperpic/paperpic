@@ -1,8 +1,8 @@
 import './styles/index.css'
 
+export type { PaperPicEvents, PaperPicState } from './events'
 export type { PaperPicOptions } from './options'
 export { PaperPic } from './paperpic'
-export type { PaperPicEvents, PaperPicState } from './paperpic'
 export type { PaperPicDownload } from './pipeline/download'
 export type { ExportedImage, PaperPicOutput } from './pipeline/export'
 export type { PaperPicSource } from './pipeline/load-image'
