@@ -1,7 +1,7 @@
 import type { Operation } from '../pipeline/operations'
-import type { Tool } from './types'
+import type { PanelSettings, Tool, ToolPanel } from './types'
 import { watermarkSetting } from '../pipeline/operations'
-import { singleLine, visibleWatermark } from '../pipeline/watermark'
+import { assertWatermarkText, singleLine, visibleWatermark } from '../pipeline/watermark'
 
 /**
  * Repeats a text over the whole image, such as what a copy is for. It is a setting that always runs last, so its
@@ -31,4 +31,23 @@ export function watermarkEdit(text: string, operations: readonly Operation[]): O
   return trimmed !== watermarkSetting(operations)
     ? { type: 'watermark', text: trimmed }
     : null
+}
+
+export const watermarkPanel: ToolPanel<PanelSettings['watermark']> = {
+  check({ text }) {
+    if (text === undefined) {
+      return {}
+    }
+    assertWatermarkText('text', text)
+    return {
+      text: singleLine(text),
+    }
+  },
+  current: edits => ({
+    text: watermarkSetting(edits),
+  }),
+  edit: ({ text }, edits) => watermarkEdit(text, edits),
+  open: (edits, { watermark }) => ({
+    text: openWatermark(edits, watermark),
+  }),
 }

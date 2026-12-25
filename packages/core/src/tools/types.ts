@@ -96,7 +96,10 @@ export interface ToolSession {
   update: () => void
 }
 
-/** A tool. Adding one means creating its file in `tools/` and registering it in `tools/index.ts`. */
+/**
+ * A tool. Adding one means creating its file in `tools/` and registering it in `tools/index.ts`. A tool with a panel of
+ * settings also has a `ToolPanel`, registered in `tools/panels.ts`, and its controls in `ui/panels/`.
+ */
 export interface Tool {
   actions: readonly ToolAction[]
   /** Only for a tool with a selection of its own, such as corners. */
@@ -109,12 +112,46 @@ export interface Tool {
 /** What Clean up shows: the finish, and the sensitivity of black and white. */
 export type FinishPanelSetting = Pick<FinishSetting, 'mode' | 'sensitivity'>
 
+/** The setting that each tool with a panel changes. */
+export interface PanelSettings {
+  adjust: AdjustSetting
+  finish: FinishPanelSetting
+  /** The text of the field, as the user types it, with any spaces at its ends. */
+  watermark: { text: string }
+}
+
+export type PanelId = keyof PanelSettings
+
+/** The options of the viewer that the tools with a panel use. */
+export interface PanelOptions {
+  softness?: number
+  watermark?: string
+}
+
 /**
- * What an open Adjust, Clean up or Watermark shows, before Done turns it into one edit. These tools have a panel of
- * settings instead of a selection, so the viewer keeps their draft apart from the edits.
+ * What a tool with a panel of settings does with its setting. `edits` are the ones in effect, without what the open tool
+ * shows.
  */
-export type PanelDraft
-  = | { setting: AdjustSetting, tool: 'adjust' }
-    | { setting: FinishPanelSetting, tool: 'finish' }
-    /** The text of the field, as the user types it, with any spaces at its ends. */
-    | { setting: { text: string }, tool: 'watermark' }
+export interface ToolPanel<Setting> {
+  /** Whether the setting can change with these edits. Without it, it always can. */
+  available?: (edits: readonly Operation[]) => boolean
+  /**
+   * Checks a change from the app or the user, and leaves it as the tool takes it.
+   *
+   * @throws {RangeError} If a value is not valid.
+   */
+  check: (change: Partial<Setting>) => Partial<Setting>
+  /** The edit that Done leaves, when it is not the one of `edit`. */
+  confirm?: (setting: Setting, edits: readonly Operation[], options: PanelOptions) => Operation | null
+  /** The setting in effect. */
+  current: (edits: readonly Operation[]) => Setting
+  /** The edit that leaves the setting like this, or `null` if it already is. */
+  edit: (setting: Setting, edits: readonly Operation[], options: PanelOptions) => Operation | null
+  /** What the panel shows as it opens, when it is not the setting in effect. */
+  open?: (edits: readonly Operation[], options: PanelOptions) => Setting
+  /** The edit whose tones the preview paints while the tool is open. Only for a tool that changes the tones. */
+  tones?: (setting: Setting, edits: readonly Operation[], options: PanelOptions) => Operation
+}
+
+/** What an open tool with a panel shows, before Done turns it into one edit. The viewer keeps it apart from the edits. */
+export type PanelDraft<Id extends PanelId = PanelId> = { [Key in Id]: { setting: PanelSettings[Key], tool: Key } }[Id]

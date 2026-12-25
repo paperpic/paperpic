@@ -175,7 +175,7 @@ The code lives in `packages/core/src`. Dependencies point downwards in this tabl
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `paperpic.ts` | Public class, with its state and its events. Connects the other layers.                                                                                                                                                                                |
 | `options.ts`  | The options of the class: their types, defaults and ranges, and how a change merges with the options in use.                                                                                                                                           |
-| `ui/`         | Optional toolbar and edit bar, which only call commands and read state, and the texts and icons of the interface.                                                                                                                                      |
+| `ui/`         | Optional toolbar and edit bar, which only call commands and read state, the controls of each tool in `panels/`, and the texts and icons of the interface.                                                                                              |
 | `tools/`      | One file per tool, with its button and what it does. Crop, Straighten and Redact share the corner handles of `corners.ts`.                                                                                                                             |
 | `input/`      | Turns Pointer Events into drag, pinch and wheel gestures, and routes them to the active tool or the view.                                                                                                                                              |
 | `render/`     | Paints a scene on the canvas, with the watermark while editing, and the magnifier over it. It decides nothing.                                                                                                                                         |
@@ -186,15 +186,16 @@ The code lives in `packages/core/src`. Dependencies point downwards in this tabl
 
 ### Tools
 
-Adding a tool means creating its file in `tools/` and registering it in `tools/index.ts`. A tool handles its own interaction and, on confirm, adds an operation such as `{ type: 'crop', rect }`. It does not paint the image or touch pixels.
+Adding a tool means creating its file in `tools/` and registering it in `tools/index.ts`. A tool with a panel of settings also registers its `ToolPanel` in `tools/panels.ts`, and has its controls in `ui/panels/`. A tool handles its own interaction and, on confirm, adds an operation such as `{ type: 'crop', rect }`. It does not paint the image or touch pixels.
 
 Operations store fractions of the image, as the user saw it at that moment with the earlier edits done, so they mean the same on a preview and at full resolution.
 
-Each action of a tool becomes a button in the edit bar. Crop, Straighten and Redact also have `activate`, which opens their corner handles: DOM elements with their own pointer events, so any other drag still pans the view, unless the session takes it with `drag`, as Redact does to draw its area (D73). Both build their session with `cornerSession()`, and only decide the edit that their corners mean. Adjust and Clean up open a panel of settings, which the viewer keeps apart from the edits as a `PanelDraft` until Done turns it into one. Their files say what the panel starts with and which edit Done leaves.
+Each action of a tool becomes a button in the edit bar. Crop, Straighten and Redact also have `activate`, which opens their corner handles: DOM elements with their own pointer events, so any other drag still pans the view, unless the session takes it with `drag`, as Redact does to draw its area (D73). Both build their session with `cornerSession()`, and only decide the edit that their corners mean. Adjust, Clean up and Watermark open a panel of settings, which the viewer keeps apart from the edits as a `PanelDraft` until Done turns it into one. The `ToolPanel` in the file of each tool says what the panel starts with, which values it takes and which edit Done leaves, so the viewer treats them all the same way.
 
 The interfaces live in `packages/core/src/tools/types.ts`:
 
 - `Tool`: its id, its buttons in the edit bar, the hint that tells the user what to do, and `activate` for a tool with a selection of its own.
+- `ToolPanel`: what a tool with a panel does with its setting. It reads the setting in effect, checks a change, and turns the setting into an edit.
 - `ToolContext`: what a button can do, which is to add an operation or to open a tool.
 - `ToolSession`: what an open tool does. It confirms the edit, says whether it can, takes the focus, paints over the image, adapts to a new zoom, and can take a tap, `Esc` or the point the zoom buttons keep in place.
 - `ToolHost`: what the viewer gives an open tool. It is the layer for its elements, conversions between the frame and the viewport, and ways to paint the magnifier, to announce and to look for the document.
