@@ -14,7 +14,7 @@ import type { Size } from './processing/types'
 import type { Scene } from './render/renderer'
 import type { History } from './state/history'
 import type { Fit, View, ViewPoint } from './state/view'
-import type { PanelDraft, Tool, ToolContext, ToolHost, ToolId, ToolSession } from './tools/types'
+import type { PanelDraft, PanelId, PanelSettings, Tool, ToolContext, ToolHost, ToolId, ToolSession } from './tools/types'
 import type { PaperPicLabels } from './ui/labels'
 import { attachGestures } from './input/gestures'
 import { keyToCommand } from './input/keyboard'
@@ -23,24 +23,21 @@ import { findDocument } from './pipeline/detection'
 import { downloadName, saveFile } from './pipeline/download'
 import { exportImage } from './pipeline/export'
 import { loadImage } from './pipeline/load-image'
-import { adjustSetting, FINISH_MODES, finishSetting, previewRedaction, toneStep, toPipelineSteps, toPreviewSteps, trailingRotation, watermarkSetting } from './pipeline/operations'
+import { adjustSetting, previewRedaction, toneStep, toPipelineSteps, toPreviewSteps, trailingRotation, watermarkSetting } from './pipeline/operations'
 import { photoFrame } from './pipeline/photo-frame'
 import { renderPreview } from './pipeline/preview'
 import { PreviewQueue } from './pipeline/preview-queue'
 import { PipelineRunner } from './pipeline/runner'
 import { isShapeStep } from './pipeline/steps'
-import { assertWatermarkText, singleLine } from './pipeline/watermark'
 import { PAPER_SIZES } from './processing/paper'
 import { REDACT_COLORS } from './processing/redact'
-import { assertInRange, assertOneOf } from './processing/validation'
+import { assertOneOf } from './processing/validation'
 import { paintMagnifier } from './render/magnifier'
 import { Renderer } from './render/renderer'
 import { addToHistory, createHistory, redoHistory, undoHistory } from './state/history'
 import { createView, displayedSize, fitView, frameToViewport, overflows, panBy, resizeView, rotateView, setRotation, viewportToFrame, zoomLimits, zoomTo } from './state/view'
 import { TOOLS } from './tools'
-import { adjustEdit, canAdjust } from './tools/adjust'
-import { confirmFinish, finishEdit, finishOperation, openFinish } from './tools/finish'
-import { openWatermark, watermarkEdit } from './tools/watermark'
+import { changeDraft, checkSetting, confirmDraft, draftTones, isPanelId, openDraft, settingEdit, shownSetting } from './tools/panels'
 import { EditBar } from './ui/edit-bar'
 import { DEFAULT_ICONS } from './ui/icons'
 import { DEFAULT_LABELS } from './ui/labels'
@@ -481,13 +478,6 @@ export class PaperPic {
   /** Returns what the viewer is showing. */
   getState(): PaperPicState {
     const shown = this.shownImage()
-    const draft = this.draft
-    const { mode, sensitivity } = draft?.tool === 'finish'
-      ? draft.setting
-      : finishSetting(this.history.done)
-    const { brightness, contrast } = draft?.tool === 'adjust'
-      ? draft.setting
-      : adjustSetting(this.history.done)
     return {
       status: this.loadStatus,
       mode: this.mode,
@@ -502,15 +492,11 @@ export class PaperPic {
       canConfirm: this.canConfirm(),
       busy: this.busy,
       activeTool: this.openToolId(),
-      finish: { mode, sensitivity },
-      adjustments: { brightness, contrast },
+      finish: this.setting('finish'),
+      adjustments: this.setting('adjust'),
       paper: { size: this.paperSize },
       redaction: { color: this.redactColor },
-      watermark: {
-        text: draft?.tool === 'watermark'
-          ? draft.setting.text
-          : watermarkSetting(this.history.done),
-      },
+      watermark: this.setting('watermark'),
     }
   }
 
@@ -624,14 +610,14 @@ export class PaperPic {
 
   /** Undoes the last edit. */
   undo(): void {
-    if (this.mode === 'edit' && !this.busy && !this.openToolId() && this.history.done.length > 0) {
+    if (this.canEdit() && this.history.done.length > 0) {
       this.setHistory(undoHistory(this.history))
     }
   }
 
   /** Brings back the last edit undone. */
   redo(): void {
-    if (this.mode === 'edit' && !this.busy && !this.openToolId() && this.history.undone.length > 0) {
+    if (this.canEdit() && this.history.undone.length > 0) {
       this.setHistory(redoHistory(this.history))
     }
   }
@@ -648,32 +634,12 @@ export class PaperPic {
    */
   openTool(id: ToolId): void {
     const tool = TOOLS.find(candidate => candidate.id === id)
-    if (this.mode !== 'edit' || this.busy || this.openToolId() || !tool) {
+    if (!this.canEdit() || !tool) {
       return
     }
     const hadFocus = this.hasFocus()
-    if (id === 'adjust') {
-      if (!canAdjust(this.history.done)) {
-        return
-      }
-      this.draft = {
-        tool: 'adjust',
-        setting: adjustSetting(this.history.done),
-      }
-    }
-    else if (id === 'finish') {
-      this.draft = {
-        tool: 'finish',
-        setting: openFinish(this.history.done),
-      }
-    }
-    else if (id === 'watermark') {
-      this.draft = {
-        tool: 'watermark',
-        setting: {
-          text: openWatermark(this.history.done, this.options.watermark),
-        },
-      }
+    if (isPanelId(id)) {
+      this.draft = openDraft(id, this.history.done, this.options)
     }
     else if (tool.activate && this.canOpenFrameTool()) {
       this.session = {
@@ -681,7 +647,7 @@ export class PaperPic {
         handle: tool.activate(this.toolHost()),
       }
     }
-    else {
+    if (!this.openToolId()) {
       return
     }
     this.editBar.setActiveTool(tool)
@@ -713,7 +679,7 @@ export class PaperPic {
     }
     const operation = this.session
       ? this.session.handle.confirm()
-      : this.draftEdit()
+      : this.draft && confirmDraft(this.draft, this.history.done, this.options)
     this.closeTool(() => {
       if (operation) {
         this.addOperation(operation)
@@ -748,31 +714,8 @@ export class PaperPic {
    * pic.edit()
    * pic.setFinish({ mode: 'mono', sensitivity: 0.7 })
    */
-  setFinish({ mode, sensitivity }: { mode?: FinishMode, sensitivity?: number }): void {
-    assertOneOf('mode', mode, FINISH_MODES)
-    assertInRange('sensitivity', sensitivity, 0, 1)
-    const draft = this.draft
-    if (draft?.tool === 'finish') {
-      this.changeDraft({
-        tool: 'finish',
-        setting: {
-          mode: mode ?? draft.setting.mode,
-          sensitivity: sensitivity ?? draft.setting.sensitivity,
-        },
-      })
-      return
-    }
-    if (this.mode !== 'edit' || this.busy || this.openToolId()) {
-      return
-    }
-    const current = finishSetting(this.history.done)
-    const edit = finishEdit({
-      mode: mode ?? current.mode,
-      sensitivity: sensitivity ?? current.sensitivity,
-    }, this.history.done, this.options.softness)
-    if (edit) {
-      this.addOperation(edit)
-    }
+  setFinish(setting: { mode?: FinishMode, sensitivity?: number }): void {
+    this.changeSetting('finish', setting)
   }
 
   /**
@@ -782,31 +725,8 @@ export class PaperPic {
    *
    * @throws {RangeError} If a value is not between -1 and 1.
    */
-  setAdjustments({ brightness, contrast }: { brightness?: number, contrast?: number }): void {
-    assertInRange('brightness', brightness, -1, 1)
-    assertInRange('contrast', contrast, -1, 1)
-    const draft = this.draft
-    if (draft?.tool === 'adjust') {
-      this.changeDraft({
-        tool: 'adjust',
-        setting: {
-          brightness: brightness ?? draft.setting.brightness,
-          contrast: contrast ?? draft.setting.contrast,
-        },
-      })
-      return
-    }
-    if (this.mode !== 'edit' || this.busy || this.openToolId() || !canAdjust(this.history.done)) {
-      return
-    }
-    const current = adjustSetting(this.history.done)
-    const edit = adjustEdit({
-      brightness: brightness ?? current.brightness,
-      contrast: contrast ?? current.contrast,
-    }, this.history.done)
-    if (edit) {
-      this.addOperation(edit)
-    }
+  setAdjustments(setting: { brightness?: number, contrast?: number }): void {
+    this.changeSetting('adjust', setting)
   }
 
   /**
@@ -822,26 +742,8 @@ export class PaperPic {
    * pic.edit()
    * pic.setWatermark({ text: 'Only for the lease of 5 Main Street' })
    */
-  setWatermark({ text }: { text?: string }): void {
-    if (text === undefined) {
-      return
-    }
-    assertWatermarkText('text', text)
-    const line = singleLine(text)
-    if (this.draft?.tool === 'watermark') {
-      this.changeDraft({
-        tool: 'watermark',
-        setting: { text: line },
-      })
-      return
-    }
-    if (this.mode !== 'edit' || this.busy || this.openToolId()) {
-      return
-    }
-    const edit = watermarkEdit(line, this.history.done)
-    if (edit) {
-      this.addOperation(edit)
-    }
+  setWatermark(setting: { text?: string }): void {
+    this.changeSetting('watermark', setting)
   }
 
   /**
@@ -924,7 +826,7 @@ export class PaperPic {
     const image = this.image
     const steps = toPipelineSteps(this.history.done)
     const watermark = watermarkSetting(this.history.done)
-    if (this.mode !== 'edit' || this.busy || this.openToolId() || !image || !this.hasChanges()) {
+    if (!this.canEdit() || !image || !this.hasChanges()) {
       return
     }
 
@@ -1107,9 +1009,7 @@ export class PaperPic {
     if (this.mode !== 'edit' || tool === 'crop' || tool === 'perspective') {
       return ''
     }
-    return this.draft?.tool === 'watermark'
-      ? this.draft.setting.text
-      : watermarkSetting(this.history.done)
+    return this.setting('watermark').text
   }
 
   private toolHost(): ToolHost {
@@ -1177,30 +1077,32 @@ export class PaperPic {
       : this.draft !== null
   }
 
-  /** Shows other settings in the open Adjust, Clean up or Watermark, without any edit. */
-  private changeDraft(draft: PanelDraft): void {
-    if (JSON.stringify(draft) === JSON.stringify(this.draft)) {
-      return
-    }
-    this.draft = draft
-    this.updatePreview()
-    this.refresh()
-    this.emit('change', this.getState())
+  /** Whether the edits can change: while editing, with no work on its way and no tool open. */
+  private canEdit(): boolean {
+    return this.mode === 'edit' && !this.busy && !this.openToolId()
   }
 
-  /** The edit that the open Adjust, Clean up or Watermark would leave, or `null` if it changes nothing. */
-  private draftEdit(): Operation | null {
-    const draft = this.draft
-    if (draft?.tool === 'adjust') {
-      return adjustEdit(draft.setting, this.history.done)
+  /** The setting of a tool with a panel, as the viewer shows it. */
+  private setting<Id extends PanelId>(id: Id): PanelSettings[Id] {
+    return shownSetting(id, this.draft, this.history.done)
+  }
+
+  /** Changes what an open tool shows, without any edit, or adds an edit if no tool is open. */
+  private changeSetting<Id extends PanelId>(id: Id, change: Partial<PanelSettings[Id]>): void {
+    const checked = checkSetting(id, change)
+    const draft = changeDraft(id, checked, this.draft)
+    if (!draft) {
+      const edit = this.canEdit() && settingEdit(id, checked, this.history.done, this.options)
+      if (edit) {
+        this.addOperation(edit)
+      }
     }
-    if (draft?.tool === 'finish') {
-      return confirmFinish(draft.setting, this.history.done, this.options.softness)
+    else if (JSON.stringify(draft) !== JSON.stringify(this.draft)) {
+      this.draft = draft
+      this.updatePreview()
+      this.refresh()
+      this.emit('change', this.getState())
     }
-    if (draft?.tool === 'watermark') {
-      return watermarkEdit(draft.setting.text, this.history.done)
-    }
-    return null
   }
 
   /**
@@ -1390,7 +1292,7 @@ export class PaperPic {
   }
 
   private addOperation(operation: Operation): void {
-    if (this.mode === 'edit' && !this.busy && !this.openToolId()) {
+    if (this.canEdit()) {
       this.setHistory(addToHistory(this.history, operation))
     }
   }
@@ -1419,19 +1321,16 @@ export class PaperPic {
    * so that the ruler or a choice between the original and gray only repaints.
    */
   private previewTone(): ToneStep | null {
-    const draft = this.draft
-    const operations = [...this.history.done]
-    if (draft?.tool === 'adjust') {
-      operations.push({ type: 'adjust', ...draft.setting })
-    }
-    if (draft?.tool === 'finish') {
-      operations.push(finishOperation(draft.setting, operations, this.options.softness))
-    }
+    const done = this.history.done
+    const draft = this.draft && draftTones(this.draft, done, this.options)
+    const operations = draft
+      ? [...done, draft]
+      : done
     const tone = toneStep(operations)
     if (tone?.type === 'threshold' && this.session?.tool.id === 'perspective') {
       return null
     }
-    return tone ?? (draft?.tool === 'adjust' || draft?.tool === 'finish'
+    return tone ?? (draft
       ? {
           type: 'adjust',
           ...adjustSetting(operations),

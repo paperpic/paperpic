@@ -1,6 +1,7 @@
 import type { AdjustSetting, Operation } from '../pipeline/operations'
-import type { Tool } from './types'
+import type { Tool, ToolPanel } from './types'
 import { adjustSetting, finishSetting } from '../pipeline/operations'
+import { assertInRange } from '../processing/validation'
 
 /**
  * Changes the brightness and contrast. They are a setting that runs after the shape, so its button opens a panel that
@@ -27,4 +28,16 @@ export function adjustEdit(setting: AdjustSetting, operations: readonly Operatio
   return setting.brightness !== current.brightness || setting.contrast !== current.contrast
     ? { type: 'adjust', ...setting }
     : null
+}
+
+export const adjustPanel: ToolPanel<AdjustSetting> = {
+  available: canAdjust,
+  check(change) {
+    assertInRange('brightness', change.brightness, -1, 1)
+    assertInRange('contrast', change.contrast, -1, 1)
+    return change
+  },
+  current: adjustSetting,
+  edit: adjustEdit,
+  tones: setting => ({ type: 'adjust', ...setting }),
 }

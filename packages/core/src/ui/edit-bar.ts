@@ -1,101 +1,27 @@
-import type { FinishMode } from '../pipeline/operations'
-import type { PaperSize } from '../processing/paper'
-import type { RedactColor } from '../processing/redact'
-import type { Tool, ToolId } from '../tools/types'
+import type { Tool, ToolAction, ToolId } from '../tools/types'
 import type { PaperPicIcons } from './icons'
 import type { PaperPicLabels } from './labels'
-import { FINISH_MODES } from '../pipeline/operations'
-import { WATERMARK_MAX_LENGTH } from '../pipeline/watermark'
-import { PAPER_SIZES } from '../processing/paper'
-import { REDACT_COLORS } from '../processing/redact'
+import type { EditPanel, PanelCommands, PanelState } from './panels/types'
 import { attachRovingFocus, createButton, nameButton, setIcon } from './button'
+import { createDescription, createElement, identify, setDisabled } from './dom'
 import { DEFAULT_ICONS } from './icons'
-import { Ruler } from './ruler'
-
-/** A tone that the ruler of Adjust changes. */
-export type AdjustmentName = 'brightness' | 'contrast'
-
-const ADJUSTMENTS: readonly AdjustmentName[] = ['brightness', 'contrast']
-
-/** The key of `PaperPicLabels` that names each finish, which its button also carries in `data-paperpic-control`. */
-const FINISH_LABELS = {
-  original: 'finishOriginal',
-  gray: 'finishGray',
-  mono: 'finishMono',
-} as const satisfies Record<FinishMode, keyof PaperPicLabels>
-
-/** The key of `PaperPicLabels` that names each paper size, which its button also carries in `data-paperpic-control`. */
-const PAPER_LABELS = {
-  auto: 'paperAuto',
-  a4: 'paperA4',
-  letter: 'paperLetter',
-  card: 'paperCard',
-} as const satisfies Record<PaperSize, keyof PaperPicLabels>
-
-/** The key of `PaperPicLabels` that names each color of Redact, which its button also carries in `data-paperpic-control`. */
-const REDACT_LABELS = {
-  black: 'redactBlack',
-  white: 'redactWhite',
-} as const satisfies Record<RedactColor, keyof PaperPicLabels>
-
-/** The key code of a key press that an input method takes as part of a composition. */
-const COMPOSITION_KEY_CODE = 229
-
-/** A row of buttons that chooses one of its names, each with a text. */
-interface Choice<Name extends string> {
-  buttons: Record<Name, HTMLButtonElement>
-  element: HTMLElement
-  texts: Record<Name, HTMLElement>
-}
-
-function createChoice<Name extends string>(names: readonly Name[], control: (name: Name) => keyof PaperPicLabels, choose: (name: Name) => void): Choice<Name> {
-  const element = document.createElement('div')
-  element.className = 'paperpic-edit-options'
-  element.setAttribute('role', 'group')
-  const buttons = {} as Record<Name, HTMLButtonElement>
-  const texts = {} as Record<Name, HTMLElement>
-  for (const name of names) {
-    const button = createButton(control(name), () => choose(name), 'paperpic-button paperpic-edit-option')
-    const text = document.createElement('span')
-    button.append(text)
-    element.append(button)
-    buttons[name] = button
-    texts[name] = text
-  }
-  return { element, buttons, texts }
-}
-
-/** Numbers the elements that others refer to by id, so each viewer of a page has ids of its own. */
-let ids = 0
+import { createPanels } from './panels'
 
 /** What the edit bar can ask for. It only reaches the viewer through these. */
-export interface EditBarCommands {
+export interface EditBarCommands extends PanelCommands {
   apply: () => void
   cancel: () => void
   cancelTool: () => void
   confirmTool: () => void
   redo: () => void
-  runTool: (run: Tool['actions'][number]['run']) => void
-  /** Changes the brightness or the contrast that Adjust shows. `released` once the user lets go of the ruler. */
-  setAdjustment: (name: AdjustmentName, value: number, released: boolean) => void
-  /** Changes what Clean up shows. `released` once the user lets go of the ruler, or chooses a finish. */
-  setFinish: (setting: { mode?: FinishMode, sensitivity?: number }, released: boolean) => void
-  /** Chooses the paper that Straighten gives its result the proportions of. */
-  setPaper: (size: PaperSize) => void
-  /** Chooses the color that Redact covers with. */
-  setRedaction: (color: RedactColor) => void
-  /** Changes the text that Watermark shows, as the user types it. */
-  setWatermark: (text: string) => void
+  runTool: (run: ToolAction['run']) => void
   undo: () => void
   zoomIn: () => void
   zoomOut: () => void
 }
 
 /** What the edit bar shows. */
-export interface EditBarState {
-  /** The brightness and contrast on display, which an open Adjust may still change. */
-  adjustments: Record<AdjustmentName, number>
-  busy: boolean
+export interface EditBarState extends PanelState {
   canApply: boolean
   /** Whether Done can keep what the open tool shows. */
   canConfirm: boolean
@@ -105,22 +31,13 @@ export interface EditBarState {
   canUndo: boolean
   canZoomIn: boolean
   canZoomOut: boolean
-  /** The finish on display, which an open Clean up may still change. */
-  finish: { mode: FinishMode, sensitivity: number }
   /** What the open tool asks of the user, or `null` if it asks nothing. */
   hint: string | null
-  /** The paper that Straighten gives its result the proportions of. */
-  paper: { size: PaperSize }
-  /** The color that Redact covers with. */
-  redaction: { color: RedactColor }
-  /** The text of the watermark on display, which an open Watermark may still change. */
-  watermark: { text: string }
 }
 
 /** Creates a dot that marks a button whose setting is in effect. */
 function createDot(): HTMLElement {
-  const dot = document.createElement('span')
-  dot.className = 'paperpic-edit-dot'
+  const dot = createElement('span', 'paperpic-edit-dot')
   dot.hidden = true
   return dot
 }
@@ -137,19 +54,11 @@ export class EditBar {
   private readonly corners: HTMLElement
   private readonly hint: HTMLElement
   private readonly title: HTMLElement
-  private readonly rulers: Record<AdjustmentName | 'sensitivity', Ruler>
-  private readonly adjustments: Choice<AdjustmentName>
-  private readonly finishes: Choice<FinishMode>
-  private readonly papers: Choice<PaperSize>
-  private readonly colors: Choice<RedactColor>
-  /** The text field of Watermark. */
-  private readonly watermarkField: HTMLInputElement
+  private readonly panels: Partial<Record<ToolId, EditPanel>>
   private readonly inUse: HTMLElement
-  /** Why Adjust cannot open in black and white, for screen readers. */
-  private readonly adjustUnavailable: HTMLElement
   private readonly confirmation: HTMLElement
   private readonly message: HTMLElement
-  private readonly toolButtons: { button: HTMLButtonElement, id: Tool['actions'][number]['id'], tool: Tool }[] = []
+  private readonly toolButtons: { button: HTMLButtonElement, id: ToolAction['id'], tool: Tool }[] = []
   private readonly cancelToolButton: HTMLButtonElement
   private readonly confirmToolButton: HTMLButtonElement
   private readonly zoomInButton: HTMLButtonElement
@@ -166,19 +75,17 @@ export class EditBar {
   private readonly fixTabOrder: () => void
   private labels: PaperPicLabels
   private activeTool: Tool | null = null
-  /** The tone that the ruler of Adjust changes. */
-  private adjustment: AdjustmentName = 'brightness'
   private canApply = false
   private busy = false
 
   constructor(commands: EditBarCommands, tools: readonly Tool[], labels: PaperPicLabels, icons: PaperPicIcons = DEFAULT_ICONS) {
     this.labels = labels
-    this.element = document.createElement('div')
-    this.element.className = 'paperpic-edit-bar'
+    this.panels = createPanels(commands)
+    const panels = Object.values(this.panels)
+    this.element = createElement('div', 'paperpic-edit-bar')
     this.element.hidden = true
 
-    this.controls = document.createElement('div')
-    this.controls.className = 'paperpic-edit-controls'
+    this.controls = createElement('div', 'paperpic-edit-controls')
     this.controls.setAttribute('role', 'toolbar')
 
     this.cancelButton = createButton('cancel', () => this.requestCancel(commands))
@@ -188,13 +95,12 @@ export class EditBar {
     this.applyText = document.createElement('span')
     this.applyButton.append(this.applyText)
 
-    const toolGroup = document.createElement('div')
-    toolGroup.className = 'paperpic-edit-tools'
+    const toolGroup = createElement('div', 'paperpic-edit-tools')
     const toolIcons: [HTMLButtonElement, keyof PaperPicIcons][] = []
     for (const tool of tools) {
       for (const action of tool.actions) {
         const button = createButton(action.id, () => commands.runTool(action.run))
-        if (tool.id === 'adjust' || tool.id === 'finish' || tool.id === 'watermark') {
+        if (this.panels[tool.id]?.status) {
           button.append(createDot())
         }
         this.toolButtons.push({ tool, id: action.id, button })
@@ -203,63 +109,28 @@ export class EditBar {
       }
     }
 
-    const history = document.createElement('div')
-    history.className = 'paperpic-edit-history'
+    const history = createElement('div', 'paperpic-edit-history')
     history.append(this.undoButton, this.redoButton)
 
     this.controls.append(this.cancelButton, toolGroup, history, this.applyButton)
 
-    this.toolControls = document.createElement('div')
-    this.toolControls.className = 'paperpic-edit-tool'
+    this.toolControls = createElement('div', 'paperpic-edit-tool')
     this.toolControls.setAttribute('role', 'group')
     this.toolControls.hidden = true
     this.cancelToolButton = createButton('cancelTool', commands.cancelTool)
     this.confirmToolButton = createButton('confirm', commands.confirmTool, 'paperpic-button paperpic-button-primary')
 
-    const panel = document.createElement('div')
-    panel.className = 'paperpic-edit-panel'
-    this.corners = document.createElement('div')
-    this.corners.className = 'paperpic-edit-corners'
-    this.hint = document.createElement('span')
-    this.hint.className = 'paperpic-edit-message'
+    const panel = createElement('div', 'paperpic-edit-panel')
+    this.corners = createElement('div', 'paperpic-edit-corners')
+    this.hint = createElement('span', 'paperpic-edit-message')
     this.zoomOutButton = createButton('zoomOut', commands.zoomOut)
     this.zoomInButton = createButton('zoomIn', commands.zoomIn)
     this.corners.append(this.hint, this.zoomOutButton, this.zoomInButton)
-    this.rulers = {
-      sensitivity: new Ruler('finishSensitivity', false, (value, released) => commands.setFinish({ sensitivity: value }, released)),
-      brightness: new Ruler('brightness', true, (value, released) => commands.setAdjustment('brightness', value, released)),
-      contrast: new Ruler('contrast', true, (value, released) => commands.setAdjustment('contrast', value, released)),
-    }
-    this.watermarkField = document.createElement('input')
-    this.watermarkField.className = 'paperpic-edit-field'
-    this.watermarkField.dataset.paperpicControl = 'watermarkText'
-    this.watermarkField.type = 'text'
-    this.watermarkField.maxLength = WATERMARK_MAX_LENGTH
-    this.watermarkField.autocomplete = 'off'
-    // The text sets its own direction, as the watermark takes it, so a text such as "Hi!" reads the same in a page right
-    // to left
-    this.watermarkField.dir = 'auto'
-    this.watermarkField.enterKeyHint = 'done'
-    this.watermarkField.addEventListener('input', () => commands.setWatermark(this.watermarkField.value))
-    // The keys type here, so + does not zoom and Ctrl+Z undoes the typing. Enter and Esc go on, to close the tool,
-    // except while they confirm or cancel a composition, such as Japanese text. Safari reports the Enter that confirms
-    // one as not composing, with the key code 229 of a composition
-    this.watermarkField.addEventListener('keydown', (event) => {
-      if ((event.key !== 'Enter' && event.key !== 'Escape') || event.isComposing || event.keyCode === COMPOSITION_KEY_CODE) {
-        event.stopPropagation()
-      }
-    })
-    panel.append(this.corners, ...Object.values(this.rulers).map(ruler => ruler.element), this.watermarkField)
+    panel.append(this.corners, ...panels.flatMap(({ controls = [] }) => controls))
 
-    const choice = document.createElement('div')
-    choice.className = 'paperpic-edit-choice'
-    this.title = document.createElement('span')
-    this.title.className = 'paperpic-edit-title'
-    this.adjustments = createChoice(ADJUSTMENTS, name => name, name => this.chooseAdjustment(name))
-    this.finishes = createChoice(FINISH_MODES, mode => FINISH_LABELS[mode], mode => commands.setFinish({ mode }, true))
-    this.papers = createChoice(PAPER_SIZES, size => PAPER_LABELS[size], size => commands.setPaper(size))
-    this.colors = createChoice(REDACT_COLORS, color => REDACT_LABELS[color], color => commands.setRedaction(color))
-    choice.append(this.title, this.adjustments.element, this.finishes.element, this.papers.element, this.colors.element)
+    const choice = createElement('div', 'paperpic-edit-choice')
+    this.title = createElement('span', 'paperpic-edit-title')
+    choice.append(this.title, ...panels.flatMap(({ choice: element }) => element ?? []))
 
     this.toolControls.append(this.cancelToolButton, panel, choice, this.confirmToolButton)
 
@@ -273,21 +144,17 @@ export class EditBar {
       [this.confirmToolButton, 'apply'],
       [this.zoomOutButton, 'zoomOut'],
       [this.zoomInButton, 'zoomIn'],
-      [this.adjustments.buttons.brightness, 'brightness'],
-      [this.adjustments.buttons.contrast, 'contrast'],
+      ...panels.flatMap(({ icons = [] }) => icons),
     ]
 
-    const id = ++ids
-    this.hint.id = `paperpic-hint-${id}`
-    this.confirmation = document.createElement('div')
-    this.confirmation.className = 'paperpic-edit-confirmation'
+    identify(this.hint, 'hint')
+    this.confirmation = createElement('div', 'paperpic-edit-confirmation')
     // A group and not a dialog: the question takes the place of the bar, and the rest of the viewer stays usable.
     // Screen readers read its name, the question, as the focus enters it
     this.confirmation.setAttribute('role', 'group')
     this.confirmation.hidden = true
-    this.message = document.createElement('span')
-    this.message.className = 'paperpic-edit-message'
-    this.message.id = `paperpic-question-${id}`
+    this.message = createElement('span', 'paperpic-edit-message')
+    identify(this.message, 'question')
     this.confirmation.setAttribute('aria-labelledby', this.message.id)
     this.keepButton = createButton('keepEditing', () => this.closeConfirmation(), 'paperpic-button paperpic-button-text')
     this.discardButton = createButton('discard', () => {
@@ -304,14 +171,9 @@ export class EditBar {
       }
     })
 
-    this.inUse = document.createElement('span')
-    this.inUse.id = `paperpic-in-use-${id}`
-    this.inUse.hidden = true
-    this.adjustUnavailable = document.createElement('span')
-    this.adjustUnavailable.id = `paperpic-adjust-unavailable-${id}`
-    this.adjustUnavailable.hidden = true
+    this.inUse = createDescription('in-use')
 
-    this.element.append(this.controls, this.toolControls, this.confirmation, this.inUse, this.adjustUnavailable)
+    this.element.append(this.controls, this.toolControls, this.confirmation, this.inUse, ...panels.flatMap(({ descriptions = [] }) => descriptions))
 
     this.fixTabOrder = attachRovingFocus(this.controls, () => [
       this.cancelButton,
@@ -323,7 +185,7 @@ export class EditBar {
     this.fixTabOrder()
     this.setLabels(labels)
     this.setIcons(icons)
-    this.showPanel()
+    this.setActiveTool(null)
   }
 
   /** Updates the icons. */
@@ -341,29 +203,11 @@ export class EditBar {
     nameButton(this.confirmToolButton, labels.confirm)
     nameButton(this.zoomInButton, labels.zoomIn)
     nameButton(this.zoomOutButton, labels.zoomOut)
-    this.rulers.sensitivity.setName(labels.finishSensitivity)
-    this.adjustments.element.setAttribute('aria-label', labels.adjust)
-    for (const name of ADJUSTMENTS) {
-      this.rulers[name].setName(labels[name])
-      this.adjustments.texts[name].textContent = labels[name]
-    }
-    this.finishes.element.setAttribute('aria-label', labels.finish)
-    for (const mode of FINISH_MODES) {
-      this.finishes.texts[mode].textContent = labels[FINISH_LABELS[mode]]
-    }
-    this.papers.element.setAttribute('aria-label', labels.paper)
-    for (const size of PAPER_SIZES) {
-      this.papers.texts[size].textContent = labels[PAPER_LABELS[size]]
-    }
-    this.watermarkField.setAttribute('aria-label', labels.watermarkText)
-    this.watermarkField.placeholder = labels.watermarkHint
-    this.colors.element.setAttribute('aria-label', labels.redact)
-    for (const color of REDACT_COLORS) {
-      this.colors.texts[color].textContent = labels[REDACT_LABELS[color]]
-    }
     this.inUse.textContent = labels.inUse
-    this.adjustUnavailable.textContent = labels.adjustUnavailable
-    this.showPanel()
+    for (const panel of Object.values(this.panels)) {
+      panel.setLabels(labels)
+    }
+    this.nameTool()
     nameButton(this.cancelButton, labels.cancel)
     nameButton(this.undoButton, labels.undo)
     nameButton(this.redoButton, labels.redo)
@@ -388,12 +232,15 @@ export class EditBar {
   /** Shows the panel of an open tool, or the usual controls with `null`. */
   setActiveTool(tool: Tool | null): void {
     this.activeTool = tool
-    if (tool?.id === 'adjust') {
-      this.adjustment = 'brightness'
-    }
     this.toolControls.hidden = tool === null
     this.controls.hidden = tool !== null || !this.confirmation.hidden
-    this.showPanel()
+    this.corners.hidden = tool?.activate === undefined
+    for (const panel of Object.values(this.panels)) {
+      panel.show(false)
+    }
+    this.openPanel?.show(true)
+    this.title.hidden = this.openPanel?.choice !== undefined
+    this.nameTool()
   }
 
   /** Shows what the open tool asks of the user, or nothing with `null`. */
@@ -410,61 +257,33 @@ export class EditBar {
   }
 
   /** Updates what the buttons allow, and what the panel of an open tool shows. */
-  update({ canUndo, canRedo, canApply, canConfirm, busy, canOpenTool, canZoomIn, canZoomOut, finish, adjustments, paper, redaction, watermark, hint }: EditBarState): void {
+  update(state: EditBarState): void {
+    const { canUndo, canRedo, canApply, canConfirm, busy, canOpenTool, hint } = state
     this.canApply = canApply
     this.busy = busy
-    this.undoButton.setAttribute('aria-disabled', String(busy || !canUndo))
-    this.redoButton.setAttribute('aria-disabled', String(busy || !canRedo))
-    this.applyButton.setAttribute('aria-disabled', String(busy || !canApply))
-    this.cancelButton.setAttribute('aria-disabled', String(busy))
+    setDisabled(this.undoButton, busy || !canUndo)
+    setDisabled(this.redoButton, busy || !canRedo)
+    setDisabled(this.applyButton, busy || !canApply)
+    setDisabled(this.cancelButton, busy)
     this.setHint(hint)
     this.updateConfirm(canConfirm)
-    this.updateView({ canZoomIn, canZoomOut })
-    // A document in black and white has tones of its own, so brightness and contrast are not in effect
-    const mono = finish.mode === 'mono'
-    const adjusted = !mono && (adjustments.brightness !== 0 || adjustments.contrast !== 0)
+    this.updateView(state)
     for (const { tool, button } of this.toolButtons) {
-      button.setAttribute('aria-disabled', String(busy
-        || (tool.activate !== undefined && !canOpenTool)
-        || (tool.id === 'adjust' && mono)))
-      if (tool.id === 'adjust') {
-        this.markInUse(button, adjusted, mono ? this.adjustUnavailable : null)
-      }
-      if (tool.id === 'finish') {
-        this.markInUse(button, finish.mode !== 'original')
-      }
-      if (tool.id === 'watermark') {
-        this.markInUse(button, watermark.text.trim() !== '')
+      const status = this.panels[tool.id]?.status?.(state)
+      setDisabled(button, busy || (tool.activate !== undefined && !canOpenTool) || Boolean(status?.unavailable))
+      if (status) {
+        this.markInUse(button, status.inUse, status.unavailable)
       }
     }
-    for (const mode of FINISH_MODES) {
-      this.finishes.buttons[mode].setAttribute('aria-pressed', String(mode === finish.mode))
-      this.finishes.buttons[mode].setAttribute('aria-disabled', String(busy))
+    for (const panel of Object.values(this.panels)) {
+      panel.update(state)
     }
-    for (const size of PAPER_SIZES) {
-      this.papers.buttons[size].setAttribute('aria-pressed', String(size === paper.size))
-    }
-    for (const color of REDACT_COLORS) {
-      this.colors.buttons[color].setAttribute('aria-pressed', String(color === redaction.color))
-    }
-    this.rulers.sensitivity.set(finish.sensitivity)
-    this.rulers.sensitivity.setDisabled(busy || !mono)
-    for (const name of ADJUSTMENTS) {
-      this.rulers[name].set(adjustments[name])
-      this.rulers[name].setDisabled(busy)
-    }
-    // Only a text from elsewhere, such as `setWatermark()`, changes the field, so the caret stays where the user types
-    if (this.watermarkField.value !== watermark.text) {
-      this.watermarkField.value = watermark.text
-    }
-    this.watermarkField.disabled = busy
-    this.showPanel()
   }
 
   /** Updates the zoom buttons of an open tool, which a pan or a zoom changes. */
   updateView({ canZoomIn, canZoomOut }: Pick<EditBarState, 'canZoomIn' | 'canZoomOut'>): void {
-    this.zoomInButton.setAttribute('aria-disabled', String(!canZoomIn))
-    this.zoomOutButton.setAttribute('aria-disabled', String(!canZoomOut))
+    setDisabled(this.zoomInButton, !canZoomIn)
+    setDisabled(this.zoomOutButton, !canZoomOut)
   }
 
   /** Cancels, asking first if there are changes to lose. */
@@ -492,63 +311,28 @@ export class EditBar {
     button?.focus()
   }
 
-  /**
-   * Moves the keyboard focus into the panel of the open tool: to the field of Watermark, with its text selected so
-   * typing replaces it, or to the ruler of the tool, or else to its chosen finish, since a finish other than black and
-   * white disables the ruler.
-   */
+  /** Moves the keyboard focus into the panel of the open tool. */
   focusPanel(): void {
-    if (this.activeTool?.id === 'watermark') {
-      this.watermarkField.focus()
-      this.watermarkField.select()
-      return
-    }
-    const ruler = Object.values(this.rulers).find(candidate => !candidate.element.hidden)
-    if (ruler && !ruler.input.disabled) {
-      ruler.input.focus()
-    }
-    else if (this.activeTool?.id === 'finish') {
-      this.finishes.element.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus()
-    }
+    this.openPanel?.focus?.()
   }
 
-  private chooseAdjustment(name: AdjustmentName): void {
-    this.adjustment = name
-    this.showPanel()
+  private get openPanel(): EditPanel | undefined {
+    return this.activeTool
+      ? this.panels[this.activeTool.id]
+      : undefined
   }
 
-  /** Shows the controls of the open tool: its corners, its ruler or its field, and its name or its choice. */
-  private showPanel(): void {
-    const id = this.activeTool?.id
+  private nameTool(): void {
     const name = this.activeTool
       ? this.labels[this.activeTool.actions[0]!.id]
       : ''
-    const hasCorners = this.activeTool?.activate !== undefined
-    const choices: Partial<Record<ToolId, HTMLElement>> = {
-      adjust: this.adjustments.element,
-      finish: this.finishes.element,
-      perspective: this.papers.element,
-      redact: this.colors.element,
-    }
-    const choice = id && choices[id]
     this.toolControls.setAttribute('aria-label', name)
-    this.corners.hidden = !hasCorners
-    this.title.hidden = Boolean(choice)
     this.title.textContent = name
-    for (const element of Object.values(choices)) {
-      element.hidden = element !== choice
-    }
-    this.rulers.sensitivity.element.hidden = id !== 'finish'
-    this.watermarkField.hidden = id !== 'watermark'
-    for (const name of ADJUSTMENTS) {
-      this.rulers[name].element.hidden = id !== 'adjust' || name !== this.adjustment
-      this.adjustments.buttons[name].setAttribute('aria-pressed', String(name === this.adjustment))
-    }
   }
 
   /** Allows Done or not. While it waits, the hint describes it to screen readers, so they hear what it waits for. */
   private updateConfirm(canConfirm: boolean): void {
-    this.confirmToolButton.setAttribute('aria-disabled', String(!canConfirm))
+    setDisabled(this.confirmToolButton, !canConfirm)
     if (canConfirm) {
       this.confirmToolButton.removeAttribute('aria-describedby')
     }
@@ -561,7 +345,7 @@ export class EditBar {
    * Shows the dot of a button whose setting is in effect, and describes it so to screen readers. A `reason` describes
    * it instead, such as why it cannot open.
    */
-  private markInUse(button: HTMLButtonElement, inUse: boolean, reason: HTMLElement | null = null): void {
+  private markInUse(button: HTMLButtonElement, inUse: boolean, reason: HTMLElement | null): void {
     const dot = button.querySelector<HTMLElement>('.paperpic-edit-dot')
     if (dot) {
       dot.hidden = !inUse
