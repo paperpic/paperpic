@@ -1,12 +1,12 @@
-import type { PaperPic } from './index'
+import type { PaperPic } from '../../index'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { flush } from './test/browser'
-import { mocks, releasePreview } from './test/pipeline'
-import { button, message, openViewer, toolButton } from './test/viewer'
+import { flush } from '../browser'
+import { mocks, releasePreview } from '../pipeline'
+import { button, message, openViewer, toolButton } from '../viewer'
 
-vi.mock('./pipeline/detection', { spy: true })
-vi.mock('./pipeline/export', { spy: true })
-vi.mock('./pipeline/preview', { spy: true })
+vi.mock('../../pipeline/detection', { spy: true })
+vi.mock('../../pipeline/export', { spy: true })
+vi.mock('../../pipeline/preview', { spy: true })
 
 describe('previewing the edits', () => {
   let pic: PaperPic

@@ -1,13 +1,13 @@
-import type { PaperPic } from './index'
-import type { OpenViewer } from './test/viewer'
+import type { PaperPic } from '../../index'
+import type { OpenViewer } from '../viewer'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { finishLoading, flush, runFrames } from './test/browser'
-import { mocks, preview, releasePreview, tint } from './test/pipeline'
-import { announcement, bar, button, openViewer, toolButton } from './test/viewer'
+import { finishLoading, flush, runFrames } from '../browser'
+import { mocks, preview, releasePreview, tint } from '../pipeline'
+import { announcement, bar, button, openViewer, toolButton } from '../viewer'
 
-vi.mock('./pipeline/detection', { spy: true })
-vi.mock('./pipeline/export', { spy: true })
-vi.mock('./pipeline/preview', { spy: true })
+vi.mock('../../pipeline/detection', { spy: true })
+vi.mock('../../pipeline/export', { spy: true })
+vi.mock('../../pipeline/preview', { spy: true })
 
 describe('adjusting brightness and contrast', () => {
   let onChange: OpenViewer['onChange']

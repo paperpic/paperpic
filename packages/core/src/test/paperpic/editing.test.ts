@@ -1,14 +1,14 @@
-import type { PaperPic } from './index'
-import type { OpenViewer } from './test/viewer'
+import type { PaperPic } from '../../index'
+import type { OpenViewer } from '../viewer'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { finishLoading, flush } from './test/browser'
-import { mocks } from './test/pipeline'
-import { announcement, bar, button, buttonWithText, openViewer, press, toolbar, toolButton, viewport } from './test/viewer'
-import { DEFAULT_LABELS } from './ui/labels'
+import { DEFAULT_LABELS } from '../../ui/labels'
+import { finishLoading, flush } from '../browser'
+import { mocks } from '../pipeline'
+import { announcement, bar, button, buttonWithText, openViewer, press, toolbar, toolButton, viewport } from '../viewer'
 
-vi.mock('./pipeline/detection', { spy: true })
-vi.mock('./pipeline/export', { spy: true })
-vi.mock('./pipeline/preview', { spy: true })
+vi.mock('../../pipeline/detection', { spy: true })
+vi.mock('../../pipeline/export', { spy: true })
+vi.mock('../../pipeline/preview', { spy: true })
 
 describe('editing', () => {
   let container: HTMLElement

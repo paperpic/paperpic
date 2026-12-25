@@ -1,15 +1,15 @@
-import type { PaperPic } from './index'
-import type { ViewPoint } from './state/view'
-import type { OpenViewer } from './test/viewer'
+import type { PaperPic } from '../../index'
+import type { ViewPoint } from '../../state/view'
+import type { OpenViewer } from '../viewer'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { flush } from './test/browser'
-import { pointer } from './test/events'
-import { mocks, preview, releasePreview } from './test/pipeline'
-import { announcement, bar, button, control, handles, openViewer, toolButton, viewport } from './test/viewer'
+import { flush } from '../browser'
+import { pointer } from '../events'
+import { mocks, preview, releasePreview } from '../pipeline'
+import { announcement, bar, button, control, handles, openViewer, toolButton, viewport } from '../viewer'
 
-vi.mock('./pipeline/detection', { spy: true })
-vi.mock('./pipeline/export', { spy: true })
-vi.mock('./pipeline/preview', { spy: true })
+vi.mock('../../pipeline/detection', { spy: true })
+vi.mock('../../pipeline/export', { spy: true })
+vi.mock('../../pipeline/preview', { spy: true })
 
 describe('redacting', () => {
   let container: HTMLElement

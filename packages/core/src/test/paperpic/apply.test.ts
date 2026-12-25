@@ -1,14 +1,14 @@
-import type { PaperPic } from './index'
-import type { OpenViewer } from './test/viewer'
+import type { PaperPic } from '../../index'
+import type { OpenViewer } from '../viewer'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { finishLoading, flush, images } from './test/browser'
-import { exported, mocks } from './test/pipeline'
-import { announcement, applyEdits, bar, button, control, message, openViewer, viewport } from './test/viewer'
-import { ALL_TOOL_IDS } from './tools'
+import { ALL_TOOL_IDS } from '../../tools'
+import { finishLoading, flush, images } from '../browser'
+import { exported, mocks } from '../pipeline'
+import { announcement, applyEdits, bar, button, control, message, openViewer, viewport } from '../viewer'
 
-vi.mock('./pipeline/detection', { spy: true })
-vi.mock('./pipeline/export', { spy: true })
-vi.mock('./pipeline/preview', { spy: true })
+vi.mock('../../pipeline/detection', { spy: true })
+vi.mock('../../pipeline/export', { spy: true })
+vi.mock('../../pipeline/preview', { spy: true })
 
 describe('applying', () => {
   let container: HTMLElement

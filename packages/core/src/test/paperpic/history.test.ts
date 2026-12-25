@@ -1,13 +1,13 @@
-import type { PaperPic } from './index'
-import type { OpenViewer } from './test/viewer'
+import type { PaperPic } from '../../index'
+import type { OpenViewer } from '../viewer'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { finishLoading, flush, stubImages } from './test/browser'
-import { exported, mocks, releasePreview } from './test/pipeline'
-import { applyEdits, button, buttonWithText, message, openViewer, viewport } from './test/viewer'
+import { finishLoading, flush, stubImages } from '../browser'
+import { exported, mocks, releasePreview } from '../pipeline'
+import { applyEdits, button, buttonWithText, message, openViewer, viewport } from '../viewer'
 
-vi.mock('./pipeline/detection', { spy: true })
-vi.mock('./pipeline/export', { spy: true })
-vi.mock('./pipeline/preview', { spy: true })
+vi.mock('../../pipeline/detection', { spy: true })
+vi.mock('../../pipeline/export', { spy: true })
+vi.mock('../../pipeline/preview', { spy: true })
 
 describe('keeping the history after Apply', () => {
   let onChange: OpenViewer['onChange']

@@ -1,13 +1,13 @@
-import type { PaperPic } from './index'
-import type { OpenViewer } from './test/viewer'
+import type { PaperPic } from '../../index'
+import type { OpenViewer } from '../viewer'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { finishLoading, flush } from './test/browser'
-import { mocks, preview, releasePreview } from './test/pipeline'
-import { openViewer, toolButton } from './test/viewer'
+import { finishLoading, flush } from '../browser'
+import { mocks, preview, releasePreview } from '../pipeline'
+import { openViewer, toolButton } from '../viewer'
 
-vi.mock('./pipeline/detection', { spy: true })
-vi.mock('./pipeline/export', { spy: true })
-vi.mock('./pipeline/preview', { spy: true })
+vi.mock('../../pipeline/detection', { spy: true })
+vi.mock('../../pipeline/export', { spy: true })
+vi.mock('../../pipeline/preview', { spy: true })
 
 describe('flipping', () => {
   let onChange: OpenViewer['onChange']

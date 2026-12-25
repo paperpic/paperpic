@@ -1,14 +1,14 @@
-import type { PaperPic } from './index'
-import type { OpenViewer } from './test/viewer'
+import type { PaperPic } from '../../index'
+import type { OpenViewer } from '../viewer'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { finishLoading, flush } from './test/browser'
-import { pointer } from './test/events'
-import { mocks, releasePreview } from './test/pipeline'
-import { announcement, bar, button, handles, openViewer, press, toolButton, viewport } from './test/viewer'
+import { finishLoading, flush } from '../browser'
+import { pointer } from '../events'
+import { mocks, releasePreview } from '../pipeline'
+import { announcement, bar, button, handles, openViewer, press, toolButton, viewport } from '../viewer'
 
-vi.mock('./pipeline/detection', { spy: true })
-vi.mock('./pipeline/export', { spy: true })
-vi.mock('./pipeline/preview', { spy: true })
+vi.mock('../../pipeline/detection', { spy: true })
+vi.mock('../../pipeline/export', { spy: true })
+vi.mock('../../pipeline/preview', { spy: true })
 
 // What every tool with a selection of its own does is tested here, with Crop
 describe('cropping', () => {

@@ -1,15 +1,15 @@
-import type { PaperPic } from './index'
-import type { CanvasMocks } from './test/canvas'
-import type { OpenViewer } from './test/viewer'
+import type { PaperPic } from '../../index'
+import type { CanvasMocks } from '../canvas'
+import type { OpenViewer } from '../viewer'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { finishLoading, flush, runFrames } from './test/browser'
-import { stubCanvas } from './test/canvas'
-import { mocks, preview } from './test/pipeline'
-import { applyEdits, bar, button, control, openViewer, press, toolButton, viewport } from './test/viewer'
+import { finishLoading, flush, runFrames } from '../browser'
+import { stubCanvas } from '../canvas'
+import { mocks, preview } from '../pipeline'
+import { applyEdits, bar, button, control, openViewer, press, toolButton, viewport } from '../viewer'
 
-vi.mock('./pipeline/detection', { spy: true })
-vi.mock('./pipeline/export', { spy: true })
-vi.mock('./pipeline/preview', { spy: true })
+vi.mock('../../pipeline/detection', { spy: true })
+vi.mock('../../pipeline/export', { spy: true })
+vi.mock('../../pipeline/preview', { spy: true })
 
 describe('watermarking', () => {
   let container: HTMLElement

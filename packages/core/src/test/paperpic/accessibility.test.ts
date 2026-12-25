@@ -1,14 +1,14 @@
 import type { AxeResults } from 'axe-core'
 import axe from 'axe-core'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { PaperPic } from './index'
-import { finishLoading, flush, stubBrowser } from './test/browser'
-import { mocks, stubPipeline } from './test/pipeline'
-import { addContainer, button, control } from './test/viewer'
+import { PaperPic } from '../../index'
+import { finishLoading, flush, stubBrowser } from '../browser'
+import { mocks, stubPipeline } from '../pipeline'
+import { addContainer, button, control } from '../viewer'
 
-vi.mock('./pipeline/detection', { spy: true })
-vi.mock('./pipeline/export', { spy: true })
-vi.mock('./pipeline/preview', { spy: true })
+vi.mock('../../pipeline/detection', { spy: true })
+vi.mock('../../pipeline/export', { spy: true })
+vi.mock('../../pipeline/preview', { spy: true })
 
 /** One line per broken rule and element, so a failure says what to fix. */
 function describeViolations(results: AxeResults): string[] {
