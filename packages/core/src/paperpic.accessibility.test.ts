@@ -2,32 +2,13 @@ import type { AxeResults } from 'axe-core'
 import axe from 'axe-core'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PaperPic } from './index'
+import { finishLoading, flush, stubBrowser } from './test/browser'
+import { mocks, stubPipeline } from './test/pipeline'
+import { addContainer, button, control } from './test/viewer'
 
-const mocks = vi.hoisted(() => ({
-  exportImage: vi.fn(),
-  findDocument: vi.fn(),
-  renderPreview: vi.fn(),
-}))
-
-vi.mock('./pipeline/export', async importOriginal => ({
-  ...await importOriginal<typeof import('./pipeline/export')>(),
-  exportImage: mocks.exportImage,
-}))
-vi.mock('./pipeline/detection', () => ({ findDocument: mocks.findDocument }))
-vi.mock('./pipeline/preview', () => ({ renderPreview: mocks.renderPreview }))
-
-let images: { resolve: () => void }[]
-
-async function flush() {
-  for (let i = 0; i < 6; i++) {
-    await Promise.resolve()
-  }
-}
-
-async function finishLoading() {
-  images.at(-1)!.resolve()
-  await flush()
-}
+vi.mock('./pipeline/detection', { spy: true })
+vi.mock('./pipeline/export', { spy: true })
+vi.mock('./pipeline/preview', { spy: true })
 
 /** One line per broken rule and element, so a failure says what to fix. */
 function describeViolations(results: AxeResults): string[] {
@@ -47,51 +28,15 @@ describe('accessibility', () => {
     },
   }))
 
-  const button = (label: string) => container.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!
-
-  beforeEach(async () => {
-    images = []
-    mocks.exportImage.mockReset()
-    mocks.findDocument.mockReset()
-    mocks.findDocument.mockResolvedValue(null)
-    mocks.renderPreview.mockReset()
-    mocks.renderPreview.mockImplementation(async () => ({
-      element: {},
-      width: 600,
-      height: 250,
-      tint: vi.fn(),
-      release: vi.fn(),
-    }))
-
-    vi.stubGlobal('Image', class {
-      src = ''
-      naturalWidth = 600
-      naturalHeight = 250
-      decode() {
-        return new Promise<void>((resolve) => {
-          images.push({ resolve })
-        })
-      }
-    })
-    vi.stubGlobal('ResizeObserver', class {
-      observe() {}
-      disconnect() {}
-    })
-    vi.stubGlobal('requestAnimationFrame', () => 1)
-    vi.stubGlobal('cancelAnimationFrame', () => {})
-    URL.createObjectURL = () => 'blob:fake'
-    URL.revokeObjectURL = () => {}
-    Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 300 })
-    Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, value: 150 })
-
-    container = document.createElement('div')
-    document.body.replaceChildren(container)
+  beforeEach(() => {
+    stubBrowser()
+    stubPipeline()
+    container = addContainer()
     pic = new PaperPic(container, { src: '/receipt.jpg', alt: 'Receipt from 5 November', download: true })
   })
 
   afterEach(() => {
     pic.destroy()
-    vi.unstubAllGlobals()
   })
 
   it('has no violations while the image loads', async () => {
@@ -165,7 +110,7 @@ describe('accessibility', () => {
     pic.edit()
     button('Clean up').click()
     await flush()
-    expect(container.querySelector<HTMLElement>('[data-paperpic-control="finishMono"]')!.getAttribute('aria-pressed')).toBe('true')
+    expect(control('finishMono').getAttribute('aria-pressed')).toBe('true')
     expect(await audit()).toEqual([])
   })
 
@@ -182,7 +127,7 @@ describe('accessibility', () => {
     pic.edit()
     button('Watermark').focus()
     button('Watermark').click()
-    const field = container.querySelector<HTMLInputElement>('[data-paperpic-control="watermarkText"]')!
+    const field = control<HTMLInputElement>('watermarkText')
     expect(field.getAttribute('aria-label')).toBe('Watermark text')
     expect(document.activeElement).toBe(field)
     expect(await audit()).toEqual([])
@@ -193,7 +138,7 @@ describe('accessibility', () => {
     pic.edit()
     button('Watermark').focus()
     button('Watermark').click()
-    const field = container.querySelector<HTMLInputElement>('[data-paperpic-control="watermarkText"]')!
+    const field = control<HTMLInputElement>('watermarkText')
     field.value = 'Only for the lease'
     field.dispatchEvent(new Event('input', { bubbles: true }))
     field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))

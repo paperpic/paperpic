@@ -1,27 +1,9 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { createView } from '../state/view'
+import { recordingContext } from '../test/canvas'
 import { loadedImage } from '../test/images'
 import { paintMagnifier } from './magnifier'
 import { computeTransform } from './transform'
-
-function recordingContext() {
-  return {
-    save: vi.fn(),
-    restore: vi.fn(),
-    beginPath: vi.fn(),
-    arc: vi.fn(),
-    clip: vi.fn(),
-    fill: vi.fn(),
-    transform: vi.fn(),
-    drawImage: vi.fn(),
-    moveTo: vi.fn(),
-    lineTo: vi.fn(),
-    stroke: vi.fn(),
-    fillStyle: '',
-    strokeStyle: '',
-    lineWidth: 0,
-  }
-}
 
 describe('paintMagnifier', () => {
   const image = loadedImage(600, 250)
@@ -35,7 +17,7 @@ describe('paintMagnifier', () => {
     const context = recordingContext()
     const point = { x: 120, y: 80 }
     const center = { x: 200, y: 40 }
-    paintMagnifier(context as unknown as CanvasRenderingContext2D, { point, center, radius: 30 }, { view, image, viewport })
+    paintMagnifier(context, { point, center, radius: 30 }, { view, image, viewport })
 
     expect(context.arc).toHaveBeenCalledWith(200, 40, 30, 0, Math.PI * 2)
     expect(context.clip).toHaveBeenCalledOnce()
@@ -51,7 +33,7 @@ describe('paintMagnifier', () => {
 
   it('draws a cross at the center, outside the clip', () => {
     const context = recordingContext()
-    paintMagnifier(context as unknown as CanvasRenderingContext2D, {
+    paintMagnifier(context, {
       point: { x: 0, y: 0 },
       center: { x: 50, y: 50 },
       radius: 20,
@@ -63,9 +45,9 @@ describe('paintMagnifier', () => {
 
   it('strokes the cross and the circle dark under white, so they show on white paper too', () => {
     const context = recordingContext()
-    const strokes: { style: string, width: number }[] = []
+    const strokes: { style: CanvasRenderingContext2D['strokeStyle'], width: number }[] = []
     context.stroke.mockImplementation(() => strokes.push({ style: context.strokeStyle, width: context.lineWidth }))
-    paintMagnifier(context as unknown as CanvasRenderingContext2D, {
+    paintMagnifier(context, {
       point: { x: 0, y: 0 },
       center: { x: 50, y: 50 },
       radius: 20,

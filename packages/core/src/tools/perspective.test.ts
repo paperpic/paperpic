@@ -8,6 +8,7 @@ import { applySteps } from '../pipeline/steps'
 import { cropPixels } from '../processing/crop'
 import { rectangleCorners, scaleQuad } from '../processing/geometry'
 import { estimateAspectRatio } from '../processing/homography'
+import { recordingContext } from '../test/canvas'
 import { toolHost } from '../test/tool-host'
 import { perspectiveTool } from './perspective'
 
@@ -509,15 +510,8 @@ describe('perspective tool', () => {
   })
 
   it('draws the image and its corners over it', () => {
-    const context = {
-      beginPath: vi.fn(),
-      moveTo: vi.fn(),
-      lineTo: vi.fn(),
-      closePath: vi.fn(),
-      fill: vi.fn(),
-      stroke: vi.fn(),
-    }
-    placed([]).session.drawOverlay(context as unknown as CanvasRenderingContext2D)
+    const context = recordingContext()
+    placed([]).session.drawOverlay(context)
     // The frame and the corners, which start inside it, for the shade outside, then the corners again for their outline
     expect(context.moveTo.mock.calls).toEqual([
       [0, 0],

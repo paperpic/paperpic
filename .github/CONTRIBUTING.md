@@ -53,7 +53,7 @@ pnpm install
 - **Each layer has its folder.** The [component spec](../docs/spec/paperpic-component.md#architecture) lists the layers of `packages/core/src` and what each one may import.
 - **One name per idea.** Code names the tools by their ids, such as `finish` and `perspective`, and their labels, such as Clean up and Straighten, appear only in texts. A part that exists in two layers keeps its name in both, such as `tools/crop.ts`, which chooses the rectangle, and `processing/crop.ts`, which cuts the pixels.
 - **Comments say what the code cannot.** Write one for a reason, a limit of a browser or a step that is hard to follow, and leave out the ones that repeat the code or the JSDoc beside them.
-- **Tests sit next to the source.** Each module with logic has its test beside it with the same name, such as `processing/crop.test.ts` for `processing/crop.ts`. Only modules of types, data or exports, such as `types.ts`, `labels.ts` and `index.ts`, have none. The test of a tool, such as `tools/finish.test.ts`, covers it from the operation to the preview. The tests of the whole component, such as `paperpic.accessibility.test.ts` and `paperpic.edit-flow.test.ts`, sit next to `paperpic.ts` and start with its name. Helpers that several tests share, such as `stubCanvas()` and `toolHost()`, live in `src/test/`, which only tests import and the coverage leaves out.
+- **Tests sit next to the source.** Each module with logic has its test beside it with the same name, such as `processing/crop.test.ts` for `processing/crop.ts`. Only modules of types, data or exports, such as `types.ts`, `labels.ts` and `index.ts`, have none. The test of a tool, such as `tools/finish.test.ts`, covers it from the operation to the preview. The tests of the whole component sit next to `paperpic.ts` and start with its name. Each file covers one topic or one tool, such as `paperpic.history.test.ts` and `paperpic.crop.test.ts`. Helpers that several tests share, such as `openViewer()`, `stubCanvas()` and `toolHost()`, live in `src/test/`, which only tests import and the coverage leaves out.
 
 ## Scripts
 
@@ -106,6 +106,7 @@ The smoke tests (`playgrounds/vanilla/e2e`) load the vanilla playground in real 
 The CSS that the packages ship lives in `packages/core/src/styles` and follows these rules:
 
 - Plain CSS, without preprocessors or CSS Modules, because some class names are public and must stay stable.
+- `index.css` only imports the other files: the tokens, and one file per part of the interface. Each part takes the name of its module or folder, such as `toolbar.css` for `ui/toolbar.ts` and `panels.css` for `ui/panels/`, and keeps its media queries at the end.
 - Every rule goes inside `@layer paperpic`, so a consumer's CSS wins without specificity fights.
 - Customization goes through `--paperpic-*` custom properties, declared in `tokens.css`. Renaming or removing one is a breaking change.
 - Color tokens take their light and dark values from `light-dark()`, so they follow the `color-scheme` of the page. The ones that the canvas paints over the image have one value, because they sit on the photo. `render/colors.ts` reads them, and repeats their values for a page without the stylesheet.

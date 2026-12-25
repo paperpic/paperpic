@@ -1,0 +1,117 @@
+@layer paperpic {
+  .paperpic-host {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .paperpic {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+
+    /* A container without a height would otherwise hide the viewer */
+    min-block-size: 16rem;
+    color: var(--paperpic-color-text);
+    container-type: inline-size;
+  }
+
+  /* Shrinks to leave room for the edit bar, so it never covers the image */
+  .paperpic-stage {
+    position: relative;
+    flex: 1;
+    min-block-size: 0;
+  }
+
+  .paperpic-viewport {
+    position: absolute;
+    inset: 0;
+    outline-offset: -2px;
+
+    /* One finger scrolls the page until there is something to pan */
+    touch-action: pan-x pan-y;
+  }
+
+  .paperpic-viewport:focus-visible {
+    outline: 2px solid var(--paperpic-color-accent);
+  }
+
+  .paperpic-viewport-pannable {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .paperpic-viewport-pannable:active {
+    cursor: grabbing;
+  }
+
+  .paperpic-editing .paperpic-viewport {
+    touch-action: none;
+  }
+
+  /* A drag draws the area of Redact, until the user has placed it */
+  .paperpic-viewport.paperpic-viewport-drawable {
+    cursor: crosshair;
+  }
+
+  .paperpic-canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .paperpic-overlay,
+  .paperpic-handles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .paperpic-overlay {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* Clips handles out of view, without becoming a box that the focus could scroll. Isolated, so a handle can lie under the others and still above the image */
+  .paperpic-handles {
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  /*
+   * The message and the announcements reach screen readers without taking space. Only the message shows, while the
+   * user must see it, so an announcement never hides it
+   */
+  .paperpic-status,
+  .paperpic-announcement {
+    position: absolute;
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /*
+   * As wide as its text, up to the viewer minus a margin, where a long text such as a translation wraps. The margins
+   * center it in either direction of writing
+   */
+  .paperpic-status-visible {
+    inset-block-start: 50%;
+    inset-inline: 1rem;
+    overflow: visible;
+    inline-size: fit-content;
+    block-size: auto;
+    margin-inline: auto;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--paperpic-radius);
+    background: var(--paperpic-color-surface);
+    clip-path: none;
+    text-align: center;
+    white-space: normal;
+    translate: 0 -50%;
+  }
+}

@@ -8,7 +8,8 @@ import { planRead } from '../pipeline/read-plan'
 import { applySteps } from '../pipeline/steps'
 import { boxCorners, boxOf } from '../processing/box'
 import { rectangleCorners, scaleQuad } from '../processing/geometry'
-import { stubCanvas } from '../test/canvas'
+import { recordingContext, stubCanvas } from '../test/canvas'
+import { pointer } from '../test/events'
 import { filled, loadedImage, picture } from '../test/images'
 import { toolHost } from '../test/tool-host'
 import { areaGrip, redactTool, turnGrip } from './redact'
@@ -127,7 +128,7 @@ describe('redact tool', () => {
     host.layer.addEventListener('pointerdown', onPress)
     const area = control('redactArea')
     area.setPointerCapture = vi.fn()
-    const pressArea = () => area.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
+    const pressArea = () => area.dispatchEvent(pointer('pointerdown', 0, 0))
     pressArea()
     expect(onPress).toHaveBeenCalledOnce()
     expect(session.canDrag!()).toBe(true)
@@ -248,18 +249,9 @@ describe('redact tool', () => {
 
   it('paints the area in its color, and leaves the rest of the image undimmed', () => {
     const session = redactTool.activate!(host)
-    const fills: string[] = []
-    const context = {
-      beginPath: vi.fn(),
-      moveTo: vi.fn(),
-      lineTo: vi.fn(),
-      closePath: vi.fn(),
-      stroke: vi.fn(),
-      fill: vi.fn(function (this: CanvasRenderingContext2D) {
-        fills.push(String(this.fillStyle))
-      }),
-      canvas: document.createElement('canvas'),
-    } as unknown as CanvasRenderingContext2D
+    const fills: CanvasRenderingContext2D['fillStyle'][] = []
+    const context = recordingContext()
+    context.fill.mockImplementation(() => fills.push(context.fillStyle))
     session.drawOverlay(context)
     color = 'white'
     session.drawOverlay(context)

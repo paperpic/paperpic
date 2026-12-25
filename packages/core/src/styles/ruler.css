@@ -1,0 +1,212 @@
+@layer paperpic {
+  /*
+   * A ruler: a native range over tick marks, with its value above the needle. The needle keeps half its 1.5rem grip
+   * in from each end, as the range places it, so the marks start and end there too.
+   */
+  .paperpic-ruler {
+    position: relative;
+    block-size: 2.25rem;
+    min-inline-size: 0;
+    margin-inline: 0.25rem;
+    direction: ltr;
+  }
+
+  .paperpic-ruler[hidden] {
+    display: none;
+  }
+
+  .paperpic-ruler-ticks {
+    position: absolute;
+    inset-block-end: 0.125rem;
+    inset-inline: 0;
+    block-size: 0.875rem;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--paperpic-color-text) 60%, transparent) 0 1px, transparent 1px),
+      linear-gradient(to right, color-mix(in srgb, var(--paperpic-color-text) 30%, transparent) 0 1px, transparent 1px);
+    background-position: calc(0.75rem - 0.5px) 100%;
+    background-repeat: repeat-x;
+    background-size:
+      calc((100% - 1.5rem) / 4) 0.875rem,
+      calc((100% - 1.5rem) / 20) 0.5rem;
+    pointer-events: none;
+  }
+
+  .paperpic-ruler-centered .paperpic-ruler-ticks {
+    background-size:
+      calc((100% - 1.5rem) / 8) 0.875rem,
+      calc((100% - 1.5rem) / 40) 0.5rem;
+  }
+
+  /* The marks between the start, or the middle, and the needle */
+  .paperpic-ruler-fill {
+    background-image:
+      linear-gradient(to right, var(--paperpic-color-accent) 0 1px, transparent 1px),
+      linear-gradient(to right, var(--paperpic-color-accent) 0 1px, transparent 1px);
+  }
+
+  .paperpic-ruler-middle {
+    position: absolute;
+    inset-block-end: 0.125rem;
+    inset-inline-start: calc(50% - 0.5px);
+    inline-size: 1px;
+    block-size: 1.125rem;
+    background: color-mix(in srgb, var(--paperpic-color-text) 60%, transparent);
+    pointer-events: none;
+  }
+
+  /* The digits center on the needle, and the sign hangs at their left, so +30 does not lean to the right */
+  .paperpic-ruler-value {
+    position: absolute;
+    inset-block-start: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    translate: -50% 0;
+    pointer-events: none;
+  }
+
+  .paperpic-ruler-sign {
+    position: absolute;
+    inset-inline-end: 100%;
+  }
+
+  .paperpic-ruler-input {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 1.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .paperpic-ruler-input:disabled {
+    cursor: not-allowed;
+  }
+
+  .paperpic-ruler:has(.paperpic-ruler-input:disabled) {
+    opacity: 0.4;
+  }
+
+  .paperpic-ruler-input:focus {
+    outline: none;
+  }
+
+  .paperpic-ruler:has(.paperpic-ruler-input:focus-visible) {
+    border-radius: var(--paperpic-radius);
+    outline: 2px solid var(--paperpic-color-accent);
+    outline-offset: 2px;
+  }
+
+  .paperpic-ruler-input::-webkit-slider-runnable-track {
+    block-size: 1.25rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .paperpic-ruler-input::-webkit-slider-thumb {
+    inline-size: 1.5rem;
+    block-size: 1.25rem;
+    border: 0;
+    appearance: none;
+    background: linear-gradient(
+      to right,
+      transparent calc(50% - 1.5px),
+      var(--paperpic-color-accent) 0 calc(50% + 1.5px),
+      transparent 0
+    );
+  }
+
+  .paperpic-ruler-input::-moz-range-track {
+    block-size: 1.25rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .paperpic-ruler-input::-moz-range-thumb {
+    inline-size: 1.5rem;
+    block-size: 1.25rem;
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(
+      to right,
+      transparent calc(50% - 1.5px),
+      var(--paperpic-color-accent) 0 calc(50% + 1.5px),
+      transparent 0
+    );
+  }
+
+  @media (any-pointer: coarse) {
+    .paperpic-ruler {
+      block-size: 2.75rem;
+    }
+
+    .paperpic-ruler-input {
+      block-size: 1.75rem;
+    }
+
+    .paperpic-ruler-input::-webkit-slider-runnable-track,
+    .paperpic-ruler-input::-webkit-slider-thumb {
+      block-size: 1.75rem;
+    }
+
+    .paperpic-ruler-input::-moz-range-track {
+      block-size: 1.75rem;
+    }
+
+    .paperpic-ruler-input::-moz-range-thumb {
+      block-size: 1.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    /* The marks and the needle paint with backgrounds, which forced colors would take away */
+    .paperpic-ruler {
+      forced-color-adjust: none;
+    }
+
+    .paperpic-ruler .paperpic-ruler-ticks {
+      background-image:
+        linear-gradient(to right, CanvasText 0 1px, transparent 1px),
+        linear-gradient(to right, GrayText 0 1px, transparent 1px);
+    }
+
+    .paperpic-ruler .paperpic-ruler-fill {
+      background-image:
+        linear-gradient(to right, Highlight 0 1px, transparent 1px),
+        linear-gradient(to right, Highlight 0 1px, transparent 1px);
+    }
+
+    .paperpic-ruler .paperpic-ruler-middle {
+      background: CanvasText;
+    }
+
+    .paperpic-ruler .paperpic-ruler-value {
+      color: CanvasText;
+    }
+
+    .paperpic-ruler-input::-webkit-slider-thumb {
+      background: linear-gradient(
+        to right,
+        transparent calc(50% - 1.5px),
+        Highlight 0 calc(50% + 1.5px),
+        transparent 0
+      );
+    }
+
+    .paperpic-ruler-input::-moz-range-thumb {
+      background: linear-gradient(
+        to right,
+        transparent calc(50% - 1.5px),
+        Highlight 0 calc(50% + 1.5px),
+        transparent 0
+      );
+    }
+  }
+}

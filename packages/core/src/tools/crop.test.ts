@@ -1,5 +1,6 @@
 import type { ToolContext, ToolHost } from './types'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { pointer } from '../test/events'
 import { toolHost } from '../test/tool-host'
 import { cropTool } from './crop'
 
@@ -67,10 +68,6 @@ describe('crop tool', () => {
   })
 
   describe('sides', () => {
-    const pointer = (type: string, clientX: number, clientY: number) => Object.assign(new MouseEvent(type, { bubbles: true, clientX, clientY }), {
-      pointerId: 1,
-      pointerType: 'mouse',
-    })
     const side = (name: string) => host.layer.querySelector<HTMLButtonElement>(`[data-paperpic-control="${name}"]`)!
     const rect = (session: ReturnType<NonNullable<typeof cropTool.activate>>) => {
       const operation = session.confirm()
@@ -78,10 +75,6 @@ describe('crop tool', () => {
         ? operation.rect
         : null
     }
-
-    beforeEach(() => {
-      HTMLElement.prototype.setPointerCapture = vi.fn()
-    })
 
     it('has a handle in the middle of each side, after the corners in the order of the focus', () => {
       cropTool.activate!(host)

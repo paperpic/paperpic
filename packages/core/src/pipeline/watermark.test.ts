@@ -1,27 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { layoutWatermark } from '../processing/watermark'
+import { recordingContext } from '../test/canvas'
 import { assertWatermarkText, drawWatermark, singleLine, visibleWatermark, WATERMARK_MAX_LENGTH } from './watermark'
-
-/** A context that measures each letter as half the height of the font, and records what it draws. */
-function recordingContext() {
-  const context = {
-    font: '',
-    direction: 'inherit' as CanvasDirection,
-    fillStyle: '',
-    textAlign: 'start' as CanvasTextAlign,
-    textBaseline: 'alphabetic' as CanvasTextBaseline,
-    save: vi.fn(),
-    restore: vi.fn(),
-    translate: vi.fn(),
-    rotate: vi.fn(),
-    fillText: vi.fn(),
-    measureText: vi.fn((text: string) => {
-      const size = Number(/(\d+(?:\.\d+)?)px/.exec(context.font)![1])
-      return { width: text.length * size / 2 } as TextMetrics
-    }),
-  }
-  return context
-}
 
 describe('drawWatermark', () => {
   it('repeats the text along the layout, in half transparent gray', () => {
