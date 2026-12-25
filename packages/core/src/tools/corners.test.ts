@@ -1,7 +1,7 @@
 import type { Mock } from 'vitest'
 import type { ToolHost } from './types'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { rectangleCorners } from '../processing/homography'
+import { rectangleCorners } from '../processing/geometry'
 import { toolHost } from '../test/tool-host'
 import { DEFAULT_LABELS } from '../ui/labels'
 import { boxCorners, boxOf, constrainToConvex, constrainToRectangle, constrainToTurnedRectangle, CornerEditor, initialCorners } from './corners'

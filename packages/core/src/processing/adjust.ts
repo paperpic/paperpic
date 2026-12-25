@@ -1,4 +1,5 @@
 import type { PixelBuffer } from './types'
+import { assertInRange } from './validation'
 
 export interface AdjustOptions {
   /** From -1 to 1, where 0 leaves the image as it is. It shifts every tone, so 1 turns the middle grays white. */
@@ -13,12 +14,6 @@ const MAX_SHIFT = 0.5
 const CONTRAST_EXPONENT = 2
 const LEVELS = 256
 
-function assertInRange(name: string, value: number): void {
-  if (!(value >= -1 && value <= 1)) {
-    throw new RangeError(`${name} must be between -1 and 1, got ${value}`)
-  }
-}
-
 /**
  * Changes the brightness and contrast of an image. Each channel goes through the same table of 256 values,
  * so it is fast enough to run on every change of a ruler. Transparency does not change.
@@ -26,8 +21,8 @@ function assertInRange(name: string, value: number): void {
  * @throws {RangeError} If an option is out of range.
  */
 export function adjustPixels({ data, width, height }: PixelBuffer, { brightness = 0, contrast = 0 }: AdjustOptions = {}): PixelBuffer {
-  assertInRange('brightness', brightness)
-  assertInRange('contrast', contrast)
+  assertInRange('brightness', brightness, -1, 1)
+  assertInRange('contrast', contrast, -1, 1)
 
   const factor = 2 ** (contrast * CONTRAST_EXPONENT)
   const shift = brightness * MAX_SHIFT

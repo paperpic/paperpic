@@ -6,7 +6,7 @@ import { previewRedaction, redactAreas, toPipelineSteps, toPreviewSteps, trailin
 import { renderPreview } from '../pipeline/preview'
 import { planRead } from '../pipeline/read-plan'
 import { applySteps } from '../pipeline/steps'
-import { rectangleCorners, scaleQuad } from '../processing/homography'
+import { rectangleCorners, scaleQuad } from '../processing/geometry'
 import { stubCanvas } from '../test/canvas'
 import { filled, loadedImage, picture } from '../test/images'
 import { toolHost } from '../test/tool-host'

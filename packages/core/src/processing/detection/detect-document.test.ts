@@ -1,7 +1,7 @@
 import type { Quad } from '../types'
 import { describe, expect, it } from 'vitest'
 import { noisePhoto, painted, shaded, sheetPhoto } from '../../test/photos'
-import { rectangleCorners } from '../homography'
+import { rectangleCorners } from '../geometry'
 import { detectDocument, findCandidates } from './detect-document'
 
 const photo = { width: 480, height: 360 }

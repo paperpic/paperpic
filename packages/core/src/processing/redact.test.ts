@@ -1,7 +1,7 @@
 import type { Point } from './types'
 import { describe, expect, it } from 'vitest'
 import { filled, picture } from '../test/images'
-import { rectangleCorners } from './homography'
+import { rectangleCorners } from './geometry'
 import { clipPolygon, redactPixels } from './redact'
 
 /** A gray image of 10 by 10 pixels, half transparent, so any covered pixel shows. */

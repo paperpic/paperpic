@@ -1,4 +1,5 @@
 import type { NormalizedRect, PixelBuffer } from './types'
+import { clamp } from './geometry'
 
 /** A rectangle in whole pixels. */
 export interface PixelRect {
@@ -10,13 +11,13 @@ export interface PixelRect {
 
 /** Turns a normalized rectangle into whole pixels of an image, always inside it and at least 1 pixel wide and high. */
 export function cropBox(rect: NormalizedRect, width: number, height: number): PixelRect {
-  const x = Math.min(width - 1, Math.max(0, Math.round(rect.x * width)))
-  const y = Math.min(height - 1, Math.max(0, Math.round(rect.y * height)))
+  const x = clamp(Math.round(rect.x * width), 0, width - 1)
+  const y = clamp(Math.round(rect.y * height), 0, height - 1)
   return {
     x,
     y,
-    width: Math.min(width - x, Math.max(1, Math.round(rect.width * width))),
-    height: Math.min(height - y, Math.max(1, Math.round(rect.height * height))),
+    width: clamp(Math.round(rect.width * width), 1, width - x),
+    height: clamp(Math.round(rect.height * height), 1, height - y),
   }
 }
 

@@ -1,10 +1,11 @@
 import type { PixelRect } from '../processing/crop'
+import type { Rotation } from '../processing/rotate'
 import type { NormalizedRect, Quad, Size } from '../processing/types'
-import type { Rotation } from '../state/view'
 import type { PerspectiveStep, PipelineStep } from './steps'
 import { cropBox } from '../processing/crop'
-import { estimateOutputSize, scaleQuad } from '../processing/homography'
-import { normalizeRotation } from '../state/view'
+import { mapQuad, scaleQuad } from '../processing/geometry'
+import { estimateOutputSize } from '../processing/homography'
+import { normalizeRotation } from '../processing/rotate'
 import { isShapeStep, mirrorOrientation, orientationSteps, UPRIGHT } from './steps'
 
 /** What to read from an image, and what is left to do with those pixels. */
@@ -137,10 +138,10 @@ export function planRead(image: Size, steps: readonly PipelineStep[], { maxSide,
       keep(bounds)
       perspective = {
         ...step,
-        quad: step.quad.map(({ x, y }) => ({
+        quad: mapQuad(step.quad, ({ x, y }) => ({
           x: (x - bounds.x) / bounds.width,
           y: (y - bounds.y) / bounds.height,
-        })) as unknown as Quad,
+        })),
       }
     }
   }

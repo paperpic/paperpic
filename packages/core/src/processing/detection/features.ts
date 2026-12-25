@@ -1,9 +1,9 @@
 import type { Point, Quad, Size } from '../types'
 import type { Edges } from './edges'
 import type { Planes } from './planes'
+import { clamp, distance, signedArea } from '../geometry'
 import { borderUnder, fitQuad, inwardFrom } from './fit'
 import { measurePastCorners } from './past-corners'
-import { signedArea } from './quads'
 
 /** What tells a document from the other shapes of a photo. */
 export interface Features {
@@ -131,10 +131,10 @@ function measureRoughness([topLeft, topRight, bottomRight, bottomLeft]: Quad, { 
     for (let column = 0; column < places; column++) {
       const right = (column + 1) / GRID
       const down = (row + 1) / GRID
-      const between = (axis: 'x' | 'y', last: number) => Math.min(last, Math.max(0, Math.round(
+      const between = (axis: 'x' | 'y', last: number) => clamp(Math.round(
         (1 - down) * ((1 - right) * topLeft[axis] + right * topRight[axis])
         + down * ((1 - right) * bottomLeft[axis] + right * bottomRight[axis]),
-      )))
+      ), 0, last)
       const pixel = between('y', height - 1) * width + between('x', width - 1)
       const value = Math.log(channels.reduce((sum, channel) => sum + channel[pixel]! + DARK_LEVELS, 0))
       if (column > 0) {
@@ -152,10 +152,7 @@ function measureRoughness([topLeft, topRight, bottomRight, bottomLeft]: Quad, { 
 
 /** How alike the facing sides of a shape are: the shorter one of a pair as a fraction of the longer one, for the pair that differs most. */
 function evenness(quad: Quad): number {
-  const lengths = quad.map((corner, index) => {
-    const next = quad[(index + 1) % 4]!
-    return Math.hypot(next.x - corner.x, next.y - corner.y)
-  })
+  const lengths = quad.map((corner, index) => distance(corner, quad[(index + 1) % 4]!))
   const compare = (first: number, second: number) => Math.min(first, second) / Math.max(first, second)
   return Math.min(compare(lengths[0]!, lengths[2]!), compare(lengths[1]!, lengths[3]!))
 }

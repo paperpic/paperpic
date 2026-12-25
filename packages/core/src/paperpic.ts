@@ -9,10 +9,11 @@ import type { Preview } from './pipeline/preview'
 import type { ToneStep } from './pipeline/steps'
 import type { PaperSize } from './processing/paper'
 import type { RedactColor } from './processing/redact'
+import type { Rotation } from './processing/rotate'
 import type { Size } from './processing/types'
 import type { Scene } from './render/renderer'
 import type { History } from './state/history'
-import type { Fit, Rotation, View, ViewPoint } from './state/view'
+import type { Fit, View, ViewPoint } from './state/view'
 import type { PanelDraft, Tool, ToolContext, ToolHost, ToolId, ToolSession } from './tools/types'
 import type { PaperPicLabels } from './ui/labels'
 import { attachGestures } from './input/gestures'
@@ -22,7 +23,7 @@ import { findDocument } from './pipeline/detection'
 import { downloadName, saveFile } from './pipeline/download'
 import { exportImage } from './pipeline/export'
 import { loadImage } from './pipeline/load-image'
-import { adjustSetting, FINISH_MODES, finishSetting, previewRedaction, REDACT_COLORS, toneStep, toPipelineSteps, toPreviewSteps, trailingRotation, watermarkSetting } from './pipeline/operations'
+import { adjustSetting, FINISH_MODES, finishSetting, previewRedaction, toneStep, toPipelineSteps, toPreviewSteps, trailingRotation, watermarkSetting } from './pipeline/operations'
 import { photoFrame } from './pipeline/photo-frame'
 import { renderPreview } from './pipeline/preview'
 import { PreviewQueue } from './pipeline/preview-queue'
@@ -30,6 +31,8 @@ import { PipelineRunner } from './pipeline/runner'
 import { isShapeStep } from './pipeline/steps'
 import { assertWatermarkText, singleLine } from './pipeline/watermark'
 import { PAPER_SIZES } from './processing/paper'
+import { REDACT_COLORS } from './processing/redact'
+import { assertInRange, assertOneOf } from './processing/validation'
 import { paintMagnifier } from './render/magnifier'
 import { Renderer } from './render/renderer'
 import { addToHistory, createHistory, redoHistory, undoHistory } from './state/history'
@@ -213,7 +216,7 @@ export class PaperPic {
   private session: { handle: ToolSession, tool: Tool } | null = null
   /** What the open tool asks instead of its usual hint, such as the next step after pressing a corner. */
   private hintOverride: string | null = null
-  /** The open Adjust or Clean up. */
+  /** The open Adjust, Clean up or Watermark. */
   private draft: PanelDraft | null = null
   /** The paper size of the open Straighten. It starts over each time, because a size left behind would distort the next photo. */
   private paperSize: PaperSize = 'auto'
@@ -479,7 +482,6 @@ export class PaperPic {
   getState(): PaperPicState {
     const shown = this.shownImage()
     const draft = this.draft
-    // An open Adjust, Clean up or Watermark reports what it shows, which Done would keep
     const { mode, sensitivity } = draft?.tool === 'finish'
       ? draft.setting
       : finishSetting(this.history.done)
@@ -494,7 +496,6 @@ export class PaperPic {
       fit: this.view.fit,
       hint: this.hint(),
       rotation: this.view.rotation,
-      // The history stays after an Apply, but only editing uses it
       canUndo: this.mode === 'edit' && this.history.done.length > 0,
       canRedo: this.mode === 'edit' && this.history.undone.length > 0,
       canApply: this.hasChanges(),
@@ -698,7 +699,7 @@ export class PaperPic {
   }
 
   /**
-   * Closes the open tool and adds what it chose to the edits: a selection, or the settings of Adjust or Clean up.
+   * Closes the open tool and adds what it chose to the edits: a selection, or the settings of Adjust, Clean up or Watermark.
    * In Straighten it does nothing until the document is found or a corner moves, which `getState().canConfirm` reports.
    */
   confirmTool(): void {
@@ -748,12 +749,8 @@ export class PaperPic {
    * pic.setFinish({ mode: 'mono', sensitivity: 0.7 })
    */
   setFinish({ mode, sensitivity }: { mode?: FinishMode, sensitivity?: number }): void {
-    if (mode !== undefined && !FINISH_MODES.includes(mode)) {
-      throw new RangeError(`mode must be ${FINISH_MODES.map(name => `'${name}'`).join(', ')}, got ${String(mode)}`)
-    }
-    if (sensitivity !== undefined && !(sensitivity >= 0 && sensitivity <= 1)) {
-      throw new RangeError(`sensitivity must be between 0 and 1, got ${sensitivity}`)
-    }
+    assertOneOf('mode', mode, FINISH_MODES)
+    assertInRange('sensitivity', sensitivity, 0, 1)
     const draft = this.draft
     if (draft?.tool === 'finish') {
       this.changeDraft({
@@ -786,11 +783,8 @@ export class PaperPic {
    * @throws {RangeError} If a value is not between -1 and 1.
    */
   setAdjustments({ brightness, contrast }: { brightness?: number, contrast?: number }): void {
-    for (const [name, value] of Object.entries({ brightness, contrast })) {
-      if (value !== undefined && !(value >= -1 && value <= 1)) {
-        throw new RangeError(`${name} must be between -1 and 1, got ${value}`)
-      }
-    }
+    assertInRange('brightness', brightness, -1, 1)
+    assertInRange('contrast', contrast, -1, 1)
     const draft = this.draft
     if (draft?.tool === 'adjust') {
       this.changeDraft({
@@ -863,9 +857,7 @@ export class PaperPic {
    * pic.setPaper({ size: 'a4' })
    */
   setPaper({ size }: { size?: PaperSize }): void {
-    if (size !== undefined && !PAPER_SIZES.includes(size)) {
-      throw new RangeError(`size must be ${PAPER_SIZES.map(name => `'${name}'`).join(', ')}, got ${String(size)}`)
-    }
+    assertOneOf('size', size, PAPER_SIZES)
     if (size === undefined || size === this.paperSize || this.openToolId() !== 'perspective') {
       return
     }
@@ -887,13 +879,8 @@ export class PaperPic {
    * pic.confirmTool()
    */
   setRedaction({ color }: { color?: RedactColor }): void {
-    if (color === undefined) {
-      return
-    }
-    if (!REDACT_COLORS.includes(color)) {
-      throw new RangeError(`color must be ${REDACT_COLORS.map(name => `'${name}'`).join(' or ')}, got ${String(color)}`)
-    }
-    if (color === this.redactColor) {
+    assertOneOf('color', color, REDACT_COLORS)
+    if (color === undefined || color === this.redactColor) {
       return
     }
     this.redactColor = color
@@ -971,7 +958,6 @@ export class PaperPic {
       this.busy = false
       this.mode = 'view'
       if (this.options.keepHistory) {
-        // The source, the edits and their preview stay for the next Edit, and the view shows the result
         this.applied?.result.release()
         this.applied = {
           history: this.history,
@@ -1497,7 +1483,6 @@ export class PaperPic {
     if (latest) {
       preview.tint?.(latest)
     }
-    // While viewing, nothing on display changes: the preview waits for the next Edit
     if (this.mode === 'edit') {
       this.emit('change', this.getState())
     }
@@ -1642,7 +1627,6 @@ export class PaperPic {
       canRotate: !this.options.editable,
       canDownload: this.options.download && this.mode === 'view' && this.loadStatus === 'ready',
     })
-    // Nothing covers the image while editing, so no corner ends up under a button
     this.toolbar.setVisible(this.options.toolbar && this.mode === 'view')
     this.editBar.setVisible(this.mode === 'edit' && this.options.toolbar)
     this.editBar.update({
@@ -1693,7 +1677,6 @@ export class PaperPic {
       return false
     }
     this.view = view
-    // A view changes nothing in the bars but the zoom and the fit
     this.refreshView()
     // The state does not hold the position of the image, so a pan would report the same state on every move of the pointer
     if (!sameState) {
@@ -1794,7 +1777,6 @@ export class PaperPic {
           this.confirmTool()
           return true
         }
-        // Enter on a button must press that button
         if (editing && target === this.viewportElement) {
           this.apply()
           return true

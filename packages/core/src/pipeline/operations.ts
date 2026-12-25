@@ -1,11 +1,12 @@
 import type { RedactArea, RedactColor } from '../processing/redact'
+import type { Rotation } from '../processing/rotate'
 import type { NormalizedRect, Point, Quad } from '../processing/types'
-import type { Rotation } from '../state/view'
 import type { AdjustStep, PerspectiveStep, PipelineStep, RedactStep, ShapeStep, ToneStep } from './steps'
-import { projectPoint, rectangleCorners, solveHomography } from '../processing/homography'
+import { rectangleCorners } from '../processing/geometry'
+import { projectPoint, solveHomography } from '../processing/homography'
 import { clipPolygon } from '../processing/redact'
+import { normalizeRotation } from '../processing/rotate'
 import { DEFAULT_SENSITIVITY, DEFAULT_SOFTNESS } from '../processing/threshold'
-import { normalizeRotation } from '../state/view'
 import { mirrorOrientation, orientationSteps, UPRIGHT } from './steps'
 
 /**
@@ -18,9 +19,6 @@ export type FinishMode = 'original' | 'gray' | 'mono'
 
 /** Every finish of Clean up, in the order its panel offers them. */
 export const FINISH_MODES: readonly FinishMode[] = ['original', 'gray', 'mono']
-
-/** Every color of Redact, in the order its panel offers them. */
-export const REDACT_COLORS: readonly RedactColor[] = ['black', 'white']
 
 /** The finish in effect. `sensitivity` and `softness` only change `'mono'`. */
 export interface FinishSetting {
@@ -67,39 +65,27 @@ function geometrySteps(operations: readonly Operation[]): ShapeStep[] {
   return steps
 }
 
-/** The finish in effect: its last edit decides, wherever it is in the list. */
+/** The last edit of a type, which decides a setting wherever it is in the list. */
+function lastEdit<Type extends Operation['type']>(operations: readonly Operation[], type: Type): Extract<Operation, { type: Type }> | undefined {
+  return operations.filter((operation): operation is Extract<Operation, { type: Type }> => operation.type === type).at(-1)
+}
+
+/** The finish in effect. */
 export function finishSetting(operations: readonly Operation[]): FinishSetting {
-  for (let index = operations.length - 1; index >= 0; index--) {
-    const operation = operations[index]!
-    if (operation.type === 'finish') {
-      return {
-        mode: operation.mode,
-        sensitivity: operation.sensitivity,
-        softness: operation.softness,
-      }
-    }
-  }
+  const edit = lastEdit(operations, 'finish')
   return {
-    mode: 'original',
-    sensitivity: DEFAULT_SENSITIVITY,
-    softness: DEFAULT_SOFTNESS,
+    mode: edit?.mode ?? 'original',
+    sensitivity: edit?.sensitivity ?? DEFAULT_SENSITIVITY,
+    softness: edit?.softness ?? DEFAULT_SOFTNESS,
   }
 }
 
-/** The brightness and contrast in effect: their last edit decides, wherever it is in the list. */
+/** The brightness and contrast in effect. */
 export function adjustSetting(operations: readonly Operation[]): AdjustSetting {
-  for (let index = operations.length - 1; index >= 0; index--) {
-    const operation = operations[index]!
-    if (operation.type === 'adjust') {
-      return {
-        brightness: operation.brightness,
-        contrast: operation.contrast,
-      }
-    }
-  }
+  const edit = lastEdit(operations, 'adjust')
   return {
-    brightness: 0,
-    contrast: 0,
+    brightness: edit?.brightness ?? 0,
+    contrast: edit?.contrast ?? 0,
   }
 }
 
@@ -124,18 +110,9 @@ export function toneStep(operations: readonly Operation[]): ToneStep | null {
     : null
 }
 
-/**
- * The text that the watermark repeats over the result, or an empty string for none. Like the finish, it is a setting:
- * its last edit decides, wherever it is in the list, and it covers the result of every other edit.
- */
+/** The text that the watermark repeats over the result of every other edit, or an empty string for none. */
 export function watermarkSetting(operations: readonly Operation[]): string {
-  for (let index = operations.length - 1; index >= 0; index--) {
-    const operation = operations[index]!
-    if (operation.type === 'watermark') {
-      return operation.text
-    }
-  }
-  return ''
+  return lastEdit(operations, 'watermark')?.text ?? ''
 }
 
 const UNIT_SQUARE = rectangleCorners(0, 0, 1, 1)

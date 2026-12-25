@@ -1,4 +1,6 @@
 import type { Point, Quad, Size } from './types'
+import { distance, signedArea } from './geometry'
+import { assertAspectRatio } from './validation'
 
 /** A 3×3 matrix, row by row. */
 export type Matrix3 = readonly [number, number, number, number, number, number, number, number, number]
@@ -62,16 +64,6 @@ export function solveHomography(from: Quad, to: Quad): Matrix3 {
   ]
 }
 
-/** The corners of a rectangle, from its top left one, clockwise. */
-export function rectangleCorners(left: number, top: number, right: number, bottom: number): Quad {
-  return [
-    { x: left, y: top },
-    { x: right, y: top },
-    { x: right, y: bottom },
-    { x: left, y: bottom },
-  ]
-}
-
 /** Sends a point through a projective transform. */
 export function projectPoint([a, b, c, d, e, f, g, h, i]: Matrix3, { x, y }: Point): Point {
   const scale = g * x + h * y + i
@@ -79,11 +71,6 @@ export function projectPoint([a, b, c, d, e, f, g, h, i]: Matrix3, { x, y }: Poi
     x: (a * x + b * y + c) / scale,
     y: (d * x + e * y + f) / scale,
   }
-}
-
-/** Turns corners given as fractions of an image into its pixels. */
-export function scaleQuad(quad: Quad, width: number, height: number): Quad {
-  return quad.map(({ x, y }) => ({ x: x * width, y: y * height })) as unknown as Quad
 }
 
 export interface OutputSizeOptions {
@@ -108,13 +95,11 @@ const MAX_FOCAL = 2
  * @throws {RangeError} If `aspectRatio` is not a positive number. Pass width divided by height, such as `210 / 297` for A4.
  */
 export function estimateOutputSize(quad: Quad, photo: Size, { aspectRatio }: OutputSizeOptions = {}): Size {
-  if (aspectRatio !== undefined && !(aspectRatio > 0 && Number.isFinite(aspectRatio))) {
-    throw new RangeError(`aspectRatio must be width divided by height, such as 210 / 297 for A4, got ${aspectRatio}`)
-  }
+  assertAspectRatio(aspectRatio)
   const ratio = aspectRatio === undefined
     ? estimateHeightOverWidth(quad, photo)
     : 1 / aspectRatio
-  const width = Math.sqrt(quadArea(quad) / ratio)
+  const width = Math.sqrt(Math.max(Math.abs(signedArea(quad)), 1) / ratio)
   return {
     width: Math.max(1, Math.round(width)),
     height: Math.max(1, Math.round(width * ratio)),
@@ -164,20 +149,6 @@ function sidesRatio([topLeft, topRight, bottomRight, bottomLeft]: Quad): number 
   const width = Math.max(distance(topLeft, topRight), distance(bottomLeft, bottomRight), 1)
   const height = Math.max(distance(topLeft, bottomLeft), distance(topRight, bottomRight), 1)
   return height / width
-}
-
-function quadArea(quad: Quad): number {
-  let doubled = 0
-  for (let corner = 0; corner < 4; corner++) {
-    const current = quad[corner]!
-    const next = quad[(corner + 1) % 4]!
-    doubled += current.x * next.y - next.x * current.y
-  }
-  return Math.max(Math.abs(doubled) / 2, 1)
-}
-
-function distance(first: Point, second: Point): number {
-  return Math.hypot(first.x - second.x, first.y - second.y)
 }
 
 function cross(a: Vector, b: Vector): Vector {

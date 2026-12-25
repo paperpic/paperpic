@@ -1,5 +1,7 @@
 import type { PixelBuffer } from './types'
+import { clamp } from './geometry'
 import { toGrayscale } from './grayscale'
+import { assertInRange, assertNumber } from './validation'
 
 export interface PrepareThresholdOptions {
   /** Side of the local window, as a fraction of the shorter image side. Larger than the image is fine. */
@@ -40,19 +42,13 @@ const MAX_WHITE_POINT = 0.98
 const RATIO_SCALE = 192
 const RATIO_CODES = 256
 
-function assertInRange(name: string, value: number, condition: boolean): void {
-  if (!condition) {
-    throw new RangeError(`${name} is out of range, got ${value}`)
-  }
-}
-
 /**
  * Compares each pixel with the mean of a window around it, as Bradley and Roth propose, so the result handles uneven light.
  *
  * @throws {RangeError} If an option is out of range.
  */
 export function prepareThreshold(source: PixelBuffer, { windowRatio = DEFAULT_WINDOW_RATIO }: PrepareThresholdOptions = {}): PreparedThreshold {
-  assertInRange('windowRatio', windowRatio, windowRatio > 0)
+  assertNumber('windowRatio', windowRatio, ratio => ratio > 0, 'a positive fraction of the shorter image side')
 
   const { width, height } = source
   const gray = toGrayscale(source)
@@ -113,8 +109,8 @@ export function prepareThreshold(source: PixelBuffer, { windowRatio = DEFAULT_WI
  */
 export function applyThreshold({ ratios, width, height }: PreparedThreshold, options: ApplyThresholdOptions = {}): PixelBuffer {
   const { sensitivity = DEFAULT_SENSITIVITY, softness = DEFAULT_SOFTNESS } = options
-  assertInRange('sensitivity', sensitivity, sensitivity >= 0 && sensitivity <= 1)
-  assertInRange('softness', softness, softness >= 0 && softness <= 1)
+  assertInRange('sensitivity', sensitivity, 0, 1)
+  assertInRange('softness', softness, 0, 1)
 
   const limit = 1 - MAX_DROP * (1 - sensitivity)
   const blackPoint = limit - softness * SHARE_BELOW_LIMIT
@@ -129,7 +125,7 @@ export function applyThreshold({ ratios, width, height }: PreparedThreshold, opt
       ? ratio < limit
         ? 0
         : 255
-      : Math.round(255 * Math.min(1, Math.max(0, (ratio - blackPoint) / (whitePoint - blackPoint))))
+      : Math.round(255 * clamp((ratio - blackPoint) / (whitePoint - blackPoint), 0, 1))
     colors[code] = (0xFF000000 | (level << 16) | (level << 8) | level) >>> 0
   }
 

@@ -4,9 +4,10 @@ import type { RedactColor } from '../processing/redact'
 import type { Tool, ToolId } from '../tools/types'
 import type { PaperPicIcons } from './icons'
 import type { PaperPicLabels } from './labels'
-import { FINISH_MODES, REDACT_COLORS } from '../pipeline/operations'
+import { FINISH_MODES } from '../pipeline/operations'
 import { WATERMARK_MAX_LENGTH } from '../pipeline/watermark'
 import { PAPER_SIZES } from '../processing/paper'
+import { REDACT_COLORS } from '../processing/redact'
 import { attachRovingFocus, createButton, nameButton, setIcon } from './button'
 import { DEFAULT_ICONS } from './icons'
 import { Ruler } from './ruler'
@@ -208,7 +209,6 @@ export class EditBar {
 
     this.controls.append(this.cancelButton, toolGroup, history, this.applyButton)
 
-    // The panel of an open tool
     this.toolControls = document.createElement('div')
     this.toolControls.className = 'paperpic-edit-tool'
     this.toolControls.setAttribute('role', 'group')
@@ -256,7 +256,6 @@ export class EditBar {
     this.title = document.createElement('span')
     this.title.className = 'paperpic-edit-title'
     this.adjustments = createChoice(ADJUSTMENTS, name => name, name => this.chooseAdjustment(name))
-    // The original turns Clean up off without undoing what came after
     this.finishes = createChoice(FINISH_MODES, mode => FINISH_LABELS[mode], mode => commands.setFinish({ mode }, true))
     this.papers = createChoice(PAPER_SIZES, size => PAPER_LABELS[size], size => commands.setPaper(size))
     this.colors = createChoice(REDACT_COLORS, color => REDACT_LABELS[color], color => commands.setRedaction(color))
@@ -305,11 +304,9 @@ export class EditBar {
       }
     })
 
-    // Screen readers hear the dot of a tool in use as its description
     this.inUse = document.createElement('span')
     this.inUse.id = `paperpic-in-use-${id}`
     this.inUse.hidden = true
-    // A disabled button that does not say why leaves screen reader users guessing
     this.adjustUnavailable = document.createElement('span')
     this.adjustUnavailable.id = `paperpic-adjust-unavailable-${id}`
     this.adjustUnavailable.hidden = true
@@ -526,7 +523,6 @@ export class EditBar {
     const name = this.activeTool
       ? this.labels[this.activeTool.actions[0]!.id]
       : ''
-    // A tool with a selection has its corners in the panel. Below, a tool shows its choice, or else its name
     const hasCorners = this.activeTool?.activate !== undefined
     const choices: Partial<Record<ToolId, HTMLElement>> = {
       adjust: this.adjustments.element,
