@@ -1,4 +1,5 @@
 import type { ViewPoint } from '../state/view'
+import { distance, midpoint } from '../processing/geometry'
 
 /** A drag with one pointer that does something else than pan. */
 export interface Drag {
@@ -39,6 +40,12 @@ const WHEEL_SPEED = 0.002
 const PINCH_WHEEL_SPEED = 0.01
 const LINE_HEIGHT = 16
 
+/** Where a pointer is, in CSS pixels from the top left corner of an element. */
+export function localPoint(element: Element, { clientX, clientY }: MouseEvent): ViewPoint {
+  const { left, top } = element.getBoundingClientRect()
+  return { x: clientX - left, y: clientY - top }
+}
+
 /**
  * Turns Pointer Events and the wheel into pan, zoom, tap and double tap.
  */
@@ -53,21 +60,16 @@ export function attachGestures(element: HTMLElement, handlers: GestureHandlers):
     drag = null
   }
 
-  const localPoint = (event: MouseEvent): ViewPoint => {
-    const { left, top } = element.getBoundingClientRect()
-    return { x: event.clientX - left, y: event.clientY - top }
-  }
-
   const onPointerDown = (event: PointerEvent) => {
     if (event.pointerType === 'mouse' && event.button !== 0) {
       return
     }
-    pointers.set(event.pointerId, localPoint(event))
+    pointers.set(event.pointerId, localPoint(element, event))
     element.setPointerCapture(event.pointerId)
     cancelDrag()
     if (pointers.size === 1) {
       travelled = 0
-      drag = handlers.onDrag?.(localPoint(event)) ?? null
+      drag = handlers.onDrag?.(localPoint(element, event)) ?? null
     }
     else {
       travelled = TAP_MOVEMENT
@@ -79,11 +81,11 @@ export function attachGestures(element: HTMLElement, handlers: GestureHandlers):
     if (!previous) {
       return
     }
-    const point = localPoint(event)
+    const point = localPoint(element, event)
 
     if (pointers.size === 1) {
       pointers.set(event.pointerId, point)
-      travelled += Math.hypot(point.x - previous.x, point.y - previous.y)
+      travelled += distance(previous, point)
       if (!drag) {
         handlers.onPan(point.x - previous.x, point.y - previous.y)
       }
@@ -94,12 +96,11 @@ export function attachGestures(element: HTMLElement, handlers: GestureHandlers):
     }
 
     const other = [...pointers].find(([id]) => id !== event.pointerId)![1]
-    const before = Math.hypot(previous.x - other.x, previous.y - other.y)
-    const after = Math.hypot(point.x - other.x, point.y - other.y)
+    const before = distance(other, previous)
+    const after = distance(other, point)
     pointers.set(event.pointerId, point)
-    const center = { x: (point.x + other.x) / 2, y: (point.y + other.y) / 2 }
     if (before > 0 && after > 0) {
-      handlers.onZoom(after / before, center)
+      handlers.onZoom(after / before, midpoint(point, other))
     }
     handlers.onPan((point.x - previous.x) / 2, (point.y - previous.y) / 2)
   }
@@ -117,14 +118,14 @@ export function attachGestures(element: HTMLElement, handlers: GestureHandlers):
       ended?.end()
       return
     }
-    const point = localPoint(event)
+    const point = localPoint(element, event)
     if (handlers.onTap(point)) {
       lastTap = null
       return
     }
     const isDouble = lastTap
       && event.timeStamp - lastTap.time < DOUBLE_TAP_TIME
-      && Math.hypot(point.x - lastTap.point.x, point.y - lastTap.point.y) < DOUBLE_TAP_DISTANCE
+      && distance(lastTap.point, point) < DOUBLE_TAP_DISTANCE
     if (isDouble) {
       lastTap = null
       handlers.onDoubleTap(point)
@@ -150,7 +151,7 @@ export function attachGestures(element: HTMLElement, handlers: GestureHandlers):
         ? element.clientHeight
         : 1
     const speed = event.ctrlKey ? PINCH_WHEEL_SPEED : WHEEL_SPEED
-    handlers.onZoom(Math.exp(-event.deltaY * unit * speed), localPoint(event))
+    handlers.onZoom(Math.exp(-event.deltaY * unit * speed), localPoint(element, event))
   }
 
   element.addEventListener('pointerdown', onPointerDown)

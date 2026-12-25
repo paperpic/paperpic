@@ -1,4 +1,5 @@
-import type { Rotation, ViewPoint } from '../state/view'
+import type { Rotation } from '../processing/rotate'
+import type { ViewPoint } from '../state/view'
 import type { Transform } from './transform'
 import { describe, expect, it } from 'vitest'
 import { createView } from '../state/view'

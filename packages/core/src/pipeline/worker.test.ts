@@ -1,6 +1,6 @@
 import type { WorkerRequest, WorkerResponse } from './worker'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { rectangleCorners } from '../processing/homography'
+import { rectangleCorners } from '../processing/geometry'
 import { sheetPhoto } from '../test/photos'
 
 interface WorkerScope {

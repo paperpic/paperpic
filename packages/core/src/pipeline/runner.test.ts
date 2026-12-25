@@ -1,6 +1,6 @@
 import type { PixelBuffer } from '../processing/types'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { rectangleCorners } from '../processing/homography'
+import { rectangleCorners } from '../processing/geometry'
 import { sheetPhoto } from '../test/photos'
 import { PipelineRunner } from './runner'
 

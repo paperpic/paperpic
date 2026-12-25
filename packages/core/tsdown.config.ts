@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { defineConfig } from 'tsdown'
 import { copyDocs } from '../../scripts/copy-docs.ts'
 
-/** How the source names its worker, in `src/pipeline/run.ts`. */
+/** How the source names its worker, in `src/pipeline/runner.ts`. */
 const WORKER_SOURCE = './worker.ts'
 let workerUrlRewritten = false
 

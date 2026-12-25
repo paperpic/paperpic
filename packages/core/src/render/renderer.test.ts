@@ -1,52 +1,28 @@
+import type { CanvasMocks } from '../test/canvas'
 import type { Scene } from './renderer'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createView } from '../state/view'
+import { runFrames, stubFrames } from '../test/browser'
+import { recordingContext } from '../test/canvas'
 import { Renderer } from './renderer'
 
 describe('renderer', () => {
-  const context = {
-    setTransform: vi.fn(),
-    clearRect: vi.fn(),
-    drawImage: vi.fn(),
-    imageSmoothingEnabled: false,
-    imageSmoothingQuality: 'low',
-    font: '',
-    beginPath: vi.fn(),
-    rect: vi.fn(),
-    clip: vi.fn(),
-    save: vi.fn(),
-    restore: vi.fn(),
-    translate: vi.fn(),
-    rotate: vi.fn(),
-    fillText: vi.fn(),
-    measureText: (text: string) => ({ width: text.length * 50 }),
-  }
-  const overlayContext = {
-    setTransform: vi.fn(),
-    clearRect: vi.fn(),
-  }
+  let context: CanvasMocks
   let canvas: HTMLCanvasElement
   let overlay: HTMLCanvasElement
-  let frames: (() => void)[]
   let scene: Scene | null
 
-  const paint = () => {
-    const pending = frames
-    frames = []
-    pending.forEach(frame => frame())
+  const canvasOf = (mocks: CanvasMocks) => {
+    const element = document.createElement('canvas')
+    vi.spyOn(element, 'getContext').mockReturnValue(mocks)
+    return element
   }
 
   beforeEach(() => {
-    vi.clearAllMocks()
-    frames = []
-    vi.stubGlobal('requestAnimationFrame', (callback: () => void) => frames.push(callback))
-    vi.stubGlobal('cancelAnimationFrame', () => {
-      frames = []
-    })
-    canvas = document.createElement('canvas')
-    canvas.getContext = (() => context) as unknown as HTMLCanvasElement['getContext']
-    overlay = document.createElement('canvas')
-    overlay.getContext = (() => overlayContext) as unknown as HTMLCanvasElement['getContext']
+    stubFrames()
+    context = recordingContext()
+    canvas = canvasOf(context)
+    overlay = canvasOf(recordingContext())
     scene = {
       image: {} as CanvasImageSource,
       imageSize: { width: 600, height: 250 },
@@ -72,11 +48,11 @@ describe('renderer', () => {
     renderer.requestPaint()
     renderer.requestPaint()
     renderer.requestPaint()
-    paint()
+    runFrames()
     expect(context.drawImage).toHaveBeenCalledOnce()
 
     renderer.requestPaint()
-    paint()
+    runFrames()
     expect(context.drawImage).toHaveBeenCalledTimes(2)
   })
 
@@ -94,7 +70,7 @@ describe('renderer', () => {
     renderer.resize({ width: 300, height: 150 }, 2)
     renderer.paintNow()
     expect(context.drawImage).toHaveBeenCalledOnce()
-    paint()
+    runFrames()
     expect(context.drawImage).toHaveBeenCalledOnce()
   })
 
@@ -143,7 +119,7 @@ describe('renderer', () => {
     scene = null
     const renderer = new Renderer(canvas, overlay, () => scene)
     renderer.requestPaint()
-    paint()
+    runFrames()
     expect(context.clearRect).toHaveBeenCalled()
     expect(context.drawImage).not.toHaveBeenCalled()
   })
@@ -152,7 +128,7 @@ describe('renderer', () => {
     const renderer = new Renderer(canvas, overlay, () => scene)
     renderer.requestPaint()
     renderer.destroy()
-    paint()
+    runFrames()
     expect(context.drawImage).not.toHaveBeenCalled()
   })
 })

@@ -1,6 +1,7 @@
 import type { FinishSetting, Operation } from '../pipeline/operations'
-import type { FinishPanelSetting, Tool } from './types'
-import { finishSetting } from '../pipeline/operations'
+import type { FinishPanelSetting, Tool, ToolPanel } from './types'
+import { FINISH_MODES, finishSetting } from '../pipeline/operations'
+import { assertInRange, assertOneOf } from '../processing/validation'
 
 /**
  * Chooses the finish of the image: original, gray or black and white. It is a setting that always runs last, so its
@@ -55,4 +56,20 @@ export function confirmFinish(setting: FinishPanelSetting, operations: readonly 
   return setting.mode !== 'mono' && setting.mode === finishSetting(operations).mode
     ? null
     : finishEdit(setting, operations, softness)
+}
+
+export const finishPanel: ToolPanel<FinishPanelSetting> = {
+  check(change) {
+    assertOneOf('mode', change.mode, FINISH_MODES)
+    assertInRange('sensitivity', change.sensitivity, 0, 1)
+    return change
+  },
+  confirm: (setting, edits, { softness }) => confirmFinish(setting, edits, softness),
+  current(edits) {
+    const { mode, sensitivity } = finishSetting(edits)
+    return { mode, sensitivity }
+  },
+  edit: (setting, edits, { softness }) => finishEdit(setting, edits, softness),
+  open: openFinish,
+  tones: (setting, edits, { softness }) => finishOperation(setting, edits, softness),
 }

@@ -1,9 +1,10 @@
 import type { Operation } from '../pipeline/operations'
-import type { Quad } from '../processing/types'
 import type { Tool } from './types'
-import { estimateAspectRatio, estimateOutputSize, scaleQuad } from '../processing/homography'
+import { mapQuad, scaleQuad } from '../processing/geometry'
+import { estimateAspectRatio, estimateOutputSize } from '../processing/homography'
 import { paperAspectRatio } from '../processing/paper'
-import { constrainToConvex, CornerEditor, cornerSession, initialCorners } from './corners'
+import { constrainToConvex } from './constraints'
+import { CornerEditor, cornerSession, initialCorners } from './corners'
 
 /**
  * Straightens a document, whose 4 corners the user places on the photo. The tool looks for the document as it opens,
@@ -43,7 +44,7 @@ export const perspectiveTool: Tool = {
         && bottomRight.x === frame.width && bottomRight.y === frame.height
         && bottomLeft.x === 0 && bottomLeft.y === frame.height
       const { photo, origin } = host.photoFrame()
-      const inPhoto = corners.map(({ x, y }) => ({ x: x + origin.x, y: y + origin.y })) as unknown as Quad
+      const inPhoto = mapQuad(corners, ({ x, y }) => ({ x: x + origin.x, y: y + origin.y }))
       const estimate = estimateAspectRatio(inPhoto, photo)
       const size = host.paperSize()
       const aspectRatio = size === 'auto'
@@ -58,7 +59,7 @@ export const perspectiveTool: Tool = {
       }
       return {
         type: 'perspective',
-        quad: corners.map(({ x, y }) => ({ x: x / frame.width, y: y / frame.height })) as unknown as Quad,
+        quad: mapQuad(corners, ({ x, y }) => ({ x: x / frame.width, y: y / frame.height })),
         aspectRatio,
       }
     }

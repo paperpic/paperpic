@@ -1,40 +1,37 @@
-import type { Mock } from 'vitest'
+import type { Mocked } from 'vitest'
 import { vi } from 'vitest'
 
-/** The mocks of the 2D context that `stubCanvas` gives every canvas. */
-export interface CanvasMocks {
-  drawImage: Mock<CanvasRenderingContext2D['drawImage']>
-  /** Draws the text of a watermark, which the context measures as half the font size per letter. */
-  fillText: Mock<CanvasRenderingContext2D['fillText']>
-  getImageData: Mock<(x: number, y: number, width: number, height: number) => { data: Uint8ClampedArray }>
-  putImageData: Mock<(image: ImageData, x: number, y: number) => void>
+/** A 2D context whose methods are mocks. */
+export type CanvasMocks = Mocked<CanvasRenderingContext2D>
+
+/**
+ * A 2D context, which happy-dom lacks. It takes any call, and records it in the mock of the method. It measures each
+ * letter of a text as half the size of the font.
+ */
+export function recordingContext(): CanvasMocks {
+  const context: Record<string | symbol, unknown> = {
+    canvas: document.createElement('canvas'),
+    font: '10px sans-serif',
+    measureText: vi.fn((text: string) => ({ width: text.length * Number(/([\d.]+)px/.exec(String(context.font))![1]) / 2 })),
+  }
+  return new Proxy(context, {
+    get: (target, name) => {
+      target[name] ??= vi.fn()
+      return target[name]
+    },
+  }) as unknown as CanvasMocks
 }
 
 /**
- * Replaces the 2D context of every canvas, which happy-dom lacks, and `ImageData`. `read` gives the pixels that
+ * Gives every canvas the same `recordingContext()`, and replaces `ImageData`. `read` gives the pixels that
  * `getImageData` returns, transparent black by default. Restore it with `vi.restoreAllMocks()` and `vi.unstubAllGlobals()`.
  */
 export function stubCanvas(read = (width: number, height: number) => new Uint8ClampedArray(width * height * 4)): CanvasMocks {
-  const context: CanvasMocks = {
-    drawImage: vi.fn(),
-    fillText: vi.fn(),
-    getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
-      data: read(width, height),
-    })),
-    putImageData: vi.fn(),
-  }
-  // What a watermark needs besides its text
-  Object.assign(context, {
-    font: '',
-    save: vi.fn(),
-    restore: vi.fn(),
-    translate: vi.fn(),
-    rotate: vi.fn(),
-    measureText: (text: string) => ({ width: text.length * 50 }),
-  })
   vi.stubGlobal('ImageData', class {
     constructor(readonly data: Uint8ClampedArray, readonly width: number, readonly height: number) {}
   })
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context as unknown as CanvasRenderingContext2D)
+  const context = recordingContext()
+  context.getImageData.mockImplementation((_x, _y, width, height) => new ImageData(read(width, height), width, height))
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
   return context
 }

@@ -1,111 +1,20 @@
 import type { Mock } from 'vitest'
+import type { CanvasMocks } from '../test/canvas'
 import type { ToolHost } from './types'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { rectangleCorners } from '../processing/homography'
+import { rectangleCorners } from '../processing/geometry'
+import { recordingContext } from '../test/canvas'
+import { pointer } from '../test/events'
 import { toolHost } from '../test/tool-host'
 import { DEFAULT_LABELS } from '../ui/labels'
-import { boxCorners, boxOf, constrainToConvex, constrainToRectangle, constrainToTurnedRectangle, CornerEditor, initialCorners } from './corners'
+import { constrainToRectangle } from './constraints'
+import { CornerEditor, initialCorners } from './corners'
 
 const frame = { width: 1000, height: 500 }
 
 describe('initialCorners', () => {
   it('starts inside the image', () => {
     expect(initialCorners(frame)).toEqual(rectangleCorners(100, 50, 900, 450))
-  })
-})
-
-describe('constrainToRectangle', () => {
-  const corners = rectangleCorners(100, 100, 300, 300)
-
-  it('moves the two neighbours of a corner', () => {
-    expect(constrainToRectangle(corners, 0, { x: 50, y: 60 }, frame)).toEqual(rectangleCorners(50, 60, 300, 300))
-    expect(constrainToRectangle(corners, 2, { x: 400, y: 450 }, frame)).toEqual(rectangleCorners(100, 100, 400, 450))
-    expect(constrainToRectangle(corners, 1, { x: 400, y: 60 }, frame)).toEqual(rectangleCorners(100, 60, 400, 300))
-    expect(constrainToRectangle(corners, 3, { x: 50, y: 450 }, frame)).toEqual(rectangleCorners(50, 100, 300, 450))
-  })
-
-  it('stays inside the frame', () => {
-    expect(constrainToRectangle(corners, 0, { x: -50, y: -60 }, frame)).toEqual(rectangleCorners(0, 0, 300, 300))
-    expect(constrainToRectangle(corners, 2, { x: 5000, y: 5000 }, frame)).toEqual(rectangleCorners(100, 100, 1000, 500))
-  })
-
-  it('never turns inside out', () => {
-    expect(constrainToRectangle(corners, 0, { x: 900, y: 450 }, frame)).toEqual(rectangleCorners(284, 284, 300, 300))
-  })
-})
-
-describe('constrainToConvex', () => {
-  const corners = rectangleCorners(100, 100, 300, 300)
-
-  it('moves only that corner', () => {
-    expect(constrainToConvex(corners, 0, { x: 50, y: 60 }, frame)).toEqual([
-      { x: 50, y: 60 },
-      corners[1],
-      corners[2],
-      corners[3],
-    ])
-  })
-
-  it('stays inside the frame', () => {
-    expect(constrainToConvex(corners, 2, { x: 5000, y: -90 }, frame)[2]).toEqual({ x: 1000, y: 300 })
-  })
-
-  it('never crosses, and slides along the side that still allows it', () => {
-    // Past the opposite side in x only: y still applies
-    expect(constrainToConvex(corners, 0, { x: 700, y: 60 }, frame)[0]).toEqual({ x: 100, y: 60 })
-  })
-
-  it('stays where it was when nothing allows the move', () => {
-    expect(constrainToConvex(corners, 0, { x: 700, y: 700 }, frame)).toBe(corners)
-  })
-
-  it('never leaves a concave shape', () => {
-    // Inside the triangle of the other three corners. It slides along the top side instead
-    expect(constrainToConvex(corners, 0, { x: 280, y: 280 }, frame)[0]).toEqual({ x: 280, y: 100 })
-  })
-})
-
-describe('constrainToTurnedRectangle', () => {
-  const turned = boxCorners({
-    center: { x: 500, y: 250 },
-    width: 200,
-    height: 100,
-    angle: Math.PI / 6,
-  })
-
-  it('resizes along the turned sides, and the opposite corner stays', () => {
-    const across = {
-      x: Math.cos(Math.PI / 6),
-      y: Math.sin(Math.PI / 6),
-    }
-    const down = {
-      x: -Math.sin(Math.PI / 6),
-      y: Math.cos(Math.PI / 6),
-    }
-    // 50 more across and 20 more down, plus a little that the turned sides throw away
-    const target = {
-      x: turned[2].x + across.x * 50 + down.x * 20,
-      y: turned[2].y + across.y * 50 + down.y * 20,
-    }
-    const resized = constrainToTurnedRectangle(turned, 2, target, frame)
-    const box = boxOf(resized)
-    expect(resized[0].x).toBeCloseTo(turned[0].x)
-    expect(resized[0].y).toBeCloseTo(turned[0].y)
-    expect(box.angle).toBeCloseTo(Math.PI / 6)
-    expect(box.width).toBeCloseTo(250)
-    expect(box.height).toBeCloseTo(120)
-  })
-
-  it('never turns inside out, and keeps the smallest size', () => {
-    const box = boxOf(constrainToTurnedRectangle(turned, 2, turned[0], frame))
-    expect(box.width).toBeCloseTo(16)
-    expect(box.height).toBeCloseTo(16)
-    expect(box.angle).toBeCloseTo(Math.PI / 6)
-  })
-
-  it('keeps the dragged corner inside the image', () => {
-    const level = rectangleCorners(100, 100, 300, 200)
-    expect(constrainToTurnedRectangle(level, 2, { x: 5000, y: 5000 }, frame)[2]).toEqual({ x: 1000, y: 500 })
   })
 })
 
@@ -194,7 +103,6 @@ describe('cornerEditor', () => {
     const sliding = () => handles().map(handle => handle.classList.contains('paperpic-handle-sliding'))
 
     beforeEach(() => {
-      HTMLElement.prototype.setPointerCapture = vi.fn()
       preferMotion(false)
     })
 
@@ -228,7 +136,7 @@ describe('cornerEditor', () => {
     it.each([
       [
         'a pressed handle',
-        () => handles()[1]!.dispatchEvent(Object.assign(new MouseEvent('pointerdown', { bubbles: true }), { pointerId: 1, pointerType: 'touch' })),
+        () => handles()[1]!.dispatchEvent(pointer('pointerdown', 0, 0, { pointerType: 'touch' })),
       ],
       [
         'a selected corner',
@@ -248,19 +156,11 @@ describe('cornerEditor', () => {
 
     describe('with motion', () => {
       let now: number
-      const moveTo = vi.fn()
-      const context = {
-        beginPath: vi.fn(),
-        moveTo,
-        lineTo: vi.fn(),
-        closePath: vi.fn(),
-        fill: vi.fn(),
-        stroke: vi.fn(),
-      } as unknown as CanvasRenderingContext2D
+      let context: CanvasMocks
 
       beforeEach(() => {
         now = 1000
-        moveTo.mockClear()
+        context = recordingContext()
         vi.spyOn(performance, 'now').mockImplementation(() => now)
         preferMotion(true)
       })
@@ -277,7 +177,7 @@ describe('cornerEditor', () => {
         vi.mocked(host.requestPaint).mockClear()
         corners.drawOverlay(context)
         expect(Number.parseFloat(handles()[0]!.style.left)).toBeCloseTo(93.75)
-        expect(moveTo.mock.calls[1]![0]).toBeCloseTo(93.75)
+        expect(context.moveTo.mock.calls[1]![0]).toBeCloseTo(93.75)
         expect(host.requestPaint).toHaveBeenCalledOnce()
 
         now += 125
@@ -376,16 +276,7 @@ describe('cornerEditor', () => {
     expect(host.reveal).toHaveBeenCalledWith(corners.points[1])
   })
 
-  const pointer = (type: string, clientX: number, clientY: number, pointerType = 'mouse') => Object.assign(new MouseEvent(type, { bubbles: true, clientX, clientY }), {
-    pointerId: 1,
-    pointerType,
-  })
-
   describe('dragging', () => {
-    beforeEach(() => {
-      HTMLElement.prototype.setPointerCapture = vi.fn()
-    })
-
     it('moves the corner without jumping to the pointer, and hides the drag from the viewer', () => {
       const corners = editor()
       const onDown = vi.fn()
@@ -407,17 +298,8 @@ describe('cornerEditor', () => {
       expect(corners.points[2]).toEqual({ x: 320, y: 320 })
     })
 
-    const overlay = () => Object.assign({} as CanvasRenderingContext2D, {
-      beginPath: vi.fn(),
-      moveTo: vi.fn(),
-      lineTo: vi.fn(),
-      closePath: vi.fn(),
-      fill: vi.fn(),
-      stroke: vi.fn(),
-    })
-
     it('shows the magnifier only with touch', () => {
-      const context = overlay()
+      const context = recordingContext()
       const corners = editor()
       const handle = handles()[2]!
 
@@ -428,20 +310,20 @@ describe('cornerEditor', () => {
       expect(handles().map(({ hidden }) => hidden)).toEqual([false, false, false, false])
       handle.dispatchEvent(pointer('pointerup', 180, 190))
 
-      handle.dispatchEvent(pointer('pointerdown', 180, 190, 'touch'))
+      handle.dispatchEvent(pointer('pointerdown', 180, 190, { pointerType: 'touch' }))
       corners.drawOverlay(context)
       expect(host.paintMagnifier).toHaveBeenCalledOnce()
       expect(handles().map(({ hidden }) => hidden)).toEqual([true, true, false, true])
       expect(host.paintMagnifier.mock.calls[0]![1].point).toEqual(corners.points[2])
 
-      handle.dispatchEvent(pointer('pointerup', 180, 190, 'touch'))
+      handle.dispatchEvent(pointer('pointerup', 180, 190, { pointerType: 'touch' }))
       corners.drawOverlay(context)
       expect(host.paintMagnifier).toHaveBeenCalledOnce()
       expect(handles().map(({ hidden }) => hidden)).toEqual([false, false, false, false])
     })
 
     it('shows the magnifier as a mouse drags, when the editor asks for it', () => {
-      const context = overlay()
+      const context = recordingContext()
       const corners = new CornerEditor(host, rectangleCorners(100, 100, 300, 300), constrainToRectangle, { magnifyMouse: true })
       const handle = handles()[2]!
 
@@ -470,10 +352,6 @@ describe('cornerEditor', () => {
     const hint = 'Bottom right corner: tap where it goes'
     // A pointer clicks with the number of clicks, and the keyboard with 0, like `click()`
     const pointerClick = (handle: Element) => handle.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
-
-    beforeEach(() => {
-      HTMLElement.prototype.setPointerCapture = vi.fn()
-    })
 
     it('selects a pressed corner, and says what comes next', () => {
       editor()
@@ -530,9 +408,9 @@ describe('cornerEditor', () => {
     it('takes a short movement for a tap, which selects without moving the corner', () => {
       const corners = editor()
       const handle = handles()[2]!
-      handle.dispatchEvent(pointer('pointerdown', 160, 170, 'touch'))
-      handle.dispatchEvent(pointer('pointermove', 163, 172, 'touch'))
-      handle.dispatchEvent(pointer('pointerup', 163, 172, 'touch'))
+      handle.dispatchEvent(pointer('pointerdown', 160, 170, { pointerType: 'touch' }))
+      handle.dispatchEvent(pointer('pointermove', 163, 172, { pointerType: 'touch' }))
+      handle.dispatchEvent(pointer('pointerup', 163, 172, { pointerType: 'touch' }))
       pointerClick(handle)
 
       expect(corners.points[2]).toEqual({ x: 300, y: 300 })

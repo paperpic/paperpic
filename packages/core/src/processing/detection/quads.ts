@@ -1,5 +1,6 @@
 import type { Point, Quad, Size } from '../types'
 import type { Line } from './lines'
+import { distance, mapQuad, signedArea, turnAfter } from '../geometry'
 import { angleBetween, crossing, meanBetween, positionOn } from './lines'
 
 /** A shape that four lines form, with its corners clockwise on screen. */
@@ -40,16 +41,6 @@ const MAX_LOOKED_AT = 4000
 /** Two shapes are the same one if each corner of one has a corner of the other this close, in pixels. */
 const SAME_CORNER = 9
 
-/** The area of a shape, positive if its corners go clockwise on screen. */
-export function signedArea(points: readonly Point[]): number {
-  let doubled = 0
-  points.forEach((point, index) => {
-    const next = points[(index + 1) % points.length]!
-    doubled += point.x * next.y - next.x * point.y
-  })
-  return doubled / 2
-}
-
 /**
  * Starts at the top left corner, and keeps the order. It is the one whose side to the next corner, with the side that
  * faces it, points most to the right, so straightening the shape turns it as little as possible.
@@ -64,7 +55,7 @@ export function fromTopLeft(quad: Quad): Quad {
     return x / Math.hypot(x, y)
   })
   const first = toTheRight.indexOf(Math.max(...toTheRight))
-  return [0, 1, 2, 3].map(index => quad[(first + index) % 4]!) as unknown as Quad
+  return mapQuad(quad, (_, index) => quad[(first + index) % 4]!)
 }
 
 /**
@@ -91,9 +82,9 @@ function rate(corners: Quad, sides: readonly Line[], size: Size): number | null 
     const corner = corners[index]!
     const next = corners[(index + 1) % 4]!
     const last = corners[(index + 2) % 4]!
-    const length = Math.hypot(next.x - corner.x, next.y - corner.y)
-    const nextLength = Math.hypot(last.x - next.x, last.y - next.y)
-    const sine = turn * ((next.x - corner.x) * (last.y - next.y) - (next.y - corner.y) * (last.x - next.x)) / (length * nextLength)
+    const length = distance(corner, next)
+    const nextLength = distance(next, last)
+    const sine = turn * turnAfter(corners, index) / (length * nextLength)
     if (!(sine >= MIN_CORNER) || length < MIN_SIDE) {
       return null
     }
@@ -159,12 +150,11 @@ function formQuads(lines: readonly Line[], size: Size): Candidate[] {
       if (!faces(left, right)) {
         continue
       }
-      // The lines that cross both, which can be the other two sides
       const others: number[] = []
       for (let other = left + 1; other < lines.length; other++) {
         const first = corners[left]![other]
         const second = corners[right]![other]
-        if (other !== right && first && second && Math.hypot(first.x - second.x, first.y - second.y) >= MIN_SIDE) {
+        if (other !== right && first && second && distance(first, second) >= MIN_SIDE) {
           others.push(other)
         }
       }
@@ -203,7 +193,7 @@ function formQuads(lines: readonly Line[], size: Size): Candidate[] {
 
 /** Whether two shapes have their corners in almost the same places. */
 export function isSameQuad(first: Quad, second: Quad): boolean {
-  return first.every(corner => second.some(other => Math.hypot(corner.x - other.x, corner.y - other.y) < SAME_CORNER))
+  return first.every(corner => second.some(other => distance(corner, other) < SAME_CORNER))
 }
 
 /** The shapes that four lines of an image form, best first, without the ones that repeat another. */

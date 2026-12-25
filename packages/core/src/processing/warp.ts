@@ -1,4 +1,5 @@
 import type { PixelBuffer, Quad } from './types'
+import { rectangleCorners } from './geometry'
 import { solveHomography } from './homography'
 
 /**
@@ -11,14 +12,8 @@ export function warpPerspective(source: PixelBuffer, quad: Quad, width: number, 
     throw new RangeError(`The output size must be positive, got ${width}×${height}`)
   }
 
-  const rectangle: Quad = [
-    { x: 0, y: 0 },
-    { x: width - 1, y: 0 },
-    { x: width - 1, y: height - 1 },
-    { x: 0, y: height - 1 },
-  ]
   // Maps each output pixel back to the source, so the output has no holes
-  const [a, b, c, d, e, f, g, h, i] = solveHomography(rectangle, quad)
+  const [a, b, c, d, e, f, g, h, i] = solveHomography(rectangleCorners(0, 0, width - 1, height - 1), quad)
 
   const { data: input, width: sourceWidth, height: sourceHeight } = source
   const output = new Uint8ClampedArray(width * height * 4)

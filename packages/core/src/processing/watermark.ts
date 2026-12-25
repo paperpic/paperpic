@@ -75,7 +75,6 @@ export function layoutWatermark({ width, height }: Size, textWidth: number): Wat
     const last = Math.min(repeats, Math.floor((Math.min(endX, endY) - shift) / repeat) + 1)
     for (let index = first; index <= last; index++) {
       const x = index * repeat + shift
-      // The same point on the image, from its center
       const imageX = x * cosine - y * sine
       const imageY = x * sine + y * cosine
       if (Math.abs(imageX) <= marginX && Math.abs(imageY) <= marginY) {

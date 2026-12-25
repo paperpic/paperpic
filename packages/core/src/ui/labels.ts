@@ -62,7 +62,7 @@ export interface PaperPicLabels {
   fitWidth: string
   /** Mirrors the image left to right. */
   flip: string
-  /** Describes Adjust or Clean up while its setting is in effect. Their dot shows it. */
+  /** Describes Adjust, Clean up or Watermark while its setting is in effect. Their dot shows it. */
   inUse: string
   keepEditing: string
   /** Shown when the image cannot be loaded. */
@@ -127,6 +127,9 @@ export interface PaperPicLabels {
   zoomLevel: (percent: number) => string
   zoomOut: string
 }
+
+/** The labels whose value is a text, and not a function that makes one. */
+export type TextLabel = { [Key in keyof PaperPicLabels]: PaperPicLabels[Key] extends string ? Key : never }[keyof PaperPicLabels]
 
 /** Writes `+30` and `-20`, so the direction of a change is clear. */
 const SIGNED = new Intl.NumberFormat('en-US', { signDisplay: 'exceptZero' })

@@ -1,5 +1,6 @@
 import type { Point, Size } from '../types'
 import type { Edges } from './edges'
+import { clamp } from '../geometry'
 
 /** A straight line over an image: the points at `distance` from its top left corner, measured along `normal`. */
 export interface Line {
@@ -75,8 +76,8 @@ export function positionOn({ normal }: Line, { x, y }: Point): number {
 export function meanBetween(totals: Float32Array, start: number, end: number): number {
   const last = totals.length - 1
   const middle = last / 2 - 1
-  const from = Math.max(0, Math.min(last, Math.round(Math.min(start, end) + middle)))
-  const to = Math.max(0, Math.min(last, Math.round(Math.max(start, end) + middle)))
+  const from = clamp(Math.round(Math.min(start, end) + middle), 0, last)
+  const to = clamp(Math.round(Math.max(start, end) + middle), 0, last)
   return to > from
     ? (totals[to]! - totals[from]!) / (to - from)
     : 0

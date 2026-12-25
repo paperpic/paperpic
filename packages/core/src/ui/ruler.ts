@@ -1,4 +1,5 @@
 import type { PaperPicLabels } from './labels'
+import { createElement } from './dom'
 
 /** The width of the needle's grip, which keeps the needle half of it in from each end, as a native range does. */
 const GRIP = '1.5rem'
@@ -30,22 +31,17 @@ export class Ruler {
       ? 'paperpic-ruler paperpic-ruler-centered'
       : 'paperpic-ruler'
 
-    const ticks = document.createElement('div')
-    ticks.className = 'paperpic-ruler-ticks'
-    this.fill = document.createElement('div')
-    this.fill.className = 'paperpic-ruler-ticks paperpic-ruler-fill'
-    this.value = document.createElement('span')
-    this.value.className = 'paperpic-ruler-value'
+    const ticks = createElement('div', 'paperpic-ruler-ticks')
+    this.fill = createElement('div', 'paperpic-ruler-ticks paperpic-ruler-fill')
+    this.value = createElement('span', 'paperpic-ruler-value')
     // The range reads its own value to screen readers
     this.value.setAttribute('aria-hidden', 'true')
     // The sign hangs outside the digits, which center on the needle
-    this.sign = document.createElement('span')
-    this.sign.className = 'paperpic-ruler-sign'
+    this.sign = createElement('span', 'paperpic-ruler-sign')
     this.digits = document.createTextNode('')
     this.value.append(this.sign, this.digits)
 
-    this.input = document.createElement('input')
-    this.input.className = 'paperpic-ruler-input'
+    this.input = createElement('input', 'paperpic-ruler-input')
     this.input.dataset.paperpicControl = control
     this.input.type = 'range'
     this.input.min = centered ? '-100' : '0'
@@ -69,8 +65,7 @@ export class Ruler {
 
     this.element.append(ticks, this.fill)
     if (centered) {
-      const middle = document.createElement('div')
-      middle.className = 'paperpic-ruler-middle'
+      const middle = createElement('div', 'paperpic-ruler-middle')
       this.element.append(middle)
     }
     this.element.append(this.value, this.input)

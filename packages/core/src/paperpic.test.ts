@@ -1,83 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PaperPic } from './index'
+import { disconnect, finishLoading, flush, images, observed, resize, revoke, stubBrowser } from './test/browser'
+import { addContainer, button, message, press, toolbar, viewport } from './test/viewer'
 import { Toolbar } from './ui/toolbar'
-
-interface FakeImage {
-  decode: () => Promise<void>
-  naturalHeight: number
-  naturalWidth: number
-  src: string
-}
-
-/** The images created so far, each waiting for the test to finish its decoding. */
-let images: { image: FakeImage, reject: (reason: Error) => void, resolve: () => void }[]
-let resizeCallback: () => void
-/** The elements that the viewer asked the ResizeObserver to watch. */
-let observed: Element[]
-const disconnect = vi.fn()
-const revoke = vi.fn()
-
-async function flush() {
-  await Promise.resolve()
-  await Promise.resolve()
-  await Promise.resolve()
-}
-
-async function finishLoading(index = images.length - 1) {
-  images[index]!.resolve()
-  await flush()
-}
 
 describe('paperPic', () => {
   let container: HTMLElement
   let pic: PaperPic
 
-  const viewportOf = () => container.querySelector<HTMLElement>('.paperpic-viewport')!
-  const toolbarOf = () => container.querySelector<HTMLElement>('.paperpic-toolbar')!
-  const button = (label: string) => container.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!
-
   beforeEach(() => {
-    images = []
-    observed = []
-    disconnect.mockClear()
-    revoke.mockClear()
-
-    vi.stubGlobal('Image', class implements FakeImage {
-      src = ''
-      naturalWidth = 600
-      naturalHeight = 250
-      decode() {
-        return new Promise<void>((resolve, reject) => {
-          images.push({ image: this, resolve, reject })
-        })
-      }
-    })
-    vi.stubGlobal('ResizeObserver', class {
-      constructor(callback: () => void) {
-        resizeCallback = callback
-      }
-
-      observe(element: Element) {
-        observed.push(element)
-      }
-
-      disconnect = disconnect
-    })
-    vi.stubGlobal('requestAnimationFrame', () => 1)
-    vi.stubGlobal('cancelAnimationFrame', () => {})
-    URL.createObjectURL = () => 'blob:fake'
-    URL.revokeObjectURL = revoke
-
-    Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 300 })
-    Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, value: 150 })
-
-    container = document.createElement('div')
-    document.body.replaceChildren(container)
+    stubBrowser()
+    container = addContainer()
   })
 
   afterEach(() => {
     pic?.destroy()
-    vi.unstubAllGlobals()
   })
 
   it('explains how to fix a missing container', () => {
@@ -115,7 +52,7 @@ describe('paperPic', () => {
       {
         output: { type: 'image/jpg' },
       },
-      'output.type must be \'image/jpeg\', \'image/png\', \'image/webp\', got \'image/jpg\'',
+      'output.type must be one of \'image/jpeg\', \'image/png\', \'image/webp\', got image/jpg',
     ],
   ])('explains an option out of its range: %o', (options, message) => {
     expect(() => new PaperPic(container, options)).toThrow(RangeError)
@@ -149,8 +86,8 @@ describe('paperPic', () => {
     expect(container.querySelector('canvas')!.getAttribute('role')).toBe('img')
     expect(container.querySelector('canvas')!.getAttribute('aria-label')).toBe('A receipt')
     expect(container.querySelector('canvas')!.hasAttribute('aria-hidden')).toBe(false)
-    expect(viewportOf().tabIndex).toBe(0)
-    expect(viewportOf().getAttribute('aria-label')).toBe('Image viewer')
+    expect(viewport().tabIndex).toBe(0)
+    expect(viewport().getAttribute('aria-label')).toBe('Image viewer')
     expect(container.querySelector('[role="status"]')).not.toBeNull()
   })
 
@@ -201,13 +138,13 @@ describe('paperPic', () => {
 
     expect(pic.getState().status).toBe('loading')
     expect(images[0]!.image.src).toBe('/receipt.jpg')
-    expect(viewportOf().getAttribute('aria-busy')).toBe('true')
+    expect(viewport().getAttribute('aria-busy')).toBe('true')
     const root = container.querySelector<HTMLElement>('.paperpic')!
     expect(root.dataset).toMatchObject({ paperpicStatus: 'loading', paperpicMode: 'view' })
 
     await finishLoading()
 
-    expect(viewportOf().getAttribute('aria-busy')).toBe('false')
+    expect(viewport().getAttribute('aria-busy')).toBe('false')
     expect(root.dataset.paperpicStatus).toBe('ready')
     expect(root.hasAttribute('data-paperpic-tool')).toBe(false)
     expect(onLoad).toHaveBeenCalledWith({ width: 600, height: 250 })
@@ -244,7 +181,7 @@ describe('paperPic', () => {
     expect(pic.getState().status).toBe('error')
     expect(onError.mock.calls[0]![0].error.message).toMatch(/"\/missing\.jpg".*Check/)
     expect(onError.mock.calls[0]![0].phase).toBe('load')
-    expect(container.querySelector('.paperpic-status-visible')!.textContent).toBe('The image could not be loaded')
+    expect(message()).toBe('The image could not be loaded')
   })
 
   it('keeps the image when a load listener throws, because the load did not fail', async () => {
@@ -336,7 +273,7 @@ describe('paperPic', () => {
       pic.zoomTo(2)
       const onChange = vi.fn()
       pic.on('change', onChange)
-      const moved = !viewportOf().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }))
+      const moved = !press('ArrowRight')
       expect(moved).toBe(true)
       expect(onChange).not.toHaveBeenCalled()
     })
@@ -345,30 +282,30 @@ describe('paperPic', () => {
       const update = vi.spyOn(Toolbar.prototype, 'update')
       const updateView = vi.spyOn(Toolbar.prototype, 'updateView')
       pic.zoomTo(2)
-      viewportOf().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }))
+      press('ArrowRight')
       expect(update).not.toHaveBeenCalled()
       expect(updateView).toHaveBeenCalledTimes(2)
-      expect(container.querySelector('.paperpic-toolbar [data-paperpic-control="zoomOut"]')!.getAttribute('aria-disabled')).toBe('false')
+      expect(button('Zoom out').getAttribute('aria-disabled')).toBe('false')
       update.mockRestore()
       updateView.mockRestore()
     })
 
     it('leaves an arrow key to the page when there is nothing to move, so it can scroll', () => {
-      const press = (key: string) => !viewportOf().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+      const taken = (key: string) => !press(key)
 
-      expect(press('ArrowDown')).toBe(false)
+      expect(taken('ArrowDown')).toBe(false)
 
       pic.zoomTo(2)
-      expect(press('ArrowDown')).toBe(true)
+      expect(taken('ArrowDown')).toBe(true)
       // The image reaches its edge after a few steps, and the arrow goes back to the page
-      const steps = Array.from({ length: 20 }, () => press('ArrowDown'))
+      const steps = Array.from({ length: 20 }, () => taken('ArrowDown'))
       expect(steps.at(-1)).toBe(false)
     })
 
     it('listens to the wheel only while it zooms', () => {
       const wheel = () => {
         const event = new WheelEvent('wheel', { deltaY: -100, cancelable: true })
-        viewportOf().dispatchEvent(event)
+        viewport().dispatchEvent(event)
         return event.defaultPrevented
       }
 
@@ -438,18 +375,17 @@ describe('paperPic', () => {
 
     it('reads the toolbar width once after a change of the interface, and not on every move of a pan', () => {
       const width = vi.fn(() => 40)
-      Object.defineProperty(toolbarOf(), 'offsetWidth', { configurable: true, get: width })
+      Object.defineProperty(toolbar(), 'offsetWidth', { configurable: true, get: width })
       // Watching the toolbar too made the browser report a loop of the observer
-      expect(observed).not.toContain(toolbarOf())
+      expect(observed).not.toContain(toolbar())
 
       pic.zoomTo(2)
-      const press = (key: string) => viewportOf().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
       press('ArrowLeft')
       press('ArrowRight')
       expect(width).toHaveBeenCalledOnce()
 
       // A change of the interface, such as a new size, reads it again on the next pan
-      resizeCallback()
+      resize({ width: 400, height: 150 })
       press('ArrowLeft')
       expect(width).toHaveBeenCalledTimes(2)
     })
@@ -457,12 +393,10 @@ describe('paperPic', () => {
     it('announces the zoom from the toolbar to screen readers, without showing it', () => {
       button('Zoom in').click()
       expect(container.querySelector('.paperpic-announcement[role="status"]')!.textContent).toBe('Zoom 63%')
-      expect(container.querySelector('.paperpic-status-visible')).toBeNull()
+      expect(message()).toBeNull()
     })
 
     it('uses the keyboard', () => {
-      const press = (key: string) => viewportOf().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
-
       press('+')
       expect(pic.getState().zoom).toBeCloseTo(0.625)
 
@@ -475,23 +409,27 @@ describe('paperPic', () => {
     })
 
     it('marks the viewport pannable only when the image overflows it', () => {
-      expect(viewportOf().classList.contains('paperpic-viewport-pannable')).toBe(false)
+      expect(viewport().classList.contains('paperpic-viewport-pannable')).toBe(false)
       pic.zoomTo(2)
-      expect(viewportOf().classList.contains('paperpic-viewport-pannable')).toBe(true)
+      expect(viewport().classList.contains('paperpic-viewport-pannable')).toBe(true)
     })
 
     it('fits again when the container changes size', () => {
-      Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 600 })
-      Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, value: 250 })
-      resizeCallback()
+      resize({ width: 600, height: 250 })
       expect(pic.getState().zoom).toBe(1)
+    })
+
+    it('keeps the menu of the browser away from the image', () => {
+      const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true })
+      container.querySelector('.paperpic-canvas')!.dispatchEvent(event)
+      expect(event.defaultPrevented).toBe(true)
     })
 
     it('hides the toolbar on request', () => {
       pic.setOptions({ toolbar: false })
-      expect(toolbarOf().hidden).toBe(true)
+      expect(toolbar().hidden).toBe(true)
       pic.setOptions({ toolbar: undefined })
-      expect(toolbarOf().hidden).toBe(false)
+      expect(toolbar().hidden).toBe(false)
     })
 
     it('replaces texts, and keeps the rest in English', () => {
@@ -539,12 +477,8 @@ describe('paperPic', () => {
   })
 
   describe('in a container without a size', () => {
-    beforeEach(() => {
-      Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 0 })
-      Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, value: 0 })
-    })
-
     it('waits for a size before fitting, and commands do nothing meanwhile', async () => {
+      resize({ width: 0, height: 0 })
       pic = new PaperPic(container, { src: '/receipt.jpg', editable: false })
       await finishLoading()
       const before = pic.getState()
@@ -554,9 +488,7 @@ describe('paperPic', () => {
       pic.rotate(1)
       expect(pic.getState()).toEqual(before)
 
-      Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, value: 300 })
-      Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, value: 150 })
-      resizeCallback()
+      resize({ width: 300, height: 150 })
       expect(pic.getState().zoom).toBe(0.5)
     })
   })

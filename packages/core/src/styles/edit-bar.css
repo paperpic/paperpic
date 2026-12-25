@@ -1,0 +1,270 @@
+/*
+ * How far each end of the tools fades, which a scroll-driven animation changes, so it needs a type.
+ * These are internal, not tokens: the animation overrides any value a page sets.
+ */
+@property --paperpic-tools-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --paperpic-tools-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@layer paperpic {
+  /* A card like the toolbar, outside the image, so it never covers a corner */
+  .paperpic-edit-bar {
+    flex: none;
+    box-sizing: border-box;
+    margin: 0.5rem;
+    padding: 0.25rem;
+    border: 1px solid color-mix(in srgb, var(--paperpic-color-text) 20%, transparent);
+    border-radius: var(--paperpic-radius);
+    background: var(--paperpic-color-surface);
+    color: var(--paperpic-color-text);
+  }
+
+  .paperpic-edit-bar[hidden],
+  .paperpic-edit-controls[hidden],
+  .paperpic-edit-tool[hidden],
+  .paperpic-edit-confirmation[hidden],
+  .paperpic-edit-corners[hidden] {
+    display: none;
+  }
+
+  /*
+   * Every state of the bar has the same two rows, so the image keeps its place when a tool opens. The content goes
+   * above, and the way out below: Cancel at the left, and Apply or Done at the right.
+   */
+  .paperpic-edit-controls,
+  .paperpic-edit-tool,
+  .paperpic-edit-confirmation {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-auto-rows: minmax(2.25rem, auto);
+    gap: 0.25rem;
+    align-items: center;
+  }
+
+  .paperpic-edit-controls {
+    grid-template-areas:
+      'tools tools tools'
+      'start middle end';
+  }
+
+  .paperpic-edit-tool {
+    grid-template-areas:
+      'panel panel panel'
+      'start middle end';
+  }
+
+  .paperpic-edit-confirmation {
+    grid-template-areas:
+      'message message message'
+      'start . end';
+  }
+
+  .paperpic-edit-controls > :first-child,
+  .paperpic-edit-tool > :first-child,
+  .paperpic-edit-confirmation > :nth-child(2) {
+    grid-area: start;
+  }
+
+  .paperpic-edit-controls > :last-child,
+  .paperpic-edit-tool > :last-child,
+  .paperpic-edit-confirmation > :last-child {
+    grid-area: end;
+  }
+
+  /* Scrolls sideways when the tools do not fit, such as on a narrow phone, once the buttons of a touch screen shrink */
+  .paperpic-edit-tools {
+    display: flex;
+    grid-area: tools;
+    gap: 0.125rem;
+    min-inline-size: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  /* Auto margins spread the tools like space-around, and drop to 0 when they overflow, so the first tool stays in reach */
+  .paperpic-edit-tools > * {
+    margin-inline: auto;
+  }
+
+  /* A fade at each end that hides more tools shows that the row scrolls. Without scroll-driven animations, it just scrolls */
+  @supports (animation-timeline: scroll()) {
+    .paperpic-edit-tools {
+      animation: paperpic-tools-fade linear both;
+      animation-timeline: scroll(self inline);
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--paperpic-tools-fade-start),
+        #000 calc(100% - var(--paperpic-tools-fade-end)),
+        transparent
+      );
+    }
+
+    .paperpic-edit-tools:dir(rtl) {
+      mask-image: linear-gradient(
+        to left,
+        transparent,
+        #000 var(--paperpic-tools-fade-start),
+        #000 calc(100% - var(--paperpic-tools-fade-end)),
+        transparent
+      );
+    }
+  }
+
+  /* A row that does not scroll has no timeline, so the animation does nothing and both ends stay at 0 */
+  @keyframes paperpic-tools-fade {
+    0% {
+      --paperpic-tools-fade-end: 1.5rem;
+    }
+
+    10% {
+      --paperpic-tools-fade-start: 1.5rem;
+    }
+
+    90% {
+      --paperpic-tools-fade-end: 1.5rem;
+    }
+
+    100% {
+      --paperpic-tools-fade-start: 1.5rem;
+    }
+  }
+
+  /* Marks a tool whose setting is in effect, such as Clean up while it is on, under its icon */
+  .paperpic-edit-dot {
+    position: absolute;
+    inset-block-end: 0.125rem;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    inline-size: 0.25rem;
+    block-size: 0.25rem;
+    border-radius: 50%;
+    background: var(--paperpic-color-accent);
+  }
+
+  .paperpic-edit-history,
+  .paperpic-edit-choice {
+    display: flex;
+    grid-area: middle;
+    gap: 0.125rem;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 0;
+  }
+
+  .paperpic-edit-panel {
+    display: grid;
+    grid-area: panel;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .paperpic-edit-message {
+    flex: 1;
+    min-inline-size: 0;
+    padding-inline: 0.5rem;
+  }
+
+  .paperpic-edit-confirmation > .paperpic-edit-message {
+    grid-area: message;
+    text-align: center;
+  }
+
+  .paperpic-edit-corners {
+    display: flex;
+    gap: 0.125rem;
+    align-items: center;
+  }
+
+  .paperpic-edit-corners .paperpic-edit-message {
+    font-size: 0.875em;
+    line-height: 1.25;
+  }
+
+  .paperpic-edit-title {
+    font-weight: 600;
+  }
+
+  /* From this width, each state of the bar fits on one row: Cancel, the content, the middle and Apply or Done */
+  @container (width >= 38rem) {
+    .paperpic-edit-bar {
+      align-self: center;
+      inline-size: min(100% - 1rem, 38rem);
+    }
+
+    .paperpic-edit-controls,
+    .paperpic-edit-tool {
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+    }
+
+    .paperpic-edit-controls {
+      grid-template-areas: 'start tools middle end';
+    }
+
+    .paperpic-edit-tool {
+      grid-template-areas: 'start panel middle end';
+    }
+
+    .paperpic-edit-confirmation {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas: 'message start end';
+    }
+
+    .paperpic-edit-confirmation > .paperpic-edit-message {
+      text-align: start;
+    }
+
+    /* Centers the tools, and starts them at the edge when they overflow. Hidden tools rule out :first-child */
+    .paperpic-edit-tools > * {
+      margin-inline: 0;
+    }
+
+    .paperpic-edit-tools::before,
+    .paperpic-edit-tools::after {
+      margin-inline: auto;
+      content: '';
+    }
+
+    /* The hint, or the field of Watermark, already says which tool is open */
+    .paperpic-edit-title {
+      display: none;
+    }
+  }
+
+  @media (any-pointer: coarse) {
+    .paperpic-edit-controls,
+    .paperpic-edit-tool,
+    .paperpic-edit-confirmation {
+      grid-auto-rows: minmax(2.75rem, auto);
+    }
+
+    /* The tools shrink to the size they have with a mouse before their row scrolls, so a phone shows every one */
+    .paperpic-edit-tools > .paperpic-button {
+      flex: 0 1 2.75rem;
+      min-inline-size: 2.25rem;
+    }
+
+    /* Every tool fits on one row with the larger buttons too */
+    @container (width >= 38rem) {
+      .paperpic-edit-bar {
+        inline-size: min(100% - 1rem, 40rem);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    /* The dot paints with its background, which forced colors would take away */
+    .paperpic-button .paperpic-edit-dot {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+}

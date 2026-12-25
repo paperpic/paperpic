@@ -85,7 +85,7 @@ describe('validateOptions', () => {
       {
         output: { type: 'image/gif' },
       },
-      'output.type must be \'image/jpeg\', \'image/png\', \'image/webp\', got \'image/gif\'',
+      'output.type must be one of \'image/jpeg\', \'image/png\', \'image/webp\', got image/gif',
     ],
     [
       {

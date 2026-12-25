@@ -1,7 +1,7 @@
 import type { Line } from './lines'
 import { describe, expect, it } from 'vitest'
 import { painted, sheetPhoto } from '../../test/photos'
-import { rectangleCorners } from '../homography'
+import { rectangleCorners } from '../geometry'
 import { findEdges } from './edges'
 import { angleBetween, crossing, findLines, meanBetween, positionOn } from './lines'
 import { shrink } from './planes'

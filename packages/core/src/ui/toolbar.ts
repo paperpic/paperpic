@@ -2,6 +2,7 @@ import type { Fit } from '../state/view'
 import type { PaperPicIcons } from './icons'
 import type { PaperPicLabels } from './labels'
 import { attachRovingFocus, createButton, nameButton, setIcon } from './button'
+import { createElement, setDisabled } from './dom'
 import { DEFAULT_ICONS } from './icons'
 
 /** What the toolbar can ask for. It only reaches the viewer through these. */
@@ -28,8 +29,7 @@ type ButtonName = 'download' | 'edit' | 'fitHeight' | 'fitWidth' | 'rotateLeft' 
 
 /** A line across the vertical toolbar, so its orientation is horizontal, which is the default of a separator. */
 function createSeparator(): HTMLElement {
-  const separator = document.createElement('div')
-  separator.className = 'paperpic-toolbar-separator'
+  const separator = createElement('div', 'paperpic-toolbar-separator')
   separator.setAttribute('role', 'separator')
   return separator
 }
@@ -52,8 +52,7 @@ export class Toolbar {
   private readonly fixTabOrder: () => void
 
   constructor(commands: ToolbarCommands, labels: PaperPicLabels, icons: PaperPicIcons = DEFAULT_ICONS) {
-    this.element = document.createElement('div')
-    this.element.className = 'paperpic-toolbar'
+    this.element = createElement('div', 'paperpic-toolbar')
     this.element.setAttribute('role', 'toolbar')
     this.element.setAttribute('aria-orientation', 'vertical')
 
@@ -103,9 +102,8 @@ export class Toolbar {
 
   /** Updates the buttons that follow the view, which a pan or a zoom changes. */
   updateView({ fit, canZoomIn, canZoomOut }: Pick<ToolbarState, 'canZoomIn' | 'canZoomOut' | 'fit'>): void {
-    // aria-disabled instead of disabled, so a button reaching its limit keeps the keyboard focus
-    this.buttons.zoomIn.setAttribute('aria-disabled', String(!canZoomIn))
-    this.buttons.zoomOut.setAttribute('aria-disabled', String(!canZoomOut))
+    setDisabled(this.buttons.zoomIn, !canZoomIn)
+    setDisabled(this.buttons.zoomOut, !canZoomOut)
     this.buttons.fitWidth.setAttribute('aria-pressed', String(fit === 'width'))
     this.buttons.fitHeight.setAttribute('aria-pressed', String(fit === 'height'))
   }
