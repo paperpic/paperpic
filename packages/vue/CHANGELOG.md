@@ -1,5 +1,21 @@
 # @paperpic/vue
 
+## 0.12.1
+
+### Patch Changes
+
+- [#184](https://github.com/paperpic/paperpic/pull/184) [`d70fd29`](https://github.com/paperpic/paperpic/commit/d70fd299739a9bc5a69ce7400990edffa1710e8d) Thanks [@Unlooper](https://github.com/Unlooper)! - Word the errors of a value that is not in a list the same way everywhere, such as `color must be one of 'black', 'white', got red`.
+
+- [#188](https://github.com/paperpic/paperpic/pull/188) [`3d09afb`](https://github.com/paperpic/paperpic/commit/3d09afb92c8c6a9e6316219980974b9dc626552c) Thanks [@Unlooper](https://github.com/Unlooper)! - Nothing changes for users of the package.
+
+- [#189](https://github.com/paperpic/paperpic/pull/189) [`5e9e20a`](https://github.com/paperpic/paperpic/commit/5e9e20a6393edeb4d37f3cd313e7c462efa748a2) Thanks [@Unlooper](https://github.com/Unlooper)! - Nothing changes for users of the package.
+
+- [#186](https://github.com/paperpic/paperpic/pull/186) [`8c8cf4f`](https://github.com/paperpic/paperpic/commit/8c8cf4f4d3ba6bcf80c219966d6868898aebfb70) Thanks [@Unlooper](https://github.com/Unlooper)! - Nothing changes for users of the package.
+
+- [#187](https://github.com/paperpic/paperpic/pull/187) [`656414f`](https://github.com/paperpic/paperpic/commit/656414fa3a1e0055c335f95c96850c977a5d5069) Thanks [@Unlooper](https://github.com/Unlooper)! - Nothing changes for users of the package.
+- Updated dependencies [[`d70fd29`](https://github.com/paperpic/paperpic/commit/d70fd299739a9bc5a69ce7400990edffa1710e8d), [`3d09afb`](https://github.com/paperpic/paperpic/commit/3d09afb92c8c6a9e6316219980974b9dc626552c), [`5e9e20a`](https://github.com/paperpic/paperpic/commit/5e9e20a6393edeb4d37f3cd313e7c462efa748a2), [`8c8cf4f`](https://github.com/paperpic/paperpic/commit/8c8cf4f4d3ba6bcf80c219966d6868898aebfb70), [`656414f`](https://github.com/paperpic/paperpic/commit/656414fa3a1e0055c335f95c96850c977a5d5069)]:
+  - @paperpic/core@0.12.1
+
 ## 0.12.0
 
 ### Minor Changes
