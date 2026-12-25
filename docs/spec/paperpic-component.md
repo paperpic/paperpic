@@ -182,7 +182,7 @@ The code lives in `packages/core/src`. Dependencies point downwards in this tabl
 | `render/`     | Paints a scene on the canvas, with the watermark while editing, and the outline of a selection and the magnifier over it. It decides nothing.                                                                                                                                                  |
 | `pipeline/`   | Turns the operation list into an image: loads the source, runs the steps and the search for the document in the worker, keeps the preview in step with the edits, and exports or downloads the result. It draws the watermark laid out by `processing/`. Preview and export use the same code. |
 | `state/`      | The view, with its zoom, pan and rotation, which `view-controller.ts` keeps for the image on display, and the Undo and Redo history.                                                                                                                                                           |
-| `test/`       | Tests of the whole component in `paperpic/`, and helpers that only tests import, such as an open viewer in a stubbed browser, a stubbed canvas, sample images and photos of documents, and a `ToolHost` that does nothing. The source never imports them.                                      |
+| `test/`       | Tests of the whole component in `integration/`, and helpers that only tests import, such as an open viewer in a stubbed browser, a stubbed canvas, sample images and photos of documents, and a `ToolHost` that does nothing. The source never imports them.                                   |
 | `processing/` | Pure functions on pixel arrays, such as homography, warp, threshold, flip, brightness and contrast, the search for the document in `detection/`, and the geometry that every layer shares, such as `Quad` and `geometry.ts`. Tested without a browser.                                         |
 
 ### Tools
@@ -238,7 +238,7 @@ The target is WCAG 2.2 AA, including `prefers-reduced-motion` and `forced-colors
 - The field of Watermark is a native text input that `watermarkText` names. While it has the focus, the keys of the viewer give way to it, so `+`, `0`, the arrow keys and `Ctrl+Z` edit the text, but `Enter` still confirms the tool and `Esc` cancels it (D79).
 - A failed preview and a failed Apply show different messages, `previewError` and `applyError`, so the user knows whether anything was applied.
 - On the surface, the accent has a contrast of 3.65:1 in light mode and 7.56:1 in dark mode, above the 3:1 that controls and focus outlines need. It is never the color of text, which needs 4.5:1. The text has 15:1 in both modes.
-- `packages/core/src/test/paperpic/accessibility.test.ts` runs axe on each state of the interface. It skips contrast, which needs a real browser, so a change to a color token needs these figures checked again.
+- `packages/core/src/test/integration/accessibility.test.ts` runs axe on each state of the interface. It skips contrast, which needs a real browser, so a change to a color token needs these figures checked again.
 
 | Key                                       | Action                                                                                                 |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------ |
