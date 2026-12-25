@@ -1,7 +1,10 @@
 import type { Mock } from 'vitest'
+import type { CanvasMocks } from '../test/canvas'
 import type { ToolHost } from './types'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { rectangleCorners } from '../processing/geometry'
+import { recordingContext } from '../test/canvas'
+import { pointer } from '../test/events'
 import { toolHost } from '../test/tool-host'
 import { DEFAULT_LABELS } from '../ui/labels'
 import { constrainToRectangle } from './constraints'
@@ -100,7 +103,6 @@ describe('cornerEditor', () => {
     const sliding = () => handles().map(handle => handle.classList.contains('paperpic-handle-sliding'))
 
     beforeEach(() => {
-      HTMLElement.prototype.setPointerCapture = vi.fn()
       preferMotion(false)
     })
 
@@ -134,7 +136,7 @@ describe('cornerEditor', () => {
     it.each([
       [
         'a pressed handle',
-        () => handles()[1]!.dispatchEvent(Object.assign(new MouseEvent('pointerdown', { bubbles: true }), { pointerId: 1, pointerType: 'touch' })),
+        () => handles()[1]!.dispatchEvent(pointer('pointerdown', 0, 0, { pointerType: 'touch' })),
       ],
       [
         'a selected corner',
@@ -154,19 +156,11 @@ describe('cornerEditor', () => {
 
     describe('with motion', () => {
       let now: number
-      const moveTo = vi.fn()
-      const context = {
-        beginPath: vi.fn(),
-        moveTo,
-        lineTo: vi.fn(),
-        closePath: vi.fn(),
-        fill: vi.fn(),
-        stroke: vi.fn(),
-      } as unknown as CanvasRenderingContext2D
+      let context: CanvasMocks
 
       beforeEach(() => {
         now = 1000
-        moveTo.mockClear()
+        context = recordingContext()
         vi.spyOn(performance, 'now').mockImplementation(() => now)
         preferMotion(true)
       })
@@ -183,7 +177,7 @@ describe('cornerEditor', () => {
         vi.mocked(host.requestPaint).mockClear()
         corners.drawOverlay(context)
         expect(Number.parseFloat(handles()[0]!.style.left)).toBeCloseTo(93.75)
-        expect(moveTo.mock.calls[1]![0]).toBeCloseTo(93.75)
+        expect(context.moveTo.mock.calls[1]![0]).toBeCloseTo(93.75)
         expect(host.requestPaint).toHaveBeenCalledOnce()
 
         now += 125
@@ -282,16 +276,7 @@ describe('cornerEditor', () => {
     expect(host.reveal).toHaveBeenCalledWith(corners.points[1])
   })
 
-  const pointer = (type: string, clientX: number, clientY: number, pointerType = 'mouse') => Object.assign(new MouseEvent(type, { bubbles: true, clientX, clientY }), {
-    pointerId: 1,
-    pointerType,
-  })
-
   describe('dragging', () => {
-    beforeEach(() => {
-      HTMLElement.prototype.setPointerCapture = vi.fn()
-    })
-
     it('moves the corner without jumping to the pointer, and hides the drag from the viewer', () => {
       const corners = editor()
       const onDown = vi.fn()
@@ -313,17 +298,8 @@ describe('cornerEditor', () => {
       expect(corners.points[2]).toEqual({ x: 320, y: 320 })
     })
 
-    const overlay = () => Object.assign({} as CanvasRenderingContext2D, {
-      beginPath: vi.fn(),
-      moveTo: vi.fn(),
-      lineTo: vi.fn(),
-      closePath: vi.fn(),
-      fill: vi.fn(),
-      stroke: vi.fn(),
-    })
-
     it('shows the magnifier only with touch', () => {
-      const context = overlay()
+      const context = recordingContext()
       const corners = editor()
       const handle = handles()[2]!
 
@@ -334,20 +310,20 @@ describe('cornerEditor', () => {
       expect(handles().map(({ hidden }) => hidden)).toEqual([false, false, false, false])
       handle.dispatchEvent(pointer('pointerup', 180, 190))
 
-      handle.dispatchEvent(pointer('pointerdown', 180, 190, 'touch'))
+      handle.dispatchEvent(pointer('pointerdown', 180, 190, { pointerType: 'touch' }))
       corners.drawOverlay(context)
       expect(host.paintMagnifier).toHaveBeenCalledOnce()
       expect(handles().map(({ hidden }) => hidden)).toEqual([true, true, false, true])
       expect(host.paintMagnifier.mock.calls[0]![1].point).toEqual(corners.points[2])
 
-      handle.dispatchEvent(pointer('pointerup', 180, 190, 'touch'))
+      handle.dispatchEvent(pointer('pointerup', 180, 190, { pointerType: 'touch' }))
       corners.drawOverlay(context)
       expect(host.paintMagnifier).toHaveBeenCalledOnce()
       expect(handles().map(({ hidden }) => hidden)).toEqual([false, false, false, false])
     })
 
     it('shows the magnifier as a mouse drags, when the editor asks for it', () => {
-      const context = overlay()
+      const context = recordingContext()
       const corners = new CornerEditor(host, rectangleCorners(100, 100, 300, 300), constrainToRectangle, { magnifyMouse: true })
       const handle = handles()[2]!
 
@@ -376,10 +352,6 @@ describe('cornerEditor', () => {
     const hint = 'Bottom right corner: tap where it goes'
     // A pointer clicks with the number of clicks, and the keyboard with 0, like `click()`
     const pointerClick = (handle: Element) => handle.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }))
-
-    beforeEach(() => {
-      HTMLElement.prototype.setPointerCapture = vi.fn()
-    })
 
     it('selects a pressed corner, and says what comes next', () => {
       editor()
@@ -436,9 +408,9 @@ describe('cornerEditor', () => {
     it('takes a short movement for a tap, which selects without moving the corner', () => {
       const corners = editor()
       const handle = handles()[2]!
-      handle.dispatchEvent(pointer('pointerdown', 160, 170, 'touch'))
-      handle.dispatchEvent(pointer('pointermove', 163, 172, 'touch'))
-      handle.dispatchEvent(pointer('pointerup', 163, 172, 'touch'))
+      handle.dispatchEvent(pointer('pointerdown', 160, 170, { pointerType: 'touch' }))
+      handle.dispatchEvent(pointer('pointermove', 163, 172, { pointerType: 'touch' }))
+      handle.dispatchEvent(pointer('pointerup', 163, 172, { pointerType: 'touch' }))
       pointerClick(handle)
 
       expect(corners.points[2]).toEqual({ x: 300, y: 300 })

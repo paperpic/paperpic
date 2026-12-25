@@ -1,0 +1,129 @@
+@layer paperpic {
+  /*
+   * Global button resets often sit outside any layer, so they override these rules for background, border and color.
+   * The toolbar carries those, and the states of a button use box-shadow, which resets leave alone.
+   */
+  .paperpic-button {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--paperpic-radius);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: box-shadow var(--paperpic-transition-duration) ease;
+  }
+
+  .paperpic-button[hidden] {
+    display: none;
+  }
+
+  /* Only a pointer that hovers lights a button, so a tap on a phone leaves nothing lit. A press lights any button */
+  @media (hover: hover) {
+    .paperpic-button:hover {
+      box-shadow: inset 0 0 0 3rem color-mix(in srgb, var(--paperpic-color-accent) 15%, transparent);
+    }
+  }
+
+  .paperpic-button:active {
+    box-shadow: inset 0 0 0 3rem color-mix(in srgb, var(--paperpic-color-accent) 15%, transparent);
+  }
+
+  .paperpic-button:focus-visible {
+    outline: 2px solid var(--paperpic-color-accent);
+    outline-offset: -2px;
+  }
+
+  /* The fit in effect, or the choice of Adjust that the ruler changes */
+  .paperpic-button[aria-pressed='true'] {
+    box-shadow:
+      inset 0 0 0 2px var(--paperpic-color-accent),
+      inset 0 0 0 3rem color-mix(in srgb, var(--paperpic-color-accent) 15%, transparent);
+  }
+
+  .paperpic-button[aria-disabled='true'] {
+    box-shadow: none;
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .paperpic-button-primary,
+  .paperpic-button-text {
+    display: inline-flex;
+    gap: 0.25rem;
+    align-items: center;
+    justify-content: center;
+    inline-size: auto;
+    font: inherit;
+    white-space: nowrap;
+  }
+
+  /* The space at the sides, which a global reset of padding cannot remove. With the gap, it adds up to 0.75rem */
+  .paperpic-button-primary::before,
+  .paperpic-button-primary::after,
+  .paperpic-button-text::before,
+  .paperpic-button-text::after {
+    content: '';
+    flex: none;
+    inline-size: 0.5rem;
+  }
+
+  .paperpic-button-primary {
+    font-weight: 600;
+    box-shadow: inset 0 0 0 2px var(--paperpic-color-accent);
+  }
+
+  .paperpic-button-primary[aria-disabled='true'] {
+    box-shadow: inset 0 0 0 1px currentcolor;
+  }
+
+  .paperpic-button-text {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentcolor 40%, transparent);
+  }
+
+  .paperpic-button-danger {
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px currentcolor;
+  }
+
+  /* The icons draw on a grid of 24, so at 1.5rem each line of 2 falls on whole pixels */
+  .paperpic-icon {
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  /* Any touch screen, even on a laptop whose main pointer is a mouse or a trackpad */
+  @media (any-pointer: coarse) {
+    .paperpic-button {
+      min-inline-size: 2.75rem;
+      block-size: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .paperpic-button {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    /* Forced colors remove box-shadow, so the pressed state needs an outline */
+    .paperpic-button[aria-pressed='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    .paperpic-button-primary,
+    .paperpic-button-text {
+      outline: 1px solid ButtonText;
+      outline-offset: -1px;
+    }
+  }
+}

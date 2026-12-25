@@ -1,0 +1,138 @@
+@layer paperpic {
+  .paperpic-handle {
+    position: absolute;
+    box-sizing: border-box;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: move;
+    translate: -50% -50%;
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  .paperpic-handle[hidden] {
+    display: none;
+  }
+
+  /* On its way to the document, so a press goes to the image */
+  .paperpic-handle-sliding {
+    pointer-events: none;
+  }
+
+  /* The area of Redact, which moves as a whole. The canvas paints it, so the element only takes the pointer and the focus */
+  .paperpic-area {
+    position: absolute;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: move;
+    translate: -50% -50%;
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  .paperpic-viewport-drawable .paperpic-area {
+    cursor: crosshair;
+  }
+
+  .paperpic-area[hidden] {
+    display: none;
+  }
+
+  .paperpic-area:focus-visible {
+    outline: 2px solid var(--paperpic-color-accent);
+    outline-offset: 2px;
+  }
+
+  .paperpic-handle[data-paperpic-control='redactTurn'] {
+    cursor: grab;
+  }
+
+  .paperpic-handle::before {
+    content: '';
+    display: block;
+    box-sizing: border-box;
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin: auto;
+    border: 2px solid var(--paperpic-color-accent);
+    border-radius: 50%;
+    background: var(--paperpic-color-line);
+    box-shadow: 0 0 0 1px var(--paperpic-color-line-shadow);
+  }
+
+  .paperpic-handle:focus-visible {
+    outline: 2px solid var(--paperpic-color-accent);
+    outline-offset: -2px;
+    border-radius: 50%;
+  }
+
+  /*
+   * The sides of Crop: a bar along the side, which a finger finds anywhere near its middle. They lie under the corners,
+   * which win where they meet on a small selection
+   */
+  .paperpic-handle:is([data-paperpic-control='sideTop'], [data-paperpic-control='sideBottom']) {
+    z-index: -1;
+    inline-size: 3rem;
+    cursor: ns-resize;
+  }
+
+  .paperpic-handle:is([data-paperpic-control='sideLeft'], [data-paperpic-control='sideRight']) {
+    z-index: -1;
+    block-size: 3rem;
+    cursor: ew-resize;
+  }
+
+  .paperpic-handle:is([data-paperpic-control='sideTop'], [data-paperpic-control='sideBottom'])::before {
+    inline-size: 1.5rem;
+    block-size: 0.625rem;
+    border-radius: 0.3125rem;
+  }
+
+  .paperpic-handle:is([data-paperpic-control='sideLeft'], [data-paperpic-control='sideRight'])::before {
+    inline-size: 0.625rem;
+    block-size: 1.5rem;
+    border-radius: 0.3125rem;
+  }
+
+  .paperpic-handle[data-paperpic-control^='side']:focus-visible {
+    border-radius: 1rem;
+  }
+
+  /* The handle that the next tap on the image moves */
+  .paperpic-handle[aria-pressed='true']::before {
+    border-color: var(--paperpic-color-line);
+    background: var(--paperpic-color-accent);
+    box-shadow:
+      0 0 0 1px var(--paperpic-color-line-shadow),
+      0 0 0 4px color-mix(in srgb, var(--paperpic-color-accent) 50%, transparent);
+  }
+
+  @media (any-pointer: coarse) {
+    .paperpic-handle {
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+    }
+
+    .paperpic-handle:is([data-paperpic-control='sideTop'], [data-paperpic-control='sideBottom']) {
+      inline-size: 4rem;
+    }
+
+    .paperpic-handle:is([data-paperpic-control='sideLeft'], [data-paperpic-control='sideRight']) {
+      block-size: 4rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    /* Forced colors would paint the selected corner like the others */
+    .paperpic-handle[aria-pressed='true']::before {
+      border-color: Canvas;
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+}

@@ -1,0 +1,34 @@
+@layer paperpic {
+  .paperpic-toolbar {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    overflow-y: auto;
+    max-block-size: calc(100% - 1rem);
+    padding: 0.25rem;
+    border: 1px solid color-mix(in srgb, var(--paperpic-color-text) 20%, transparent);
+    border-radius: var(--paperpic-radius);
+    background: var(--paperpic-color-surface);
+    color: var(--paperpic-color-text);
+    scrollbar-width: none;
+  }
+
+  .paperpic-toolbar[hidden] {
+    display: none;
+  }
+
+  /* Between the buttons that change the view and Edit or download, which act on the image */
+  .paperpic-toolbar-separator {
+    flex: none;
+    block-size: 1px;
+    margin: 0.125rem 0.25rem;
+    background: color-mix(in srgb, var(--paperpic-color-text) 20%, transparent);
+  }
+
+  .paperpic-toolbar-separator[hidden] {
+    display: none;
+  }
+}

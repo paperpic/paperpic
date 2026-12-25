@@ -2,6 +2,7 @@ import type { Operation } from './operations'
 import type { Preview } from './preview'
 import type { PreviewEdits } from './preview-controller'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { runFrames, stubFrames } from '../test/browser'
 import { renderPreview } from './preview'
 import { PreviewController } from './preview-controller'
 
@@ -33,14 +34,11 @@ const settle = () => new Promise(resolve => setTimeout(resolve))
 
 describe('preview controller', () => {
   let edits: PreviewEdits
-  let frames: FrameRequestCallback[]
 
   beforeEach(() => {
     edits = { done: [], draft: null, withoutThreshold: false }
-    frames = []
     render.mockReset()
-    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => frames.push(callback))
-    vi.stubGlobal('cancelAnimationFrame', () => frames.splice(0))
+    stubFrames()
   })
 
   afterEach(() => {
@@ -101,7 +99,7 @@ describe('preview controller', () => {
     await settle()
     edits.done = [DIM]
     expect(controller.update()).toBe(true)
-    frames.forEach(frame => frame(0))
+    runFrames()
     expect(render).toHaveBeenCalledOnce()
     expect(preview.tint).toHaveBeenLastCalledWith(expect.objectContaining({ brightness: -0.4 }))
     expect(host.repaint).toHaveBeenCalledOnce()
