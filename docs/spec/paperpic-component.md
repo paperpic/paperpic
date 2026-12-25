@@ -171,18 +171,18 @@ pic.destroy()
 
 The code lives in `packages/core/src`. Dependencies point downwards in this table, and `processing/` knows nothing about the others. The one exception is a type in each direction between `ui/` and `tools/`: the edit bar shows the `Tool` behind each button, and the tools speak to the user with `PaperPicLabels`.
 
-| Layer         | Responsibility                                                                                                                                                                                                                                        |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `paperpic.ts` | Public class, with its state and its events. Connects the other layers.                                                                                                                                                                               |
-| `options.ts`  | The options of the class: their types, defaults and ranges, and how a change merges with the options in use.                                                                                                                                          |
-| `ui/`         | Optional toolbar and edit bar, which only call commands and read state, and the texts and icons of the interface.                                                                                                                                     |
-| `tools/`      | One file per tool, with its button and what it does. Crop, Straighten and Redact share the corner handles of `corners.ts`.                                                                                                                            |
-| `input/`      | Turns Pointer Events into drag, pinch and wheel gestures, and routes them to the active tool or the view.                                                                                                                                             |
-| `render/`     | Paints a scene on the canvas, with the watermark while editing, and the magnifier over it. It decides nothing.                                                                                                                                        |
-| `pipeline/`   | Turns the operation list into an image: loads the source, runs the steps and the search for the document in the worker, and exports or downloads the result. It draws the watermark laid out by `processing/`. Preview and export use the same code.  |
-| `state/`      | The view, with its zoom, pan and rotation, and the Undo and Redo history.                                                                                                                                                                             |
-| `test/`       | Helpers that only tests import, such as a stubbed canvas, sample images and photos of documents, and a `ToolHost` that does nothing. The source never imports them.                                                                                   |
-| `processing/` | Pure functions on pixel arrays, such as homography, warp, threshold, flip, brightness and contrast, the search for the document in `detection/`, and the geometry types that every layer shares, such as `Size` and `Quad`. Tested without a browser. |
+| Layer         | Responsibility                                                                                                                                                                                                                                         |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `paperpic.ts` | Public class, with its state and its events. Connects the other layers.                                                                                                                                                                                |
+| `options.ts`  | The options of the class: their types, defaults and ranges, and how a change merges with the options in use.                                                                                                                                           |
+| `ui/`         | Optional toolbar and edit bar, which only call commands and read state, and the texts and icons of the interface.                                                                                                                                      |
+| `tools/`      | One file per tool, with its button and what it does. Crop, Straighten and Redact share the corner handles of `corners.ts`.                                                                                                                             |
+| `input/`      | Turns Pointer Events into drag, pinch and wheel gestures, and routes them to the active tool or the view.                                                                                                                                              |
+| `render/`     | Paints a scene on the canvas, with the watermark while editing, and the magnifier over it. It decides nothing.                                                                                                                                         |
+| `pipeline/`   | Turns the operation list into an image: loads the source, runs the steps and the search for the document in the worker, and exports or downloads the result. It draws the watermark laid out by `processing/`. Preview and export use the same code.   |
+| `state/`      | The view, with its zoom, pan and rotation, and the Undo and Redo history.                                                                                                                                                                              |
+| `test/`       | Helpers that only tests import, such as a stubbed canvas, sample images and photos of documents, and a `ToolHost` that does nothing. The source never imports them.                                                                                    |
+| `processing/` | Pure functions on pixel arrays, such as homography, warp, threshold, flip, brightness and contrast, the search for the document in `detection/`, and the geometry that every layer shares, such as `Quad` and `geometry.ts`. Tested without a browser. |
 
 ### Tools
 
@@ -265,7 +265,7 @@ The target is WCAG 2.2 AA, including `prefers-reduced-motion` and `forced-colors
 5. **Other frameworks.** React is done, and so is the module for Nuxt (D74). Angular, if feasible.
 6. **Automatic detection.** Done in Straighten (D72), with its [results](detection-results.md). A better rate needs new photos.
 7. **More cleanup.** Done: the gray finish with the chooser of modes (D64), paper sizes (D66, D71) and redaction (D68, D70). The finish without shadows (D65) and the free angle (D67) were dropped.
-8. **Watermark.** Next: the tool, the option and the method of D77 to D79.
+8. **Watermark.** Done: the tool, the option and the method (D77 to D79).
 
 ## Open decisions
 

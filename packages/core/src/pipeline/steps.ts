@@ -4,13 +4,13 @@ import type { NormalizedRect, PixelBuffer, Quad } from '../processing/types'
 import { adjustPixels } from '../processing/adjust'
 import { cropPixels } from '../processing/crop'
 import { flipPixels } from '../processing/flip'
+import { scaleQuad } from '../processing/geometry'
 import { grayPixels } from '../processing/grayscale'
-import { estimateOutputSize, scaleQuad } from '../processing/homography'
+import { estimateOutputSize } from '../processing/homography'
 import { redactPixels } from '../processing/redact'
-import { rotatePixels } from '../processing/rotate'
+import { normalizeRotation, rotatePixels } from '../processing/rotate'
 import { adaptiveThreshold } from '../processing/threshold'
 import { warpPerspective } from '../processing/warp'
-import { normalizeRotation } from '../state/view'
 
 /**
  * Changes the tones of an image that keeps its own: the brightness and contrast, each from -1 to 1, where 0 leaves the

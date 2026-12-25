@@ -1,5 +1,6 @@
 import type { Point, Quad, Size } from '../types'
 import type { Edges } from './edges'
+import { clamp, mapQuad } from '../geometry'
 
 /** How well a side of a shape lies on the edges of an image. */
 export interface SideFit {
@@ -154,11 +155,13 @@ function worth(sides: readonly SideFit[]): number {
 /** Moves the corners of a shape, one at a time and less each time, to where its sides lie better on the edges. */
 export function settle(quad: Quad, edges: Edges): Quad {
   const inside = (x: number, y: number): Point => ({
-    x: Math.min(edges.width - 1, Math.max(0, x)),
-    y: Math.min(edges.height - 1, Math.max(0, y)),
+    x: clamp(x, 0, edges.width - 1),
+    y: clamp(y, 0, edges.height - 1),
   })
-  const corners = quad.map(({ x, y }) => inside(x, y))
-  let sides = fitSides(corners as unknown as Quad, edges)
+  const corners: [Point, Point, Point, Point] = [
+    ...mapQuad(quad, ({ x, y }) => inside(x, y)),
+  ]
+  let sides = fitSides(corners, edges)
   let best = worth(sides)
 
   for (const step of STEPS) {
@@ -170,7 +173,6 @@ export function settle(quad: Quad, edges: Edges): Quad {
         const next = (index + 1) % 4
         for (const [x, y] of DIRECTIONS) {
           const corner = inside(corners[index]!.x + x * step, corners[index]!.y + y * step)
-          // Only the two sides that meet at the corner change
           const tried = sides.slice()
           tried[previous] = fitSide(corners[previous]!, corner, edges)
           tried[index] = fitSide(corner, corners[next]!, edges)
@@ -185,5 +187,5 @@ export function settle(quad: Quad, edges: Edges): Quad {
       }
     }
   }
-  return corners as unknown as Quad
+  return corners
 }

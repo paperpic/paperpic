@@ -1,7 +1,7 @@
 import type { PixelBuffer, Quad } from '../types'
 import { describe, expect, it } from 'vitest'
 import { painted, shaded, sheetPhoto } from '../../test/photos'
-import { rectangleCorners } from '../homography'
+import { rectangleCorners } from '../geometry'
 import { findEdges } from './edges'
 import { countBorders, measureFeatures } from './features'
 import { closing, mapChannels, shrink } from './planes'

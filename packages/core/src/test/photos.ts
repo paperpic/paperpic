@@ -1,5 +1,6 @@
 import type { PixelBuffer, Quad, Size } from '../processing/types'
-import { projectPoint, rectangleCorners, solveHomography } from '../processing/homography'
+import { rectangleCorners } from '../processing/geometry'
+import { projectPoint, solveHomography } from '../processing/homography'
 
 type Color = readonly [number, number, number]
 

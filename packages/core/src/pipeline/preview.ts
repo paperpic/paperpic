@@ -69,7 +69,6 @@ export async function renderPreview(
       ? await runner.run(pixels, plan.steps)
       : pixels
     if (tone?.type === 'adjust') {
-      // The shaped pixels stay, so a ruler only runs the table of tones on them
       canvas = show(adjustTones(shaped, tone))
       tint = (next) => {
         if (next.type === 'adjust') {

@@ -6,7 +6,7 @@ import type { ViewPoint } from '../state/view'
 import type { PaperPicLabels } from '../ui/labels'
 import type { ToolHost, ToolSession } from './types'
 import { TAP_MOVEMENT } from '../input/gestures'
-import { rectangleCorners } from '../processing/homography'
+import { clamp, distance, mapQuad, midpoint, rectangleCorners, turnAfter } from '../processing/geometry'
 import { overlayColors } from '../render/colors'
 import { placeMagnifier } from './magnifier'
 
@@ -40,10 +40,6 @@ const CORNER_LABELS = [
 /** Numbers the description of the handles, so each viewer of a page has its own id. */
 let descriptions = 0
 
-export function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value))
-}
-
 /** Where the corners start: inside the image, a little in from its edges. Nothing covers them, because the toolbar hides while editing. */
 export function initialCorners(frame: Size): Quad {
   const left = frame.width * INITIAL_INSET
@@ -59,10 +55,10 @@ function allowsMotion(): boolean {
 /** The corners on their way from one place to another, where `progress` goes from 0 to 1. They slow down as they arrive. */
 function cornersBetween(from: Quad, to: Quad, progress: number): Quad {
   const eased = 1 - (1 - progress) ** 3
-  return from.map(({ x, y }, index) => ({
+  return mapQuad(from, ({ x, y }, index) => ({
     x: x + (to[index]!.x - x) * eased,
     y: y + (to[index]!.y - y) * eased,
-  })) as unknown as Quad
+  }))
 }
 
 /** Keeps the corners a rectangle inside the frame, which never turns inside out. */
@@ -110,11 +106,7 @@ export function rectangleBetween(from: Point, to: Point, { width, height }: Size
 }
 
 function isConvex(corners: Quad, minTurn: number): boolean {
-  return corners.every((corner, index) => {
-    const next = corners[(index + 1) % 4]!
-    const last = corners[(index + 2) % 4]!
-    return (next.x - corner.x) * (last.y - next.y) - (next.y - corner.y) * (last.x - next.x) >= minTurn
-  })
+  return corners.every((_, index) => turnAfter(corners, index) >= minTurn)
 }
 
 /**
@@ -132,9 +124,9 @@ export const constrainToConvex: ConstrainCorner = (corners, index, point, frame)
     { x: previous.x, y },
   ]
   for (const candidate of candidates) {
-    const moved = corners.map((corner, position) => position === index
+    const moved = mapQuad(corners, (corner, position) => position === index
       ? candidate
-      : corner) as unknown as Quad
+      : corner)
     if (isConvex(moved, minSide * minSide)) {
       return moved
     }
@@ -154,9 +146,9 @@ export interface Box {
 export function boxOf(corners: Quad): Box {
   const [topLeft, topRight, bottomRight, bottomLeft] = corners
   return {
-    center: { x: (topLeft.x + bottomRight.x) / 2, y: (topLeft.y + bottomRight.y) / 2 },
-    width: Math.hypot(topRight.x - topLeft.x, topRight.y - topLeft.y),
-    height: Math.hypot(bottomLeft.x - topLeft.x, bottomLeft.y - topLeft.y),
+    center: midpoint(topLeft, bottomRight),
+    width: distance(topLeft, topRight),
+    height: distance(topLeft, bottomLeft),
     angle: Math.atan2(topRight.y - topLeft.y, topRight.x - topLeft.x),
   }
 }
@@ -648,7 +640,7 @@ export class CornerEditor {
         return
       }
       const point = localPoint(event)
-      travelled += Math.hypot(point.x - last.x, point.y - last.y)
+      travelled += distance(last, point)
       last = point
       this.move(index, this.host.viewportToFrame({ x: point.x - grab.x, y: point.y - grab.y }))
       if (event.pointerType !== 'mouse' || (this.mouseMagnifies && travelled >= TAP_MOVEMENT)) {

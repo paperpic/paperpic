@@ -3,8 +3,8 @@ import type { Quad, Size } from '../processing/types'
 import type { ViewPoint } from '../state/view'
 import type { DrawSelection, Grip } from './corners'
 import type { Tool } from './types'
-import { rectangleCorners, scaleQuad } from '../processing/homography'
-import { boxCorners, boxOf, clamp, constrainToTurnedRectangle, CornerEditor, cornerSession, outlineSelection, tracePath } from './corners'
+import { clamp, midpoint, rectangleCorners, scaleQuad } from '../processing/geometry'
+import { boxCorners, boxOf, constrainToTurnedRectangle, CornerEditor, cornerSession, outlineSelection, tracePath } from './corners'
 
 /** How much of what an area covers still shows while the user places it, so it can go over the right words. */
 const DRAFT_OPACITY = 0.6
@@ -24,7 +24,7 @@ function initialArea({ width, height }: Size): Quad {
  * zoom. Both are points of the viewport.
  */
 function turnHandle([topLeft, topRight, , bottomLeft]: readonly ViewPoint[]): { handle: ViewPoint, middle: ViewPoint } {
-  const middle = { x: (topLeft!.x + topRight!.x) / 2, y: (topLeft!.y + topRight!.y) / 2 }
+  const middle = midpoint(topLeft!, topRight!)
   const up = { x: topLeft!.x - bottomLeft!.x, y: topLeft!.y - bottomLeft!.y }
   const length = Math.hypot(up.x, up.y) || 1
   return {

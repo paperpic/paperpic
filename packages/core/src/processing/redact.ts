@@ -1,4 +1,5 @@
 import type { PixelBuffer, Point } from './types'
+import { signedArea } from './geometry'
 
 /**
  * The color that covers an area in Redact.
@@ -6,6 +7,9 @@ import type { PixelBuffer, Point } from './types'
  * @see https://paperpic.dev/reference/types#redactcolor
  */
 export type RedactColor = 'black' | 'white'
+
+/** Every color of Redact, in the order its panel offers them. */
+export const REDACT_COLORS: readonly RedactColor[] = ['black', 'white']
 
 /** An area to cover: a convex shape, with its corners as fractions of the image, in order around it. */
 export interface RedactArea {
@@ -21,19 +25,11 @@ const FILL: Record<RedactColor, number> = {
 
 /** How far a coordinate can stray from a pixel edge and still count as on it, so a rounding error covers no extra row. */
 const EPSILON = 1e-6
+/** A shape with less area than this is what rounding leaves of an empty one. */
+const MIN_AREA = EPSILON * EPSILON / 2
 
 function cross(origin: Point, a: Point, b: Point): number {
   return (a.x - origin.x) * (b.y - origin.y) - (a.y - origin.y) * (b.x - origin.x)
-}
-
-/** Twice the area of a shape, positive when its corners go clockwise on screen, where y grows downwards. */
-function signedArea(points: readonly Point[]): number {
-  let total = 0
-  points.forEach((point, index) => {
-    const next = points[(index + 1) % points.length]!
-    total += point.x * next.y - next.x * point.y
-  })
-  return total
 }
 
 /**
@@ -67,7 +63,7 @@ export function clipPolygon(subject: readonly Point[], clip: readonly Point[]): 
       }
     })
   }
-  return Math.abs(signedArea(output)) > EPSILON * EPSILON
+  return Math.abs(signedArea(output)) > MIN_AREA
     ? output
     : []
 }

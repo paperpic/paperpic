@@ -115,7 +115,7 @@ describe('paperPic', () => {
       {
         output: { type: 'image/jpg' },
       },
-      'output.type must be \'image/jpeg\', \'image/png\', \'image/webp\', got \'image/jpg\'',
+      'output.type must be one of \'image/jpeg\', \'image/png\', \'image/webp\', got image/jpg',
     ],
   ])('explains an option out of its range: %o', (options, message) => {
     expect(() => new PaperPic(container, options)).toThrow(RangeError)

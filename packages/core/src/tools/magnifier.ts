@@ -1,6 +1,7 @@
 import type { Point, Size } from '../processing/types'
 import type { Magnifier } from '../render/magnifier'
 import type { ViewPoint } from '../state/view'
+import { clamp } from '../processing/geometry'
 
 const MAGNIFIER_RADIUS = 56
 /** Keeps the magnifier clear of a finger, which covers more than the point it touches. */
@@ -28,11 +29,10 @@ export function placeMagnifier(point: Point, finger: ViewPoint, viewport: Size):
       ? -distance
       : distance
   }
-  const limit = Math.max(MAGNIFIER_RADIUS, viewport.width - MAGNIFIER_RADIUS)
   return {
     point,
     center: {
-      x: Math.min(limit, Math.max(MAGNIFIER_RADIUS, x)),
+      x: clamp(x, MAGNIFIER_RADIUS, Math.max(MAGNIFIER_RADIUS, viewport.width - MAGNIFIER_RADIUS)),
       y,
     },
     radius: MAGNIFIER_RADIUS,

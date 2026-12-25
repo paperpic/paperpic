@@ -23,7 +23,6 @@ export function stubCanvas(read = (width: number, height: number) => new Uint8Cl
     })),
     putImageData: vi.fn(),
   }
-  // What a watermark needs besides its text
   Object.assign(context, {
     font: '',
     save: vi.fn(),

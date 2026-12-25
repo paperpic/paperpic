@@ -1,7 +1,7 @@
 import type { Quad } from '../types'
 import { describe, expect, it } from 'vitest'
 import { sheetPhoto } from '../../test/photos'
-import { rectangleCorners } from '../homography'
+import { rectangleCorners } from '../geometry'
 import { findEdges } from './edges'
 import { borderUnder, fitQuad, inwardFrom, settle } from './fit'
 import { shrink } from './planes'

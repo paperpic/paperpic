@@ -1,24 +1,7 @@
+import type { Rotation } from '../processing/rotate'
 import type { Size } from '../processing/types'
-
-/**
- * How far the image is turned, in degrees clockwise.
- *
- * @see https://paperpic.dev/reference/state
- */
-export type Rotation = 0 | 90 | 180 | 270
-
-/**
- * Rounds an angle in degrees to the nearest multiple of 90 and wraps it into [0, 360).
- *
- * @throws {RangeError} If `degrees` is not a finite number.
- */
-export function normalizeRotation(degrees: number): Rotation {
-  if (!Number.isFinite(degrees)) {
-    throw new RangeError(`Rotation must be a finite number, got ${degrees}`)
-  }
-  const quarterTurns = Math.round(degrees / 90)
-  return ((((quarterTurns * 90) % 360) + 360) % 360) as Rotation
-}
+import { clamp } from '../processing/geometry'
+import { normalizeRotation } from '../processing/rotate'
 
 /**
  * A position in CSS pixels, relative to the top left corner of the viewer.
@@ -122,8 +105,8 @@ export function clampPan(view: View, image: Size, viewport: Size, sideMargin = 0
   const limitY = Math.max(0, (height * view.zoom - viewport.height) / 2)
   return {
     ...view,
-    panX: Math.min(limitX, Math.max(-limitX, view.panX)),
-    panY: Math.min(limitY, Math.max(-limitY, view.panY)),
+    panX: clamp(view.panX, -limitX, limitX),
+    panY: clamp(view.panY, -limitY, limitY),
   }
 }
 
@@ -149,7 +132,7 @@ export function fitView(view: View, fit: Fit, image: Size, viewport: Size): View
  */
 export function zoomTo(view: View, zoom: number, point: ViewPoint, image: Size, viewport: Size, sideMargin = 0): View {
   const { min, max } = zoomLimits(image, viewport, view.rotation)
-  const next = Math.min(max, Math.max(min, zoom))
+  const next = clamp(zoom, min, max)
   const scale = next / view.zoom
   const fromCenterX = point.x - viewport.width / 2
   const fromCenterY = point.y - viewport.height / 2

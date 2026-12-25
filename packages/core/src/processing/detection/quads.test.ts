@@ -1,11 +1,11 @@
 import type { Quad } from '../types'
 import { describe, expect, it } from 'vitest'
 import { sheetPhoto } from '../../test/photos'
-import { rectangleCorners } from '../homography'
+import { rectangleCorners, signedArea } from '../geometry'
 import { findEdges } from './edges'
 import { findLines } from './lines'
 import { shrink } from './planes'
-import { findQuads, fromTopLeft, isSameQuad, signedArea } from './quads'
+import { findQuads, fromTopLeft, isSameQuad } from './quads'
 
 const size = { width: 160, height: 120 }
 const square = rectangleCorners(40, 30, 100, 90)
@@ -13,13 +13,6 @@ const square = rectangleCorners(40, 30, 100, 90)
 function quadsOf(corners: Quad, limit = 10): Quad[] {
   return findQuads(findLines(findEdges(shrink(sheetPhoto(size, corners, { text: false }), 256))), size, limit)
 }
-
-describe('signedArea', () => {
-  it('is positive when the corners go clockwise on screen', () => {
-    expect(signedArea(square)).toBe(3600)
-    expect(signedArea([...square].reverse())).toBe(-3600)
-  })
-})
 
 describe('fromTopLeft', () => {
   it('starts at the top left corner, and keeps the order', () => {

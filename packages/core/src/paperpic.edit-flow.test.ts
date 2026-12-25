@@ -1299,7 +1299,7 @@ describe('editing', () => {
       pic.setPaper({ size: 'auto' })
       pic.setPaper({})
       expect(onChange).not.toHaveBeenCalled()
-      expect(() => pic.setPaper({ size: 'a3' as 'a4' })).toThrow(/size must be 'auto', 'a4', 'letter', 'card', got a3/)
+      expect(() => pic.setPaper({ size: 'a3' as 'a4' })).toThrow(/size must be one of 'auto', 'a4', 'letter', 'card', got a3/)
     })
 
     it('straightens with the proportions the consumer knows, and exports them', async () => {
@@ -1868,7 +1868,7 @@ describe('editing', () => {
 
     it('explains a finish or a sensitivity out of range', () => {
       expect(() => pic.setFinish({ sensitivity: 2 })).toThrow('between 0 and 1')
-      expect(() => pic.setFinish({ mode: 'sepia' as never })).toThrow(`mode must be 'original', 'gray', 'mono', got sepia`)
+      expect(() => pic.setFinish({ mode: 'sepia' as never })).toThrow(`mode must be one of 'original', 'gray', 'mono', got sepia`)
       expect(pic.getState().finish.mode).toBe('original')
     })
   })
@@ -2254,7 +2254,7 @@ describe('editing', () => {
     })
 
     it('rejects a color it does not know, and reports no change for the same one', () => {
-      expect(() => pic.setRedaction({ color: 'red' as 'black' })).toThrow(/color must be 'black' or 'white', got red/)
+      expect(() => pic.setRedaction({ color: 'red' as 'black' })).toThrow(/color must be one of 'black', 'white', got red/)
       onChange.mockClear()
       pic.setRedaction({ color: 'black' })
       pic.setRedaction({})
