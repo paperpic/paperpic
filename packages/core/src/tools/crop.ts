@@ -1,7 +1,8 @@
 import type { Grip } from './corners'
 import type { Tool } from './types'
 import { mapQuad, midpoint } from '../processing/geometry'
-import { constrainToRectangle, CornerEditor, cornerSession, initialCorners } from './corners'
+import { constrainToRectangle } from './constraints'
+import { CornerEditor, cornerSession, initialCorners } from './corners'
 
 /**
  * The grip of a side, which moves that side alone, as a corner of it would that kept the other axis. `index` is the

@@ -8,6 +8,7 @@ export function createElement<Tag extends keyof HTMLElementTagNameMap>(tag: Tag,
 export function setDisabled(button: HTMLButtonElement, disabled: boolean): void {
   button.setAttribute('aria-disabled', String(disabled))
 }
+
 /** Numbers the elements that others refer to by id, so each viewer of a page has ids of its own. */
 let ids = 0
 

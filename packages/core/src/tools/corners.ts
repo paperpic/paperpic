@@ -2,29 +2,25 @@ import type { Drag } from '../input/gestures'
 import type { Operation } from '../pipeline/operations'
 import type { Point, Quad, Size } from '../processing/types'
 import type { Magnifier } from '../render/magnifier'
-import type { ViewPoint } from '../state/view'
-import type { PaperPicLabels } from '../ui/labels'
+import type { PaintSelection } from '../render/overlay'
+import type { ViewPoint, ViewQuad } from '../state/view'
+import type { PaperPicLabels, TextLabel } from '../ui/labels'
+import type { ConstrainCorner } from './constraints'
 import type { ToolHost, ToolSession } from './types'
-import { TAP_MOVEMENT } from '../input/gestures'
-import { clamp, distance, mapQuad, midpoint, rectangleCorners, turnAfter } from '../processing/geometry'
-import { overlayColors } from '../render/colors'
+import { localPoint, TAP_MOVEMENT } from '../input/gestures'
+import { distance, mapQuad, rectangleCorners } from '../processing/geometry'
+import { dimOutside } from '../render/overlay'
+import { rectangleBetween } from './constraints'
 import { placeMagnifier } from './magnifier'
 
-/** Paints a selection over the image, given the corners of the frame and of the selection in the viewport. */
-export type DrawSelection = (context: CanvasRenderingContext2D, frame: readonly ViewPoint[], selection: readonly ViewPoint[]) => void
-
-/** Decides where the corners end up when the user moves one of them towards a point. */
-export type ConstrainCorner = (corners: Quad, index: number, point: Point, frame: Size) => Quad
-
 const INITIAL_INSET = 0.1
-/** The smallest selection, in image pixels. */
-const MIN_SIDE = 16
+/** How many times further an arrow key goes with Shift. */
 const SHIFT_STEP = 10
 /** How long the corners take to slide to a suggestion, in milliseconds. */
 const SLIDE_TIME = 250
 /** How far a corner can be from its start and still be there, in image pixels, because moves round through the zoom. */
 const START_TOLERANCE = 0.01
-const REVEAL_DIRECTIONS: Record<string, ViewPoint> = {
+const ARROW_DIRECTIONS: Record<string, ViewPoint> = {
   ArrowLeft: { x: -1, y: 0 },
   ArrowRight: { x: 1, y: 0 },
   ArrowUp: { x: 0, y: -1 },
@@ -47,6 +43,11 @@ export function initialCorners(frame: Size): Quad {
   return rectangleCorners(left, top, frame.width - left, frame.height - top)
 }
 
+/** Converts corners in the frame to the viewport. */
+export function cornersInViewport(host: ToolHost, corners: Quad): ViewQuad {
+  return mapQuad(corners, point => host.frameToViewport(point))
+}
+
 /** Whether the user accepts movement on screen. */
 function allowsMotion(): boolean {
   return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches
@@ -61,207 +62,13 @@ function cornersBetween(from: Quad, to: Quad, progress: number): Quad {
   }))
 }
 
-/** Keeps the corners a rectangle inside the frame, which never turns inside out. */
-export const constrainToRectangle: ConstrainCorner = (corners, index, point, frame) => {
-  const opposite = corners[(index + 2) % 4]!
-  const isLeft = index === 0 || index === 3
-  const isTop = index === 0 || index === 1
-  const minWidth = Math.min(MIN_SIDE, frame.width)
-  const minHeight = Math.min(MIN_SIDE, frame.height)
-  // On a very small image, the selection starts smaller than the minimum, and the corner must still stay in the frame
-  const x = isLeft
-    ? clamp(point.x, 0, Math.max(0, opposite.x - minWidth))
-    : clamp(point.x, opposite.x + minWidth, frame.width)
-  const y = isTop
-    ? clamp(point.y, 0, Math.max(0, opposite.y - minHeight))
-    : clamp(point.y, opposite.y + minHeight, frame.height)
-  return rectangleCorners(
-    isLeft ? x : opposite.x,
-    isTop ? y : opposite.y,
-    isLeft ? opposite.x : x,
-    isTop ? opposite.y : y,
-  )
-}
-
-/** The part of a side between two points of it: at least `min` long, and inside the side. */
-function span(from: number, to: number, min: number, side: number): [start: number, end: number] {
-  const a = clamp(from, 0, side)
-  const b = clamp(to, 0, side)
-  const start = b < a
-    ? Math.min(b, a - min)
-    : a
-  const inside = clamp(start, 0, side - min)
-  return [
-    inside,
-    Math.max(inside + min, a, b),
-  ]
-}
-
-/** The level rectangle between two points, inside the frame and never smaller than a selection can be. */
-export function rectangleBetween(from: Point, to: Point, { width, height }: Size): Quad {
-  const minSide = Math.min(MIN_SIDE, width, height)
-  const [left, right] = span(from.x, to.x, minSide, width)
-  const [top, bottom] = span(from.y, to.y, minSide, height)
-  return rectangleCorners(left, top, right, bottom)
-}
-
-function isConvex(corners: Quad, minTurn: number): boolean {
-  return corners.every((_, index) => turnAfter(corners, index) >= minTurn)
-}
-
-/**
- * Keeps the corners a convex shape inside the frame, so they can always be straightened.
- * A move that would break it slides along the side that still allows it, or stays where it was.
- */
-export const constrainToConvex: ConstrainCorner = (corners, index, point, frame) => {
-  const previous = corners[index]!
-  const x = clamp(point.x, 0, frame.width)
-  const y = clamp(point.y, 0, frame.height)
-  const minSide = Math.min(MIN_SIDE, frame.width, frame.height)
-  const candidates = [
-    { x, y },
-    { x, y: previous.y },
-    { x: previous.x, y },
-  ]
-  for (const candidate of candidates) {
-    const moved = mapQuad(corners, (corner, position) => position === index
-      ? candidate
-      : corner)
-    if (isConvex(moved, minSide * minSide)) {
-      return moved
-    }
-  }
-  return corners
-}
-
-/** A rectangle that may be turned: its center, its sides and the angle of its top side, in radians clockwise. */
-export interface Box {
-  angle: number
-  center: Point
-  height: number
-  width: number
-}
-
-/** The box whose corners these are, in order from the top left one, as the turned rectangle sees them. */
-export function boxOf(corners: Quad): Box {
-  const [topLeft, topRight, bottomRight, bottomLeft] = corners
-  return {
-    center: midpoint(topLeft, bottomRight),
-    width: distance(topLeft, topRight),
-    height: distance(topLeft, bottomLeft),
-    angle: Math.atan2(topRight.y - topLeft.y, topRight.x - topLeft.x),
-  }
-}
-
-/** The directions of the sides of a box turned by an angle: along its top side, and down its left side. */
-function axes(angle: number): { across: Point, down: Point } {
-  return {
-    across: {
-      x: Math.cos(angle),
-      y: Math.sin(angle),
-    },
-    down: {
-      x: -Math.sin(angle),
-      y: Math.cos(angle),
-    },
-  }
-}
-
-/** The corners of a box, from its top left one, clockwise. */
-export function boxCorners({ center, width, height, angle }: Box): Quad {
-  const { across, down } = axes(angle)
-  const corner = (alongWidth: number, alongHeight: number): Point => ({
-    x: center.x + across.x * alongWidth * width / 2 + down.x * alongHeight * height / 2,
-    y: center.y + across.y * alongWidth * width / 2 + down.y * alongHeight * height / 2,
-  })
-  return [
-    corner(-1, -1),
-    corner(1, -1),
-    corner(1, 1),
-    corner(-1, 1),
-  ]
-}
-
-/**
- * Keeps the corners a rectangle that may be turned. A corner resizes it along its own sides, while the opposite
- * corner stays, and the corner itself stays inside the frame.
- */
-export const constrainToTurnedRectangle: ConstrainCorner = (corners, index, point, frame) => {
-  const { angle } = boxOf(corners)
-  const { across, down } = axes(angle)
-  const opposite = corners[(index + 2) % 4]!
-  const target = {
-    x: clamp(point.x, 0, frame.width),
-    y: clamp(point.y, 0, frame.height),
-  }
-  const offset = { x: target.x - opposite.x, y: target.y - opposite.y }
-  // Which way this corner lies from the opposite one, along each side
-  const sideX = index === 1 || index === 2
-    ? 1
-    : -1
-  const sideY = index >= 2
-    ? 1
-    : -1
-  const minSide = Math.min(MIN_SIDE, frame.width, frame.height)
-  const width = Math.max(minSide, sideX * (offset.x * across.x + offset.y * across.y))
-  const height = Math.max(minSide, sideY * (offset.x * down.x + offset.y * down.y))
-  return boxCorners({
-    angle,
-    width,
-    height,
-    center: {
-      x: opposite.x + (across.x * sideX * width + down.x * sideY * height) / 2,
-      y: opposite.y + (across.y * sideX * width + down.y * sideY * height) / 2,
-    },
-  })
-}
-
-/** Adds a closed shape to the path of a context. */
-export function tracePath(context: CanvasRenderingContext2D, points: readonly ViewPoint[]): void {
-  points.forEach(({ x, y }, index) => {
-    if (index === 0) {
-      context.moveTo(x, y)
-    }
-    else {
-      context.lineTo(x, y)
-    }
-  })
-  context.closePath()
-}
-
-/** Outlines a selection, with a shadow so it shows on any image. */
-export function outlineSelection(context: CanvasRenderingContext2D, selection: readonly ViewPoint[]): void {
-  const { line, lineShadow } = overlayColors(context)
-  context.beginPath()
-  tracePath(context, selection)
-  context.lineWidth = 3
-  context.strokeStyle = lineShadow
-  context.stroke()
-  context.lineWidth = 1.5
-  context.strokeStyle = line
-  context.stroke()
-}
-
-/** Dims what stays out of a selection, and outlines it. */
-const dimOutside: DrawSelection = (context, frame, selection) => {
-  context.beginPath()
-  tracePath(context, frame)
-  tracePath(context, selection)
-  context.fillStyle = overlayColors(context).dim
-  context.fill('evenodd')
-  outlineSelection(context, selection)
-}
-
-/** The keys of `PaperPicLabels` whose label is a text, such as the name of a grip. */
-type TextLabel = { [Key in keyof PaperPicLabels]: PaperPicLabels[Key] extends string ? Key : never }[keyof PaperPicLabels]
-
 /**
  * Something the user moves to change the corners: a corner itself, or another part of the selection, such as the
  * whole area or the handle that turns it.
  */
 export interface Grip {
   /** Lays out an element that covers the area, from its corners in the viewport. A grip with it shows no dot. */
-  cover?: (element: HTMLElement, corners: readonly ViewPoint[]) => void
+  cover?: (element: HTMLElement, corners: ViewQuad) => void
   /** What screen readers hear after it moves. By default, its name and its position in image pixels. */
   describe?: (corners: Quad, labels: PaperPicLabels) => string
   /** The label that describes its keys to screen readers. By default, the one of the corners. */
@@ -272,10 +79,28 @@ export interface Grip {
   magnifies?: boolean
   /** The corners once the grip goes to a point of the frame. */
   move: (corners: Quad, point: Point, frame: Size) => Quad
-  /** The corners after an arrow key. Without it, the grip moves 1 screen pixel, or 10 with Shift. */
-  nudge?: (corners: Quad, direction: ViewPoint, far: boolean) => Quad
+  /** The corners after an arrow key, where `step` is 1, or 10 with Shift. Without it, the grip moves as many screen pixels. */
+  nudge?: (corners: Quad, direction: ViewPoint, step: number) => Quad
   /** Where it is, in the frame. */
   position: (corners: Quad, host: ToolHost) => Point
+}
+
+/** What a tool changes in the editor. */
+interface CornerEditorOptions {
+  /**
+   * Whether a mouse that drags a corner shows the magnifier too, where a corner must land on the exact pixel. A mouse
+   * hides nothing, so elsewhere the magnifier would only cover the image.
+   */
+  magnifyMouse?: boolean
+  /**
+   * Grips after the corners in the order of the focus, such as a handle outside the area. They lie above the corners,
+   * unless their style puts them under, as it does with the sides of Crop.
+   */
+  over?: readonly Grip[]
+  /** Paints the selection. By default, it dims what stays out of it. */
+  paint?: PaintSelection
+  /** Grips below the corners, such as an area that the corners must stay on top of. */
+  under?: readonly Grip[]
 }
 
 /** The grip of each corner, which moves as the constraint allows. */
@@ -295,9 +120,8 @@ function cornerGrips(constrain: ConstrainCorner): Grip[] {
  */
 export class CornerEditor {
   private readonly host: ToolHost
-  private readonly paint: DrawSelection
-  /** Whether a mouse that drags a corner shows the magnifier too. A finger always does. */
-  private readonly mouseMagnifies: boolean
+  private readonly paint: PaintSelection
+  private readonly magnifyMouse: boolean
   private readonly grips: readonly Grip[]
   private readonly handles: HTMLButtonElement[]
   /** What the keys do, by the label that says it, which screen readers hear on each handle. The hint on screen speaks to a pointer. */
@@ -315,42 +139,23 @@ export class CornerEditor {
   /** Whether the user has pressed a handle, moved one with the keyboard, or drawn the selection. */
   touched = false
 
-  constructor(host: ToolHost, corners: Quad, constrain: ConstrainCorner, { draw = dimOutside, magnifyMouse = false, under = [], over = [] }: {
-    /** Paints the selection. By default, it dims what stays out of it. */
-    draw?: DrawSelection
-    /**
-     * Whether a mouse that drags a corner shows the magnifier too, where a corner must land on the exact pixel. A mouse
-     * hides nothing, so elsewhere the magnifier would only cover the image.
-     */
-    magnifyMouse?: boolean
-    /**
-     * Grips after the corners in the order of the focus, such as a handle outside the area. They lie above the corners,
-     * unless their style puts them under, as it does with the sides of Crop.
-     */
-    over?: readonly Grip[]
-    /** Grips below the corners, such as an area that the corners must stay on top of. */
-    under?: readonly Grip[]
-  } = {}) {
+  constructor(host: ToolHost, corners: Quad, constrain: ConstrainCorner, {
+    magnifyMouse = false,
+    over = [],
+    paint = dimOutside,
+    under = [],
+  }: CornerEditorOptions = {}) {
     this.host = host
     this.initial = corners
     this.corners = corners
     this.shown = corners
-    this.paint = draw
-    this.mouseMagnifies = magnifyMouse
+    this.paint = paint
+    this.magnifyMouse = magnifyMouse
     this.grips = [
       ...under,
       ...cornerGrips(constrain),
       ...over,
     ]
-    for (const { keys = 'cornerKeys' } of this.grips) {
-      if (!this.descriptions.has(keys)) {
-        const description = document.createElement('span')
-        description.id = `paperpic-handle-keys-${++descriptions}`
-        description.hidden = true
-        description.textContent = host.labels()[keys]
-        this.descriptions.set(keys, description)
-      }
-    }
     this.handles = this.grips.map((grip, index) => this.createHandle(grip, index))
     host.layer.append(...this.descriptions.values(), ...this.handles)
     this.update()
@@ -363,10 +168,7 @@ export class CornerEditor {
 
   /** Whether a corner is off the place where it started. */
   get moved(): boolean {
-    return this.corners.some(({ x, y }, index) => {
-      const start = this.initial[index]!
-      return Math.hypot(x - start.x, y - start.y) > START_TOLERANCE
-    })
+    return this.corners.some((corner, index) => distance(this.initial[index]!, corner) > START_TOLERANCE)
   }
 
   /**
@@ -402,7 +204,7 @@ export class CornerEditor {
   }
 
   update(): void {
-    const corners = this.shown.map(point => this.host.frameToViewport(point))
+    const corners = cornersInViewport(this.host, this.shown)
     this.handles.forEach((handle, index) => {
       const grip = this.grips[index]!
       if (grip.cover) {
@@ -418,8 +220,8 @@ export class CornerEditor {
   drawOverlay(context: CanvasRenderingContext2D): void {
     this.advanceSlide()
     const { width, height } = this.host.frameSize()
-    const frame = rectangleCorners(0, 0, width, height).map(point => this.host.frameToViewport(point))
-    this.paint(context, frame, this.shown.map(point => this.host.frameToViewport(point)))
+    const frame = rectangleCorners(0, 0, width, height)
+    this.paint(context, cornersInViewport(this.host, frame), cornersInViewport(this.host, this.shown))
     if (this.magnifier) {
       this.host.paintMagnifier(context, this.magnifier)
     }
@@ -595,8 +397,28 @@ export class CornerEditor {
     handle.dataset.paperpicControl = grip.label
     handle.setAttribute('aria-label', this.host.labels()[grip.label])
     handle.setAttribute('aria-pressed', 'false')
-    handle.setAttribute('aria-describedby', this.descriptions.get(grip.keys ?? 'cornerKeys')!.id)
+    handle.setAttribute('aria-describedby', this.describeKeys(grip.keys ?? 'cornerKeys').id)
+    handle.addEventListener('focus', () => this.host.reveal(this.position(index)))
+    this.attachPointer(handle, grip, index)
+    this.attachKeyboard(handle, grip, index)
+    return handle
+  }
 
+  /** The description of what the keys do, which the handles that move with the same keys share. */
+  private describeKeys(label: TextLabel): HTMLElement {
+    let description = this.descriptions.get(label)
+    if (!description) {
+      description = document.createElement('span')
+      description.id = `paperpic-handle-keys-${++descriptions}`
+      description.hidden = true
+      description.textContent = this.host.labels()[label]
+      this.descriptions.set(label, description)
+    }
+    return description
+  }
+
+  /** Lets a pointer drag a handle, or select it with a tap. */
+  private attachPointer(handle: HTMLButtonElement, grip: Grip, index: number): void {
     let grab: ViewPoint | null = null
     let last: ViewPoint = { x: 0, y: 0 }
     let before: Quad = this.corners
@@ -604,11 +426,6 @@ export class CornerEditor {
     // Whether a pointer tapped this handle. The click that ends a drag must not select the handle, and neither must
     // the click of a tap on the image, which lands on this handle once the tap has moved it there
     let tapped = false
-
-    const localPoint = (event: PointerEvent): ViewPoint => {
-      const { left, top } = this.host.layer.getBoundingClientRect()
-      return { x: event.clientX - left, y: event.clientY - top }
-    }
 
     handle.addEventListener('pointerdown', (event) => {
       if (grip.cover && !this.touched) {
@@ -620,7 +437,7 @@ export class CornerEditor {
       this.touched = true
       handle.setPointerCapture(event.pointerId)
       const { x, y } = this.host.frameToViewport(this.position(index))
-      const point = localPoint(event)
+      const point = localPoint(this.host.layer, event)
       grab = { x: point.x - x, y: point.y - y }
       last = point
       before = this.corners
@@ -639,11 +456,11 @@ export class CornerEditor {
       if (!grab) {
         return
       }
-      const point = localPoint(event)
+      const point = localPoint(this.host.layer, event)
       travelled += distance(last, point)
       last = point
       this.move(index, this.host.viewportToFrame({ x: point.x - grab.x, y: point.y - grab.y }))
-      if (event.pointerType !== 'mouse' || (this.mouseMagnifies && travelled >= TAP_MOVEMENT)) {
+      if (event.pointerType !== 'mouse' || (this.magnifyMouse && travelled >= TAP_MOVEMENT)) {
         this.showMagnifier(handle, index, point)
       }
     })
@@ -680,11 +497,12 @@ export class CornerEditor {
         ? null
         : index)
     })
+  }
 
-    handle.addEventListener('focus', () => this.host.reveal(this.position(index)))
-
+  /** Lets the arrow keys move a handle. */
+  private attachKeyboard(handle: HTMLButtonElement, grip: Grip, index: number): void {
     handle.addEventListener('keydown', (event) => {
-      const direction = REVEAL_DIRECTIONS[event.key]
+      const direction = ARROW_DIRECTIONS[event.key]
       if (!direction) {
         return
       }
@@ -692,22 +510,17 @@ export class CornerEditor {
       event.preventDefault()
       event.stopPropagation()
       this.touched = true
+      const step = event.shiftKey ? SHIFT_STEP : 1
       if (grip.nudge) {
-        this.setCorners(grip.nudge(this.corners, direction, event.shiftKey))
+        this.setCorners(grip.nudge(this.corners, direction, step))
       }
       else {
-        const distance = event.shiftKey ? SHIFT_STEP : 1
-        const position = this.host.frameToViewport(this.position(index))
-        this.move(index, this.host.viewportToFrame({
-          x: position.x + direction.x * distance,
-          y: position.y + direction.y * distance,
-        }))
+        const { x, y } = this.host.frameToViewport(this.position(index))
+        this.move(index, this.host.viewportToFrame({ x: x + direction.x * step, y: y + direction.y * step }))
       }
       this.host.reveal(this.position(index))
       this.settle(index)
     })
-
-    return handle
   }
 
   private setOthersHidden(handle: HTMLButtonElement, hidden: boolean): void {

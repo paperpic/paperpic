@@ -128,6 +128,9 @@ export interface PaperPicLabels {
   zoomOut: string
 }
 
+/** The labels whose value is a text, and not a function that makes one. */
+export type TextLabel = { [Key in keyof PaperPicLabels]: PaperPicLabels[Key] extends string ? Key : never }[keyof PaperPicLabels]
+
 /** Writes `+30` and `-20`, so the direction of a change is clear. */
 const SIGNED = new Intl.NumberFormat('en-US', { signDisplay: 'exceptZero' })
 

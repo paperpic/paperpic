@@ -1,9 +1,6 @@
-import type { PaperPicLabels } from '../labels'
+import type { PaperPicLabels, TextLabel } from '../labels'
 import { createButton } from '../button'
 import { createElement, setDisabled } from '../dom'
-
-/** The labels whose value is a text, and not a function that makes one. */
-type TextLabel = { [Key in keyof PaperPicLabels]: PaperPicLabels[Key] extends string ? Key : never }[keyof PaperPicLabels]
 
 /** A row of buttons that chooses one of its names, each with a text. */
 export interface Choice<Name extends string> {

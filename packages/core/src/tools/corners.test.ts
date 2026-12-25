@@ -4,108 +4,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { rectangleCorners } from '../processing/geometry'
 import { toolHost } from '../test/tool-host'
 import { DEFAULT_LABELS } from '../ui/labels'
-import { boxCorners, boxOf, constrainToConvex, constrainToRectangle, constrainToTurnedRectangle, CornerEditor, initialCorners } from './corners'
+import { constrainToRectangle } from './constraints'
+import { CornerEditor, initialCorners } from './corners'
 
 const frame = { width: 1000, height: 500 }
 
 describe('initialCorners', () => {
   it('starts inside the image', () => {
     expect(initialCorners(frame)).toEqual(rectangleCorners(100, 50, 900, 450))
-  })
-})
-
-describe('constrainToRectangle', () => {
-  const corners = rectangleCorners(100, 100, 300, 300)
-
-  it('moves the two neighbours of a corner', () => {
-    expect(constrainToRectangle(corners, 0, { x: 50, y: 60 }, frame)).toEqual(rectangleCorners(50, 60, 300, 300))
-    expect(constrainToRectangle(corners, 2, { x: 400, y: 450 }, frame)).toEqual(rectangleCorners(100, 100, 400, 450))
-    expect(constrainToRectangle(corners, 1, { x: 400, y: 60 }, frame)).toEqual(rectangleCorners(100, 60, 400, 300))
-    expect(constrainToRectangle(corners, 3, { x: 50, y: 450 }, frame)).toEqual(rectangleCorners(50, 100, 300, 450))
-  })
-
-  it('stays inside the frame', () => {
-    expect(constrainToRectangle(corners, 0, { x: -50, y: -60 }, frame)).toEqual(rectangleCorners(0, 0, 300, 300))
-    expect(constrainToRectangle(corners, 2, { x: 5000, y: 5000 }, frame)).toEqual(rectangleCorners(100, 100, 1000, 500))
-  })
-
-  it('never turns inside out', () => {
-    expect(constrainToRectangle(corners, 0, { x: 900, y: 450 }, frame)).toEqual(rectangleCorners(284, 284, 300, 300))
-  })
-})
-
-describe('constrainToConvex', () => {
-  const corners = rectangleCorners(100, 100, 300, 300)
-
-  it('moves only that corner', () => {
-    expect(constrainToConvex(corners, 0, { x: 50, y: 60 }, frame)).toEqual([
-      { x: 50, y: 60 },
-      corners[1],
-      corners[2],
-      corners[3],
-    ])
-  })
-
-  it('stays inside the frame', () => {
-    expect(constrainToConvex(corners, 2, { x: 5000, y: -90 }, frame)[2]).toEqual({ x: 1000, y: 300 })
-  })
-
-  it('never crosses, and slides along the side that still allows it', () => {
-    // Past the opposite side in x only: y still applies
-    expect(constrainToConvex(corners, 0, { x: 700, y: 60 }, frame)[0]).toEqual({ x: 100, y: 60 })
-  })
-
-  it('stays where it was when nothing allows the move', () => {
-    expect(constrainToConvex(corners, 0, { x: 700, y: 700 }, frame)).toBe(corners)
-  })
-
-  it('never leaves a concave shape', () => {
-    // Inside the triangle of the other three corners. It slides along the top side instead
-    expect(constrainToConvex(corners, 0, { x: 280, y: 280 }, frame)[0]).toEqual({ x: 280, y: 100 })
-  })
-})
-
-describe('constrainToTurnedRectangle', () => {
-  const turned = boxCorners({
-    center: { x: 500, y: 250 },
-    width: 200,
-    height: 100,
-    angle: Math.PI / 6,
-  })
-
-  it('resizes along the turned sides, and the opposite corner stays', () => {
-    const across = {
-      x: Math.cos(Math.PI / 6),
-      y: Math.sin(Math.PI / 6),
-    }
-    const down = {
-      x: -Math.sin(Math.PI / 6),
-      y: Math.cos(Math.PI / 6),
-    }
-    // 50 more across and 20 more down, plus a little that the turned sides throw away
-    const target = {
-      x: turned[2].x + across.x * 50 + down.x * 20,
-      y: turned[2].y + across.y * 50 + down.y * 20,
-    }
-    const resized = constrainToTurnedRectangle(turned, 2, target, frame)
-    const box = boxOf(resized)
-    expect(resized[0].x).toBeCloseTo(turned[0].x)
-    expect(resized[0].y).toBeCloseTo(turned[0].y)
-    expect(box.angle).toBeCloseTo(Math.PI / 6)
-    expect(box.width).toBeCloseTo(250)
-    expect(box.height).toBeCloseTo(120)
-  })
-
-  it('never turns inside out, and keeps the smallest size', () => {
-    const box = boxOf(constrainToTurnedRectangle(turned, 2, turned[0], frame))
-    expect(box.width).toBeCloseTo(16)
-    expect(box.height).toBeCloseTo(16)
-    expect(box.angle).toBeCloseTo(Math.PI / 6)
-  })
-
-  it('keeps the dragged corner inside the image', () => {
-    const level = rectangleCorners(100, 100, 300, 200)
-    expect(constrainToTurnedRectangle(level, 2, { x: 5000, y: 5000 }, frame)[2]).toEqual({ x: 1000, y: 500 })
   })
 })
 
