@@ -6,11 +6,11 @@ import { previewRedaction, redactAreas, toPipelineSteps, toPreviewSteps, trailin
 import { renderPreview } from '../pipeline/preview'
 import { planRead } from '../pipeline/read-plan'
 import { applySteps } from '../pipeline/steps'
+import { boxCorners, boxOf } from '../processing/box'
 import { rectangleCorners, scaleQuad } from '../processing/geometry'
 import { stubCanvas } from '../test/canvas'
 import { filled, loadedImage, picture } from '../test/images'
 import { toolHost } from '../test/tool-host'
-import { boxCorners, boxOf } from './corners'
 import { areaGrip, redactTool, turnGrip } from './redact'
 
 const frame = { width: 1000, height: 500 }

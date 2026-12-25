@@ -1,10 +1,14 @@
 import type { RedactColor } from '../processing/redact'
 import type { Quad, Size } from '../processing/types'
-import type { ViewPoint } from '../state/view'
-import type { DrawSelection, Grip } from './corners'
+import type { PaintSelection } from '../render/overlay'
+import type { ViewPoint, ViewQuad } from '../state/view'
+import type { Grip } from './corners'
 import type { Tool } from './types'
+import { boxCorners, boxOf } from '../processing/box'
 import { clamp, midpoint, rectangleCorners, scaleQuad } from '../processing/geometry'
-import { boxCorners, boxOf, constrainToTurnedRectangle, CornerEditor, cornerSession, outlineSelection, tracePath } from './corners'
+import { outlineSelection, tracePath } from '../render/overlay'
+import { constrainToTurnedRectangle } from './constraints'
+import { CornerEditor, cornerSession, cornersInViewport } from './corners'
 
 /** How much of what an area covers still shows while the user places it, so it can go over the right words. */
 const DRAFT_OPACITY = 0.6
@@ -23,9 +27,9 @@ function initialArea({ width, height }: Size): Quad {
  * The middle of the top side of the area, and the handle that turns it, outside that side at the same distance at any
  * zoom. Both are points of the viewport.
  */
-function turnHandle([topLeft, topRight, , bottomLeft]: readonly ViewPoint[]): { handle: ViewPoint, middle: ViewPoint } {
-  const middle = midpoint(topLeft!, topRight!)
-  const up = { x: topLeft!.x - bottomLeft!.x, y: topLeft!.y - bottomLeft!.y }
+function turnHandle([topLeft, topRight, , bottomLeft]: ViewQuad): { handle: ViewPoint, middle: ViewPoint } {
+  const middle = midpoint(topLeft, topRight)
+  const up = { x: topLeft.x - bottomLeft.x, y: topLeft.y - bottomLeft.y }
   const length = Math.hypot(up.x, up.y) || 1
   return {
     middle,
@@ -47,7 +51,7 @@ function signedDegrees(angle: number): number {
 }
 
 /** Paints the area in its color, still see-through, outlines it, and joins it to the handle that turns it. */
-function coverSelection(color: () => RedactColor): DrawSelection {
+function coverSelection(color: () => RedactColor): PaintSelection {
   return (context, _frame, selection) => {
     context.beginPath()
     tracePath(context, selection)
@@ -75,8 +79,7 @@ export const areaGrip: Grip = {
     },
   }),
   cover: (element, corners) => {
-    // Points of the viewport have the same fields as points of the frame
-    const { center, width, height, angle } = boxOf(corners as unknown as Quad)
+    const { center, width, height, angle } = boxOf(corners)
     element.style.left = `${center.x}px`
     element.style.top = `${center.y}px`
     element.style.width = `${width}px`
@@ -92,7 +95,7 @@ export const areaGrip: Grip = {
 export const turnGrip: Grip = {
   label: 'redactTurn',
   keys: 'redactTurnKeys',
-  position: (corners, host) => host.viewportToFrame(turnHandle(corners.map(point => host.frameToViewport(point))).handle),
+  position: (corners, host) => host.viewportToFrame(turnHandle(cornersInViewport(host, corners)).handle),
   move: (corners, point) => {
     const box = boxOf(corners)
     // The handle sits above the top side, a quarter turn back from the direction of the top side
@@ -105,12 +108,11 @@ export const turnGrip: Grip = {
         : angle,
     })
   },
-  nudge: (corners, direction, far) => {
+  nudge: (corners, direction, step) => {
     const box = boxOf(corners)
-    const step = (far ? 10 : 1) * (direction.x + direction.y)
     return boxCorners({
       ...box,
-      angle: (signedDegrees(box.angle) + step) * DEGREE,
+      angle: (signedDegrees(box.angle) + step * (direction.x + direction.y)) * DEGREE,
     })
   },
   describe: (corners, labels) => labels.redactAngle(signedDegrees(boxOf(corners).angle)),
@@ -119,8 +121,8 @@ export const turnGrip: Grip = {
 /**
  * Covers an area of the image with black or white. The area is a rectangle, which the user moves by dragging it, turns
  * by its handle, so it can lean with a line of text, and resizes by its corners. Until then, a drag on the image
- * draws it somewhere else. Each Done leaves one area, and the
- * covers run after every other edit, so nothing shows through them.
+ * draws it somewhere else. Each Done leaves one area, and the covers run after every other edit, so nothing shows
+ * through them.
  */
 export const redactTool: Tool = {
   id: 'redact',
@@ -134,7 +136,7 @@ export const redactTool: Tool = {
   activate(host) {
     const frame = host.frameSize()
     const editor = new CornerEditor(host, initialArea(frame), constrainToTurnedRectangle, {
-      draw: coverSelection(host.redactColor),
+      paint: coverSelection(host.redactColor),
       under: [areaGrip],
       over: [turnGrip],
     })

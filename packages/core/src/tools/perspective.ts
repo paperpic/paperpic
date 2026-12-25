@@ -3,7 +3,8 @@ import type { Tool } from './types'
 import { mapQuad, scaleQuad } from '../processing/geometry'
 import { estimateAspectRatio, estimateOutputSize } from '../processing/homography'
 import { paperAspectRatio } from '../processing/paper'
-import { constrainToConvex, CornerEditor, cornerSession, initialCorners } from './corners'
+import { constrainToConvex } from './constraints'
+import { CornerEditor, cornerSession, initialCorners } from './corners'
 
 /**
  * Straightens a document, whose 4 corners the user places on the photo. The tool looks for the document as it opens,

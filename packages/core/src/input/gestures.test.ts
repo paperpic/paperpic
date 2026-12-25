@@ -1,6 +1,6 @@
 import type { Drag, Gestures } from './gestures'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { attachGestures } from './gestures'
+import { attachGestures, localPoint } from './gestures'
 
 function pointer(type: string, id: number, x: number, y: number, timeStamp = 0, button = 0, pointerType = 'touch') {
   const event = new MouseEvent(type, {
@@ -16,6 +16,14 @@ function pointer(type: string, id: number, x: number, y: number, timeStamp = 0, 
   })
   return event
 }
+
+describe('localPoint', () => {
+  it('measures from the top left corner of the element', () => {
+    const element = document.createElement('div')
+    element.getBoundingClientRect = () => ({ left: 10, top: 20 }) as DOMRect
+    expect(localPoint(element, new MouseEvent('click', { clientX: 15, clientY: 60 }))).toEqual({ x: 5, y: 40 })
+  })
+})
 
 describe('attachGestures', () => {
   let element: HTMLElement

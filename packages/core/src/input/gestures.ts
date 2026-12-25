@@ -40,6 +40,12 @@ const WHEEL_SPEED = 0.002
 const PINCH_WHEEL_SPEED = 0.01
 const LINE_HEIGHT = 16
 
+/** Where a pointer is, in CSS pixels from the top left corner of an element. */
+export function localPoint(element: Element, { clientX, clientY }: MouseEvent): ViewPoint {
+  const { left, top } = element.getBoundingClientRect()
+  return { x: clientX - left, y: clientY - top }
+}
+
 /**
  * Turns Pointer Events and the wheel into pan, zoom, tap and double tap.
  */
@@ -54,21 +60,16 @@ export function attachGestures(element: HTMLElement, handlers: GestureHandlers):
     drag = null
   }
 
-  const localPoint = (event: MouseEvent): ViewPoint => {
-    const { left, top } = element.getBoundingClientRect()
-    return { x: event.clientX - left, y: event.clientY - top }
-  }
-
   const onPointerDown = (event: PointerEvent) => {
     if (event.pointerType === 'mouse' && event.button !== 0) {
       return
     }
-    pointers.set(event.pointerId, localPoint(event))
+    pointers.set(event.pointerId, localPoint(element, event))
     element.setPointerCapture(event.pointerId)
     cancelDrag()
     if (pointers.size === 1) {
       travelled = 0
-      drag = handlers.onDrag?.(localPoint(event)) ?? null
+      drag = handlers.onDrag?.(localPoint(element, event)) ?? null
     }
     else {
       travelled = TAP_MOVEMENT
@@ -80,7 +81,7 @@ export function attachGestures(element: HTMLElement, handlers: GestureHandlers):
     if (!previous) {
       return
     }
-    const point = localPoint(event)
+    const point = localPoint(element, event)
 
     if (pointers.size === 1) {
       pointers.set(event.pointerId, point)
@@ -117,7 +118,7 @@ export function attachGestures(element: HTMLElement, handlers: GestureHandlers):
       ended?.end()
       return
     }
-    const point = localPoint(event)
+    const point = localPoint(element, event)
     if (handlers.onTap(point)) {
       lastTap = null
       return
@@ -150,7 +151,7 @@ export function attachGestures(element: HTMLElement, handlers: GestureHandlers):
         ? element.clientHeight
         : 1
     const speed = event.ctrlKey ? PINCH_WHEEL_SPEED : WHEEL_SPEED
-    handlers.onZoom(Math.exp(-event.deltaY * unit * speed), localPoint(event))
+    handlers.onZoom(Math.exp(-event.deltaY * unit * speed), localPoint(element, event))
   }
 
   element.addEventListener('pointerdown', onPointerDown)

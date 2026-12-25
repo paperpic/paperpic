@@ -13,6 +13,9 @@ export interface ViewPoint {
   y: number
 }
 
+/** Four corners in the viewport, in the order of a `Quad`. */
+export type ViewQuad = readonly [ViewPoint, ViewPoint, ViewPoint, ViewPoint]
+
 /**
  * How the image adapts to the viewer: the whole image, its width or its height.
  *
