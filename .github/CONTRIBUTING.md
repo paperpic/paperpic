@@ -106,7 +106,7 @@ The smoke tests (`playgrounds/vanilla/e2e`) load the vanilla playground in real 
 The CSS that the packages ship lives in `packages/core/src/styles` and follows these rules:
 
 - Plain CSS, without preprocessors or CSS Modules, because some class names are public and must stay stable.
-- `index.css` only imports the other files: the tokens, and one file per part of the interface. Each part takes the name of its module or folder, such as `toolbar.css` for `ui/toolbar.ts` and `panels.css` for `ui/panels/`, and keeps its media queries at the end.
+- `index.css` only imports the other files: the tokens, and one file per part of the interface. Each part takes the name of its module or folder, such as `toolbar.css` for `ui/toolbar.ts` and `panels.css` for `ui/panels/`. Its media queries go at the end. The one for the hover of a button is an exception, because the pressed and disabled states after it must override it.
 - Every rule goes inside `@layer paperpic`, so a consumer's CSS wins without specificity fights.
 - Customization goes through `--paperpic-*` custom properties, declared in `tokens.css`. Renaming or removing one is a breaking change.
 - Color tokens take their light and dark values from `light-dark()`, so they follow the `color-scheme` of the page. The ones that the canvas paints over the image have one value, because they sit on the photo. `render/colors.ts` reads them, and repeats their values for a page without the stylesheet.
